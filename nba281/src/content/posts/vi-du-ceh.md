@@ -1,8 +1,8 @@
 ---
 title: "Ví dụ: Tổng quan quy trình Footprinting trong CEH"
 date: 2026-10-10
-category: "CEH"
-excerpt: "Bài mẫu minh họa cách trình bày một bài lab CEH trên nền tảng mới."
+category: CEH
+excerpt: Bài mẫu minh họa cách trình bày một bài lab CEH trên nền tảng mới.
 draft: false
 ---
 
