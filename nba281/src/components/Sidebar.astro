@@ -28,13 +28,14 @@ const categorySlug = (c) => c.toLowerCase();
 
   <section>
     <h3>Bài mới</h3>
-    <ul class="plain">
-      {recent.map((p) => (
+    <ol class="ranked">
+      {recent.map((p, i) => (
         <li>
+          <span class="rank">{i + 1}</span>
           <a href={`/bai-viet/${p.slug}/`}>{p.data.title}</a>
         </li>
       ))}
-    </ul>
+    </ol>
   </section>
 
   <section>
@@ -78,6 +79,29 @@ const categorySlug = (c) => c.toLowerCase();
     color: var(--text-muted);
     flex-shrink: 0;
   }
+  .ranked {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .ranked li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+  }
+  .rank {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--line);
+    flex-shrink: 0;
+    width: 1.3em;
+  }
+  .ranked a { color: var(--text); font-size: 0.92rem; line-height: 1.35; }
+  .ranked a:hover { color: var(--accent); text-decoration: none; }
   .video {
     position: relative;
     aspect-ratio: 16/9;
