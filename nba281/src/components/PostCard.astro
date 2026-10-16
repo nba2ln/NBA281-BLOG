@@ -2,14 +2,16 @@
 const { post, featured = false } = Astro.props;
 const { title, date, category, excerpt, cover } = post.data;
 const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
-const placeholder = `https://picsum.photos/seed/${post.slug}/640/400`;
 ---
 <article class:list={['card', { featured }]}>
-  <a href={`/bai-viet/${post.slug}/`} class="cover">
-    <img src={cover || placeholder} alt="" loading="lazy" />
-    <span class="tag tag-float">{category}</span>
-  </a>
+  {cover && (
+    <a href={`/bai-viet/${post.slug}/`} class="cover">
+      <img src={cover} alt="" loading="lazy" />
+      <span class="tag tag-float">{category}</span>
+    </a>
+  )}
   <div class="body">
+    {!cover && <p class="meta"><span class="tag">{category}</span></p>}
     <h2><a href={`/bai-viet/${post.slug}/`}>{title}</a></h2>
     {excerpt && <p class="excerpt">{excerpt}</p>}
     <p class="meta"><time>{dateStr}</time></p>
