@@ -1,8 +1,9 @@
 ---
-title: "Chào mừng đến NBA281 phiên bản mới"
+title: Chào mừng đến NBA281 phiên bản mới
 date: 2026-10-16
-category: "nghien-cuu"
-excerpt: "Trang đã chuyển sang nền tảng tự host, viết bài qua /admin, hoàn toàn miễn phí."
+category: nghien-cuu
+excerpt: Trang đã chuyển sang nền tảng tự host, viết bài qua /admin, hoàn toàn miễn phí.
+cover: ""
 draft: false
 ---
 
