@@ -1,0 +1,40 @@
+---
+const { post, featured = false } = Astro.props;
+const { title, date, category, excerpt, cover } = post.data;
+const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<article class:list={['card', { featured }]}>
+  {cover && (
+    <a href={`/bai-viet/${post.slug}/`} class="cover">
+      <img src={cover} alt="" loading="lazy" />
+    </a>
+  )}
+  <div class="body">
+    <p class="meta">
+      <span class="tag">{category}</span>
+      <time>{dateStr}</time>
+    </p>
+    <h2><a href={`/bai-viet/${post.slug}/`}>{title}</a></h2>
+    {excerpt && <p class="excerpt">{excerpt}</p>}
+  </div>
+</article>
+
+<style>
+  .card {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .card:first-child { padding-top: 0; }
+  .featured h2 { font-size: 1.6rem; }
+  .cover { display: block; margin-bottom: 0.9rem; }
+  .cover img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border: 1px solid var(--line);
+  }
+  h2 { font-size: 1.15rem; margin: 0.4em 0 0.3em; }
+  h2 a { color: var(--text); }
+  h2 a:hover { color: var(--accent); text-decoration: none; }
+  .excerpt { color: var(--text-muted); font-size: 0.95rem; margin: 0; }
+</style>

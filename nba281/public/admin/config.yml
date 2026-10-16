@@ -1,0 +1,29 @@
+backend:
+  name: github
+  repo: TEN-TAI-KHOAN/nba281-blog   # đổi thành owner/ten-repo GitHub của bạn
+  branch: main
+
+# Bật soạn thảo trực tiếp trên trình duyệt (không cần cài gì thêm)
+local_backend: true
+
+media_folder: "public/images"
+public_folder: "/images"
+
+collections:
+  - name: "posts"
+    label: "Bài viết"
+    folder: "src/content/posts"
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    fields:
+      - { label: "Tiêu đề", name: "title", widget: "string" }
+      - { label: "Ngày đăng", name: "date", widget: "datetime" }
+      - label: "Chuyên mục"
+        name: "category"
+        widget: "select"
+        options: ["CEH", "LEGAL-HACKING", "nghien-cuu", "SDN", "Ebooks"]
+      - { label: "Đoạn trích (hiện ở danh sách)", name: "excerpt", widget: "text", required: false }
+      - { label: "Ảnh bìa", name: "cover", widget: "image", required: false }
+      - { label: "Nháp (chưa xuất bản)", name: "draft", widget: "boolean", default: false }
+      - { label: "Nội dung", name: "body", widget: "markdown" }

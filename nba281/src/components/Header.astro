@@ -1,0 +1,69 @@
+---
+const nav = [
+  { label: 'HOME', href: '/' },
+  { label: 'CEH', href: '/chuyen-muc/ceh/' },
+  { label: 'MCSA/CCNA', href: '/chuyen-muc/nghien-cuu/' },
+  { label: 'LEGAL-HACKING', href: '/chuyen-muc/legal-hacking/' },
+  { label: 'SDN', href: '/chuyen-muc/sdn/' },
+  { label: 'EBOOKS', href: '/chuyen-muc/ebooks/' },
+];
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <span class="brand-mark">NBA</span><span class="brand-num">281</span>
+    </a>
+    <nav aria-label="Trình đơn chính">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--ink) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand:hover { text-decoration: none; }
+  .brand-mark { color: var(--text); }
+  .brand-num { color: var(--accent); }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.4rem;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+  }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+</style>

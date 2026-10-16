@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+
+const allPosts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const recent = allPosts.slice(0, 5);
+
+const categoryCounts = allPosts.reduce((acc, p) => {
+  acc[p.data.category] = (acc[p.data.category] || 0) + 1;
+  return acc;
+}, {});
+
+const categorySlug = (c) => c.toLowerCase();
+---
+<aside class="sidebar">
+  <section>
+    <h3>Chuyên mục</h3>
+    <ul class="plain">
+      {Object.entries(categoryCounts).map(([cat, count]) => (
+        <li>
+          <a href={`/chuyen-muc/${categorySlug(cat)}/`}>{cat}</a>
+          <span class="count">{count}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h3>Bài mới</h3>
+    <ul class="plain">
+      {recent.map((p) => (
+        <li>
+          <a href={`/bai-viet/${p.slug}/`}>{p.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h3>NBA 281 — YouTube</h3>
+    <div class="video">
+      <iframe
+        src="https://www.youtube.com/embed/videoseries?list=PLCGCn_dOfajK0iZFpDCiZ0TlP9sXM7GWv"
+        title="NBA281 YouTube playlist"
+        loading="lazy"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+</aside>
+
+<style>
+  .sidebar { display: flex; flex-direction: column; gap: 2rem; }
+  h3 {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+  .plain { list-style: none; margin: 0; padding: 0; }
+  .plain li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.92rem;
+  }
+  .plain li:last-child { border-bottom: none; }
+  .plain a { color: var(--text); }
+  .plain a:hover { color: var(--accent); text-decoration: none; }
+  .count {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+  .video {
+    position: relative;
+    aspect-ratio: 16/9;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .video iframe {
+    width: 100%; height: 100%; border: 0;
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+const { title, date, category, cover, excerpt } = post.data;
+const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={title} description={excerpt}>
+  <article class="wrap article">
+    <header>
+      <p class="meta">
+        <span class="tag">{category}</span>
+        <time>{dateStr}</time>
+      </p>
+      <h1>{title}</h1>
+    </header>
+    {cover && <img class="cover" src={cover} alt="" />}
+    <div class="prose">
+      <Content />
+    </div>
+    <p class="back"><a href="/">← Về trang chủ</a></p>
+  </article>
+</Base>
+
+<style>
+  .article {
+    max-width: var(--max-content);
+    padding-top: 2.5rem;
+    padding-bottom: 4rem;
+  }
+  h1 { font-size: 1.9rem; margin-top: 0.4em; }
+  .cover {
+    width: 100%;
+    margin: 1.5rem 0;
+    border: 1px solid var(--line);
+  }
+  .back {
+    margin-top: 3rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+  }
+  .back a { font-family: var(--font-mono); font-size: 0.85rem; }
+</style>
