@@ -1,28 +1,56 @@
 ---
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import '../styles/global.css';
-
-const { title, description = 'Ghi chép học CEH, mạng và bảo mật — NBA281.' } = Astro.props;
-const pageTitle = title ? `${title} — NBA281` : 'NBA281';
+interface Props {
+	title: string;
+}
+const { title } = Astro.props;
 ---
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230b1113%22/><text x=%2250%22 y=%2262%22 font-size=%2240%22 fill=%22%234fc3d9%22 text-anchor=%22middle%22 font-family=%22monospace%22>N</text></svg>" />
-  <title>{pageTitle}</title>
-  <meta name="description" content={description} />
-  <meta property="og:title" content={pageTitle} />
-  <meta property="og:description" content={description} />
-  <meta property="og:type" content="website" />
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>{title} | Người Bí An 281</title>
+	<script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-  <Header />
-  <main>
-    <slot />
-  </main>
-  <Footer />
+<body class="bg-gray-100 text-gray-800 font-sans leading-relaxed">
+	<!-- Header -->
+	<header class="bg-white border-b border-gray-200 py-6 mb-8 shadow-sm">
+		<div class="max-w-5xl mx-auto px-4">
+			<h1 class="text-3xl font-bold tracking-tight text-gray-900">
+				<a href="/">NGƯỜI BÍ ẨN 281</a>
+			</h1>
+			<p class="text-sm text-gray-500 mt-1">Chia sẻ thủ thuật & Quản trị hệ thống IT</p>
+		</div>
+	</header>
+
+	<!-- Main Content + Sidebar -->
+	<div class="max-w-5xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+		<!-- Cột bài viết bên trái (Chiếm 2/3) -->
+		<main class="md:col-span-2 space-y-6">
+			<slot />
+		</main>
+
+		<!-- Sidebar bên phải (Chiếm 1/3) -->
+		<aside class="space-y-6">
+			<div class="bg-white p-5 rounded border border-gray-200 shadow-sm">
+				<h3 class="font-bold text-gray-900 border-b border-gray-200 pb-2 mb-3 uppercase text-sm">Giới thiệu</h3>
+				<p class="text-sm text-gray-600">Blog chia sẻ kiến thức, kinh nghiệm thực tế về Server, Mạng, Bảo mật và Quản trị hệ thống.</p>
+			</div>
+			
+			<div class="bg-white p-5 rounded border border-gray-200 shadow-sm">
+				<h3 class="font-bold text-gray-900 border-b border-gray-200 pb-2 mb-3 uppercase text-sm">Chuyên mục</h3>
+				<ul class="text-sm space-y-2 text-blue-600">
+					<li><a href="#" class="hover:underline">Quản trị Hệ thống</a></li>
+					<li><a href="#" class="hover:underline">Mạng & Security</a></li>
+					<li><a href="#" class="hover:underline">Thủ thuật & Tools</a></li>
+				</ul>
+			</div>
+		</aside>
+	</div>
+
+	<!-- Footer -->
+	<footer class="bg-white border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+		<p>© 2026 NBA281 — Powered by Astro & Netlify</p>
+	</footer>
 </body>
 </html>
