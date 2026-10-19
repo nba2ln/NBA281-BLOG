@@ -1,12 +1,25 @@
 ---
+import { getCollection } from 'astro:content';
+
 const nav = [
-  { label: 'TRANG CHỦ', href: '/', icon: '⌂' },
-  { label: 'CEH', href: '/chuyen-muc/ceh/', icon: '🛡' },
-  { label: 'NGHIÊN CỨU', href: '/chuyen-muc/nghien-cuu/', icon: '🔎' },
-  { label: 'LEGAL-HACKING', href: '/chuyen-muc/legal-hacking/', icon: '⚑' },
-  { label: 'SDN', href: '/chuyen-muc/sdn/', icon: '◈' },
-  { label: 'EBOOKS', href: '/chuyen-muc/ebooks/', icon: '▤' },
+  { label: 'TRANG CHỦ', href: '/', icon: '⌂', category: null },
+  { label: 'CEH', href: '/chuyen-muc/ceh/', icon: '🛡', category: 'CEH' },
+  { label: 'NGHIÊN CỨU', href: '/chuyen-muc/nghien-cuu/', icon: '🔎', category: 'nghien-cuu' },
+  { label: 'LEGAL-HACKING', href: '/chuyen-muc/legal-hacking/', icon: '⚑', category: 'LEGAL-HACKING' },
+  { label: 'SDN', href: '/chuyen-muc/sdn/', icon: '◈', category: 'SDN' },
+  { label: 'EBOOKS', href: '/chuyen-muc/ebooks/', icon: '▤', category: 'Ebooks' },
 ];
+
+const allPosts = await getCollection('posts', ({ data }) => !data.draft);
+
+const navWithSub = nav.map((item) => {
+  if (!item.category) return { ...item, sub: [] };
+  const sub = allPosts
+    .filter((p) => p.data.category === item.category)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+    .slice(0, 5);
+  return { ...item, sub };
+});
 ---
 <header class="site-header">
   <div class="wrap bar">
@@ -15,8 +28,20 @@ const nav = [
     </a>
     <nav aria-label="Trình đơn chính">
       <ul>
-        {nav.map((item) => (
-          <li><a href={item.href}><span class="nav-icon" aria-hidden="true">{item.icon}</span>{item.label}</a></li>
+        {navWithSub.map((item) => (
+          <li class:list={['nav-item', { 'has-sub': item.sub.length > 0 }]}>
+            <a href={item.href}><span class="nav-icon" aria-hidden="true">{item.icon}</span>{item.label}</a>
+            {item.sub.length > 0 && (
+              <div class="dropdown">
+                <ul>
+                  {item.sub.map((p) => (
+                    <li><a href={`/bai-viet/${p.slug}/`}>{p.data.title}</a></li>
+                  ))}
+                </ul>
+                <a class="dropdown-all" href={item.href}>Xem tất cả {item.label} →</a>
+              </div>
+            )}
+          </li>
         ))}
       </ul>
     </nav>
@@ -60,7 +85,7 @@ const nav = [
     padding: 0;
     flex-wrap: wrap;
   }
-  nav a {
+  nav > ul > li > a {
     display: inline-flex;
     align-items: center;
     gap: 0.4em;
@@ -68,9 +93,69 @@ const nav = [
     font-family: var(--font-mono);
     font-size: 0.78rem;
     letter-spacing: 0.02em;
+    padding: 0.4rem 0;
   }
-  nav a:hover { color: var(--accent); text-decoration: none; }
+  nav > ul > li > a:hover { color: var(--accent); text-decoration: none; }
   .nav-icon { font-size: 0.95em; color: var(--accent); }
+
+  .nav-item { position: relative; }
+  .nav-item.has-sub > a::after {
+    content: '▾';
+    margin-left: 0.25em;
+    font-size: 0.7em;
+    opacity: 0.6;
+  }
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+    padding: 0.7rem;
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 6px;
+    transition: opacity 0.15s ease, translate 0.15s ease, visibility 0.15s;
+    z-index: 20;
+  }
+  .nav-item:hover .dropdown,
+  .nav-item:focus-within .dropdown {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+  }
+  .dropdown ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin: 0;
+    padding: 0;
+  }
+  .dropdown ul a {
+    display: block;
+    padding: 0.5rem 0.6rem;
+    border-radius: 5px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+  .dropdown ul a:hover { background: var(--surface-raised); color: var(--accent); text-decoration: none; }
+  .dropdown-all {
+    display: block;
+    margin-top: 0.4rem;
+    padding: 0.5rem 0.6rem;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+  .dropdown-all:hover { text-decoration: none; opacity: 0.8; }
   .search-btn {
     font-size: 1.1rem;
     color: var(--text-muted);
