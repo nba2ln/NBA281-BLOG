@@ -1,10 +1,13 @@
 ---
-title: "Backups SW, R Cisco"
+title: Backups SW, R Cisco
 date: 2022-03-29
-category: "CEH"
-excerpt: "Để sao lưu cấu hình Switch, Router đã thiết lập, việc đầu cần là cài đặt TFTP..."
+category: CEH
+excerpt: Để sao lưu cấu hình Switch, Router đã thiết lập, việc đầu cần là cài
+  đặt TFTP...
+cover: /images/backups-sw-r-cisco-lich-su-hinh-thanh-va-phat-trien-cua-putty.jpg
 draft: false
----Backup R, SW to TFTP
+---
+Backup R, SW to TFTP
 
 Để sao lưu cấu hình Switch, Router đã thiết lập, việc đầu cần là cài đặt TFTP...
 
