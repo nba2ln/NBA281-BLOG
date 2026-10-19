@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 const allPosts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const recent = allPosts.slice(0, 5);
+const recent = allPosts.slice(0, 10);
 
 const categoryCounts = allPosts.reduce((acc, p) => {
   acc[p.data.category] = (acc[p.data.category] || 0) + 1;
@@ -27,12 +27,15 @@ const categorySlug = (c) => c.toLowerCase();
   </section>
 
   <section>
-    <h3>Bài mới</h3>
+    <h3>Bài xem nhiều</h3>
     <ol class="ranked">
       {recent.map((p, i) => (
         <li>
-          <span class="rank">{i + 1}</span>
-          <a href={`/bai-viet/${p.slug}/`}>{p.data.title}</a>
+          <span class="rank">{String(i + 1).padStart(2, '0')}</span>
+          <div class="ranked-body">
+            <a href={`/bai-viet/${p.slug}/`}>{p.data.title}</a>
+            <span class="shares">⇪ CHIA SẺ</span>
+          </div>
         </li>
       ))}
     </ol>
@@ -89,19 +92,26 @@ const categorySlug = (c) => c.toLowerCase();
   }
   .ranked li {
     display: flex;
-    align-items: baseline;
+    align-items: flex-start;
     gap: 0.7rem;
   }
   .rank {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     color: var(--line);
     flex-shrink: 0;
-    width: 1.3em;
+    width: 1.5em;
   }
+  .ranked-body { display: flex; flex-direction: column; gap: 0.3rem; }
   .ranked a { color: var(--text); font-size: 0.92rem; line-height: 1.35; }
   .ranked a:hover { color: var(--accent); text-decoration: none; }
+  .shares {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+  }
   .video {
     position: relative;
     aspect-ratio: 16/9;

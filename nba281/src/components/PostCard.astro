@@ -3,20 +3,33 @@ const { post, featured = false } = Astro.props;
 const { title, date, category, excerpt, cover } = post.data;
 const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<article class:list={['card', { featured }]}>
-  {cover && (
-    <a href={`/bai-viet/${post.slug}/`} class="cover">
-      <img src={cover} alt="" loading="lazy" />
-      <span class="tag tag-float">{category}</span>
+{featured ? (
+  <article class="card hero">
+    <a href={`/bai-viet/${post.slug}/`} class="hero-link">
+      {cover && <img src={cover} alt="" loading="lazy" />}
+      <div class="hero-overlay">
+        <span class="tag tag-float">{category}</span>
+        <h2>{title}</h2>
+        <p class="meta"><time>{dateStr}</time></p>
+      </div>
     </a>
-  )}
-  <div class="body">
-    {!cover && <p class="meta"><span class="tag">{category}</span></p>}
-    <h2><a href={`/bai-viet/${post.slug}/`}>{title}</a></h2>
-    {excerpt && <p class="excerpt">{excerpt}</p>}
-    <p class="meta"><time>{dateStr}</time></p>
-  </div>
-</article>
+  </article>
+) : (
+  <article class="card">
+    {cover && (
+      <a href={`/bai-viet/${post.slug}/`} class="cover">
+        <img src={cover} alt="" loading="lazy" />
+        <span class="tag tag-float">{category}</span>
+      </a>
+    )}
+    <div class="body">
+      {!cover && <p class="meta"><span class="tag">{category}</span></p>}
+      <h2><a href={`/bai-viet/${post.slug}/`}>{title}</a></h2>
+      {excerpt && <p class="excerpt">{excerpt}</p>}
+      <p class="meta"><time>{dateStr}</time></p>
+    </div>
+  </article>
+)}
 
 <style>
   .card {
@@ -29,9 +42,26 @@ const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long'
     transition: box-shadow 0.15s ease, transform 0.15s ease;
   }
   .card:hover { box-shadow: 0 6px 18px rgba(20, 40, 70, 0.08); transform: translateY(-2px); }
-  .featured { grid-column: 1 / -1; flex-direction: row; }
-  .featured .cover { width: 48%; flex-shrink: 0; }
-  .featured h2 { font-size: 1.5rem; }
+  .hero { grid-column: 1 / -1; }
+  .hero-link { position: relative; display: block; }
+  .hero-link img {
+    width: 100%;
+    aspect-ratio: 21/9;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-overlay {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 2.2rem 1.5rem 1.3rem;
+    background: linear-gradient(to top, rgba(10,16,20,0.88) 0%, rgba(10,16,20,0.35) 60%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .hero-overlay .tag-float { position: static; align-self: flex-start; }
+  .hero-overlay h2 { color: #fff; font-size: 1.7rem; margin: 0; }
+  .hero-overlay .meta { color: rgba(255,255,255,0.75); margin: 0; }
   .cover { position: relative; display: block; }
   .cover img {
     width: 100%;

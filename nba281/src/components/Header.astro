@@ -1,11 +1,11 @@
 ---
 const nav = [
-  { label: 'HOME', href: '/' },
-  { label: 'CEH', href: '/chuyen-muc/ceh/' },
-  { label: 'MCSA/CCNA', href: '/chuyen-muc/nghien-cuu/' },
-  { label: 'LEGAL-HACKING', href: '/chuyen-muc/legal-hacking/' },
-  { label: 'SDN', href: '/chuyen-muc/sdn/' },
-  { label: 'EBOOKS', href: '/chuyen-muc/ebooks/' },
+  { label: 'TRANG CHỦ', href: '/', icon: '⌂' },
+  { label: 'CEH', href: '/chuyen-muc/ceh/', icon: '🛡' },
+  { label: 'NGHIÊN CỨU', href: '/chuyen-muc/nghien-cuu/', icon: '🔎' },
+  { label: 'LEGAL-HACKING', href: '/chuyen-muc/legal-hacking/', icon: '⚑' },
+  { label: 'SDN', href: '/chuyen-muc/sdn/', icon: '◈' },
+  { label: 'EBOOKS', href: '/chuyen-muc/ebooks/', icon: '▤' },
 ];
 ---
 <header class="site-header">
@@ -16,10 +16,11 @@ const nav = [
     <nav aria-label="Trình đơn chính">
       <ul>
         {nav.map((item) => (
-          <li><a href={item.href}>{item.label}</a></li>
+          <li><a href={item.href}><span class="nav-icon" aria-hidden="true">{item.icon}</span>{item.label}</a></li>
         ))}
       </ul>
     </nav>
+    <a class="search-btn" href="#" aria-label="Tìm kiếm">⌕</a>
   </div>
 </header>
 
@@ -60,10 +61,27 @@ const nav = [
     flex-wrap: wrap;
   }
   nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
     color: var(--text-muted);
     font-family: var(--font-mono);
     font-size: 0.78rem;
     letter-spacing: 0.02em;
   }
   nav a:hover { color: var(--accent); text-decoration: none; }
+  .nav-icon { font-size: 0.95em; color: var(--accent); }
+  .search-btn {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    border: 1px solid var(--line);
+    width: 2.1rem;
+    height: 2.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .search-btn:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
 </style>
