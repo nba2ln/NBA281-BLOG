@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -14,35 +15,78 @@ const { post } = Astro.props;
 const { Content } = await post.render();
 const { title, date, category, cover, excerpt } = post.data;
 const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const related = (await getCollection('posts', ({ data, slug }) =>
+  !data.draft && data.category === category && slug !== post.slug
+))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
 ---
 <Base title={title} description={excerpt}>
-  <article class="wrap article">
-    <header>
+  {cover ? (
+    <header class="hero">
+      <img src={cover} alt="" />
+      <div class="hero-overlay">
+        <div class="wrap">
+          <span class="tag tag-float">{category}</span>
+          <h1>{title}</h1>
+          <p class="meta"><time>{dateStr}</time></p>
+        </div>
+      </div>
+    </header>
+  ) : (
+    <header class="wrap no-cover-head">
       <p class="meta">
         <span class="tag">{category}</span>
         <time>{dateStr}</time>
       </p>
       <h1>{title}</h1>
     </header>
-    {cover && <img class="cover" src={cover} alt="" />}
+  )}
+
+  <article class="wrap article">
     <div class="prose">
       <Content />
     </div>
     <p class="back"><a href="/">← Về trang chủ</a></p>
   </article>
+
+  {related.length > 0 && (
+    <section class="wrap related">
+      <h2>Bài liên quan</h2>
+      <div class="grid">
+        {related.map((p) => <PostCard post={p} />)}
+      </div>
+    </section>
+  )}
 </Base>
 
 <style>
+  .hero { position: relative; }
+  .hero img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-overlay {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 3rem 0 1.8rem;
+    background: linear-gradient(to top, rgba(10,16,20,0.92) 0%, rgba(10,16,20,0.45) 65%, transparent 100%);
+  }
+  .hero-overlay .wrap { max-width: var(--max-content); }
+  .hero-overlay h1 { color: #fff; font-size: 2rem; margin: 0.4em 0 0.2em; }
+  .hero-overlay .meta { color: rgba(255,255,255,0.75); margin: 0; }
+  .tag-float { background: var(--accent); color: #fff; border: none; font-family: var(--font-mono); }
+
+  .no-cover-head { max-width: var(--max-content); padding-top: 2.5rem; }
+  .no-cover-head h1 { font-size: 1.9rem; margin-top: 0.4em; }
+
   .article {
     max-width: var(--max-content);
-    padding-top: 2.5rem;
-    padding-bottom: 4rem;
-  }
-  h1 { font-size: 1.9rem; margin-top: 0.4em; }
-  .cover {
-    width: 100%;
-    margin: 1.5rem 0;
-    border: 1px solid var(--line);
+    padding-top: 2rem;
+    padding-bottom: 3rem;
   }
   .back {
     margin-top: 3rem;
@@ -50,4 +94,27 @@ const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long'
     border-top: 1px solid var(--line);
   }
   .back a { font-family: var(--font-mono); font-size: 0.85rem; }
+
+  .related {
+    max-width: var(--max-page);
+    padding-bottom: 3.5rem;
+    border-top: 1px solid var(--line);
+    padding-top: 2rem;
+  }
+  .related h2 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+  }
+  .related .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.3rem;
+  }
+  @media (max-width: 760px) {
+    .related .grid { grid-template-columns: 1fr; }
+    .hero-overlay h1 { font-size: 1.5rem; }
+  }
 </style>

@@ -1,0 +1,133 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostCard from '../../../components/PostCard.astro';
+import Sidebar from '../../../components/Sidebar.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import type { GetStaticPaths, Page } from 'astro';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const categories = ['CEH', 'LEGAL-HACKING', 'nghien-cuu', 'SDN', 'Ebooks'];
+  const allPosts = await getCollection('posts', ({ data }) => !data.draft);
+
+  return categories.flatMap((cat) => {
+    const posts = allPosts
+      .filter((p) => p.data.category === cat)
+      .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+    return paginate(posts, {
+      params: { category: cat.toLowerCase() },
+      props: { categoryName: cat },
+      pageSize: 9,
+    });
+  });
+}) satisfies GetStaticPaths;
+
+const { page, categoryName } = Astro.props as {
+  page: Page<CollectionEntry<'posts'>>;
+  categoryName: string;
+};
+---
+<Base title={categoryName}>
+  <div class="wrap layout">
+    <div class="main-col reveal">
+      <p class="eyebrow">Chuyên mục · trang {page.currentPage}/{page.lastPage}</p>
+      <h1>{categoryName}</h1>
+      <div class="grid">
+        {page.data.map((p) => <PostCard post={p} />)}
+      </div>
+      {page.data.length === 0 && <p class="empty">Chưa có bài viết trong chuyên mục này.</p>}
+
+      {page.lastPage > 1 && (
+        <nav class="pager" aria-label="Phân trang">
+          <a
+            class:list={['pager-btn', { disabled: !page.url.prev }]}
+            href={page.url.prev || '#'}
+            aria-disabled={!page.url.prev}
+          >← Trước</a>
+
+          <span class="pager-pages">
+            {Array.from({ length: page.lastPage }, (_, i) => i + 1).map((n) => (
+              n === page.currentPage ? (
+                <span class="pager-num current">{n}</span>
+              ) : (
+                <a class="pager-num" href={n === 1 ? `/chuyen-muc/${categoryName.toLowerCase()}/` : `/chuyen-muc/${categoryName.toLowerCase()}/${n}/`}>{n}</a>
+              )
+            ))}
+          </span>
+
+          <a
+            class:list={['pager-btn', { disabled: !page.url.next }]}
+            href={page.url.next || '#'}
+            aria-disabled={!page.url.next}
+          >Sau →</a>
+        </nav>
+      )}
+    </div>
+    <Sidebar />
+  </div>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 2.5rem;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+  }
+  .main-col { max-width: none; }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+  h1 { margin-top: 0.2em; margin-bottom: 1.2em; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.3rem;
+  }
+  .empty { color: var(--text-muted); }
+
+  .pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .pager-btn {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text);
+    padding: 0.5em 0.9em;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+  }
+  .pager-btn:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+  .pager-btn.disabled { opacity: 0.35; pointer-events: none; }
+  .pager-pages { display: flex; gap: 0.5rem; }
+  .pager-num {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    color: var(--text-muted);
+  }
+  .pager-num:hover { color: var(--accent); text-decoration: none; }
+  .pager-num.current {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
