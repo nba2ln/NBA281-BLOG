@@ -5,22 +5,50 @@ import Sidebar from '../components/Sidebar.astro';
 import Newsflash from '../components/Newsflash.astro';
 import { getCollection } from 'astro:content';
 
-const posts = (await getCollection('posts', ({ data }) => !data.draft))
+const CATEGORY_ORDER = ['CEH', 'LEGAL-HACKING', 'SDN', 'nghien-cuu', 'Ebooks'];
+const categorySlug = (c: string) => c.toLowerCase();
+
+const allPosts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const [featured, ...rest] = posts;
+// Trang chủ chỉ hiển thị 1 bài nổi bật + 4 bài mới nhất tiếp theo,
+// phần còn lại gộp vào các khối theo chuyên mục bên dưới.
+const [featured, ...latestRest] = allPosts;
+const latest = latestRest.slice(0, 4);
+
+const categoryBlocks = CATEGORY_ORDER.map((cat) => ({
+  name: cat,
+  posts: allPosts.filter((p) => p.data.category === cat).slice(0, 4),
+})).filter((block) => block.posts.length > 0);
 ---
 <Base>
   <Newsflash />
   <div class="wrap layout">
     <div class="main-col reveal">
-      <div class="grid">
-        {featured && <PostCard post={featured} featured />}
-        {rest.map((p) => <PostCard post={p} />)}
-      </div>
-      {posts.length === 0 && (
+      {allPosts.length === 0 && (
         <p class="empty">Chưa có bài viết nào. Vào <a href="/admin/">/admin</a> để viết bài đầu tiên.</p>
       )}
+
+      {featured && (
+        <section class="block">
+          <div class="grid">
+            <PostCard post={featured} featured />
+            {latest.map((p) => <PostCard post={p} />)}
+          </div>
+        </section>
+      )}
+
+      {categoryBlocks.map((block) => (
+        <section class="block">
+          <div class="block-head">
+            <h2>{block.name}</h2>
+            <a class="see-all" href={`/chuyen-muc/${categorySlug(block.name)}/`}>Xem tất cả →</a>
+          </div>
+          <div class="grid">
+            {block.posts.map((p) => <PostCard post={p} />)}
+          </div>
+        </section>
+      ))}
     </div>
     <Sidebar />
   </div>
@@ -35,6 +63,29 @@ const [featured, ...rest] = posts;
     padding-bottom: 3rem;
   }
   .main-col { max-width: none; }
+  .block { margin-bottom: 2.8rem; }
+  .block:last-child { margin-bottom: 0; }
+  .block-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .block-head h2 {
+    font-size: 1.15rem;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .see-all {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+  .see-all:hover { color: var(--accent); text-decoration: none; }
   .grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);

@@ -11,7 +11,8 @@ function timeAgo(date: Date) {
   if (hours < 1) return 'vừa xong';
   if (hours < 24) return `${hours} giờ trước`;
   const days = Math.floor(hours / 24);
-  return `${days} ngày trước`;
+  if (days < 30) return `${days} ngày trước`;
+  return date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'numeric', year: 'numeric' });
 }
 ---
 {posts.length > 0 && (
