@@ -1,11 +1,13 @@
 ---
-title: "Cách sử dụng AnyRun để phân tích mã độc chuyên sâu"
+title: Cách sử dụng AnyRun để phân tích mã độc chuyên sâu
 date: 2024-06-06
-category: "CEH"
-excerpt: "Dịch vụ phân tích phần mềm độc hại trực tuyến tương tác để nghiên cứu động và tĩnh về hầu hết các loại mối đe dọa sử dụng bất kỳ môi trường nào."
-cover: "/images/cach-su-dung-anyrun-de-phan-tich-ma-doc-chuyen-sau-2024-06-06_111800.jpg"
+category: CEH
+excerpt: Dịch vụ phân tích phần mềm độc hại trực tuyến tương tác để nghiên cứu
+  động và tĩnh về hầu hết các loại mối đe dọa sử dụng bất kỳ môi trường nào.
+cover: /images/images.png
 draft: false
----## Tổng quan
+---
+## Tổng quan
 
 ANY.RUN là gì?
 
