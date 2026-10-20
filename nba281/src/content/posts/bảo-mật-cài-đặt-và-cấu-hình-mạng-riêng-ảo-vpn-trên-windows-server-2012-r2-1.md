@@ -3,7 +3,7 @@ title: Bảo Mật - Cài đặt và Cấu hình mạng riêng ảo VPN trên Wi
 date: 2024-06-06
 category: nghien-cuu
 excerpt: "Trong Lab sẽ hướng dẫn chi tiết cấu hình từng giai đoạn:"
-cover: /images/bao-mat-cai-dat-va-cau-hinh-mang-rieng-ao-vpn-tren-windows-server-2012-r2-anh.png
+cover: /images/июнь-19-_04.png
 draft: false
 ---
 Trong Lab sẽ hướng dẫn chi tiết cấu hình từng giai đoạn:
