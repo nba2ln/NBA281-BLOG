@@ -1,11 +1,12 @@
 ---
-title: "Bảo Mật - Cài đặt và Cấu hình mạng riêng ảo VPN trên Windows Server 2012 R2"
+title: Bảo Mật - Cài đặt và Cấu hình mạng riêng ảo VPN trên Windows Server 2012 R2
 date: 2024-06-06
-category: "nghien-cuu"
+category: nghien-cuu
 excerpt: "Trong Lab sẽ hướng dẫn chi tiết cấu hình từng giai đoạn:"
-cover: "/images/bao-mat-cai-dat-va-cau-hinh-mang-rieng-ao-vpn-tren-windows-server-2012-r2-anh.png"
+cover: /images/backups-sw-r-cisco-anh-2.png
 draft: false
----Trong Lab sẽ hướng dẫn chi tiết cấu hình từng giai đoạn:
+---
+Trong Lab sẽ hướng dẫn chi tiết cấu hình từng giai đoạn:
 
 **Phụ lục**
 
