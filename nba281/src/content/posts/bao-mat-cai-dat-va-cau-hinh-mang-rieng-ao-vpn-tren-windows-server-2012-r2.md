@@ -3,7 +3,7 @@ title: Bảo Mật - Cài đặt và Cấu hình mạng riêng ảo VPN trên Wi
 date: 2024-06-06
 category: nghien-cuu
 excerpt: "Trong Lab sẽ hướng dẫn chi tiết cấu hình từng giai đoạn:"
-cover: ""
+cover: /images/июнь-19-_04.jpg
 draft: false
 ---
 Trong Lab sẽ hướng dẫn chi tiết cấu hình từng giai đoạn:
