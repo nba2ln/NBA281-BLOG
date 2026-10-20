@@ -1,15 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  --ink: #f4f6f9;
+  --ink: #eef1f6;
   --surface: #ffffff;
-  --surface-raised: #eef2f7;
-  --line: #e1e7ee;
+  --surface-raised: #f5f7fa;
+  --line: #e6eaf0;
   --text: #19242e;
   --text-muted: #6b7684;
   --accent: #2f8bf0;
   --accent-dim: #1f6fc9;
   --amber: #f0a22f;
+  --card-shadow: 0 1px 2px rgba(20,40,70,0.04), 0 4px 14px rgba(20,40,70,0.06);
 
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Source Serif 4', Georgia, serif;

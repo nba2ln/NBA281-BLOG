@@ -1,35 +1,26 @@
 ---
-const { post, featured = false } = Astro.props;
-const { title, date, category, excerpt, cover } = post.data;
-const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
+// Prop "featured" được giữ lại để tương thích ngược nhưng không còn dùng để
+// phóng to thẻ — mọi thẻ giờ đồng kích thước kiểu ô dashboard.
+const { post } = Astro.props;
+const { title, date, category, cover } = post.data;
+const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'short' });
 ---
-{featured ? (
-  <article class="card hero">
-    <a href={`/bai-viet/${post.slug}/`} class="hero-link">
-      {cover && <img src={cover} alt="" loading="lazy" />}
-      <div class="hero-overlay">
-        <span class="tag tag-float">{category}</span>
-        <h2>{title}</h2>
-        <p class="meta"><time>{dateStr}</time></p>
-      </div>
-    </a>
-  </article>
-) : (
-  <article class="card">
-    {cover && (
-      <a href={`/bai-viet/${post.slug}/`} class="cover">
-        <img src={cover} alt="" loading="lazy" />
-        <span class="tag tag-float">{category}</span>
-      </a>
+<article class="card">
+  <a href={`/bai-viet/${post.slug}/`} class="cover">
+    {cover ? (
+      <img src={cover} alt="" loading="lazy" />
+    ) : (
+      <div class="no-cover" aria-hidden="true">{category.slice(0, 2).toUpperCase()}</div>
     )}
-    <div class="body">
-      {!cover && <p class="meta"><span class="tag">{category}</span></p>}
-      <h2><a href={`/bai-viet/${post.slug}/`}>{title}</a></h2>
-      {excerpt && <p class="excerpt">{excerpt}</p>}
-      <p class="meta"><time>{dateStr}</time></p>
-    </div>
-  </article>
-)}
+  </a>
+  <div class="body">
+    <p class="meta">
+      <span class="tag">{category}</span>
+      <time>{dateStr}</time>
+    </p>
+    <h2><a href={`/bai-viet/${post.slug}/`}>{title}</a></h2>
+  </div>
+</article>
 
 <style>
   .card {
@@ -37,63 +28,55 @@ const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long'
     flex-direction: column;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: 12px;
     overflow: hidden;
+    box-shadow: var(--card-shadow);
     transition: box-shadow 0.15s ease, transform 0.15s ease;
+    height: 100%;
   }
-  .card:hover { box-shadow: 0 6px 18px rgba(20, 40, 70, 0.08); transform: translateY(-2px); }
-  .hero { grid-column: 1 / -1; }
-  .hero-link { position: relative; display: block; }
-  .hero-link img {
+  .card:hover { box-shadow: 0 2px 4px rgba(20,40,70,0.06), 0 10px 22px rgba(20,40,70,0.1); transform: translateY(-2px); }
+  .cover { display: block; }
+  .cover img {
     width: 100%;
-    aspect-ratio: 21/9;
+    aspect-ratio: 4/3;
     object-fit: cover;
     display: block;
   }
-  .hero-overlay {
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    padding: 2.2rem 1.5rem 1.3rem;
-    background: linear-gradient(to top, rgba(10,16,20,0.88) 0%, rgba(10,16,20,0.35) 60%, transparent 100%);
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  .hero-overlay .tag-float { position: static; align-self: flex-start; }
-  .hero-overlay h2 { color: #fff; font-size: 1.7rem; margin: 0; }
-  .hero-overlay .meta { color: rgba(255,255,255,0.75); margin: 0; }
-  .cover { position: relative; display: block; }
-  .cover img {
+  .no-cover {
     width: 100%;
-    height: 100%;
-    aspect-ratio: 16/10;
-    object-fit: cover;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-raised);
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
   }
-  .tag-float {
-    position: absolute;
-    left: 0.7rem;
-    bottom: 0.7rem;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    font-family: var(--font-mono);
-  }
-  .body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
-  h2 { font-size: 1.05rem; margin: 0; line-height: 1.35; }
-  h2 a { color: var(--text); }
-  h2 a:hover { color: var(--accent); text-decoration: none; }
-  .excerpt {
-    color: var(--text-muted);
-    font-size: 0.9rem;
+  .body { padding: 0.8rem 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+  .meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
     margin: 0;
+  }
+  .meta time { color: var(--text-muted); font-size: 0.72rem; font-family: var(--font-mono); flex-shrink: 0; }
+  .tag {
+    font-size: 0.68rem;
+    padding: 0.08em 0.5em;
+  }
+  h2 {
+    font-size: 0.92rem;
+    margin: 0;
+    line-height: 1.35;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .meta { margin: 0; margin-top: auto; padding-top: 0.3rem; }
-  @media (max-width: 640px) {
-    .featured { flex-direction: column; }
-    .featured .cover { width: 100%; }
-  }
+  h2 a { color: var(--text); }
+  h2 a:hover { color: var(--accent); text-decoration: none; }
 </style>
