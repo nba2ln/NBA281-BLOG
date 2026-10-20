@@ -1,11 +1,14 @@
 ---
-title: "Google Chrome Nâng Cấp Bảo Mật “Device Bound Session Credentials” bảo vệ chống đánh cắp cookie."
+title: Google Chrome Nâng Cấp Bảo Mật “Device Bound Session Credentials” bảo vệ
+  chống đánh cắp cookie.
 date: 2024-04-26
-category: "nghien-cuu"
-excerpt: "Một tính năng mới được phát triển thử nghiệm Device Bound Session Credentials gọi tắt là DBSC"
-cover: "/images/google-chrome-nang-cap-bao-mat-device-bound-session-credentials-bao-ve-chong-danh-cap-cookie-2024-04-26_141051.jpg"
+category: nghien-cuu
+excerpt: Một tính năng mới được phát triển thử nghiệm Device Bound Session
+  Credentials gọi tắt là DBSC
+cover: /images/bat-ngay-tinh-nang-moi-cua-chrome-02.png
 draft: false
----Một tính năng mới được phát triển thử nghiệm Device Bound Session Credentials gọi tắt là DBSC
+---
+Một tính năng mới được phát triển thử nghiệm Device Bound Session Credentials gọi tắt là DBSC
 
 Dây là cơ DBSC cũng mới giới thiệu gần đây thôi nó là công cụ đăng nhập nhưng không thông qua trình duyệt tức là xác thực trực tiếp trên thiết bị , Khi hacker đánh cắp cookie như anh độ thì phải xác thực thông qua chính thiết bị mà bạn đang sử dụng nên là việc thay đổi thông tin chắc chắn sẽ khó hơn
 
