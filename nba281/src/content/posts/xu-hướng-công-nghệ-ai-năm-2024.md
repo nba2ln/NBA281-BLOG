@@ -5,7 +5,7 @@ category: CEH
 excerpt: Trí tuệ nhân tạo (AI) sẵn sàng trải qua những bước phát triển mang tính
   biến đổi trong những năm tới. Với những tiến bộ gần đây kể từ khi ChatGPT ra
   đời bởi...
-cover: /images/xu-huong-cong-nghe-ai-nam-2024-image-15.png
+cover: ""
 draft: false
 ---
 Trí tuệ nhân tạo (AI) sẵn sàng trải qua những bước phát triển mang tính biến đổi trong những năm tới. Với những tiến bộ gần đây kể từ khi ChatGPT ra đời bởi OpenAI hay công nghệ đứng sau nó đã cho thấy tiềm năng của AI thực sự đáng kinh ngạc. Bài viết này mình muốn chia sẻ xu hướng AI hàng đầu sẽ định hình bối cảnh công nghệ vào năm 2024 dưới góc độ của bản thân.
