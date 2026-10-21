@@ -4,11 +4,12 @@ const categories = [
   { label: 'LEGAL-HACKING', href: '/chuyen-muc/legal-hacking/' },
   { label: 'NGHIEN-CUU', href: '/chuyen-muc/nghien-cuu/' },
   { label: 'EBOOKS', href: '/chuyen-muc/ebooks/' },
-  { label: 'Hệ thống', href: '/' },
-  { label: 'Mạng', href: '/' },
-  { label: 'Bảo mật', href: '/' },
-  { label: 'Công cụ', href: '/' },
-  { label: 'Khác', href: '/' },
+  // Các chuyên mục chưa có trang riêng (trỏ về '/')
+  { label: 'Hệ thống', href: '/he-thong/', isPlaceholder: true },
+  { label: 'Mạng', href: '/mang/', isPlaceholder: true },
+  { label: 'Bảo mật', href: '/bao-mat/', isPlaceholder: true },
+  { label: 'Công cụ', href: '/cong-cu/', isPlaceholder: true },
+  { label: 'Khác', href: '/khac/', isPlaceholder: true },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -28,11 +29,9 @@ const currentPath = Astro.url.pathname;
         </button>
       </div>
 
-      <!-- Nút chuyển đổi Dark/Light mode có gắn sự kiện click -->
+      <!-- Nút chuyển đổi Dark/Light mode -->
       <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
-        <!-- Icon Mặt trời (Hiển thị khi đang ở chế độ tối) -->
         <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-        <!-- Icon Mặt trăng (Hiển thị khi đang ở chế độ sáng) -->
         <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
 
@@ -49,7 +48,10 @@ const currentPath = Astro.url.pathname;
         Trang chủ
       </a>
       {categories.map((cat) => (
-        <a href={cat.href} class:list={['nav-item', { active: currentPath === cat.href }]}>
+        <a 
+          href={cat.isPlaceholder ? "/" : cat.href} 
+          class:list={['nav-item', { active: !cat.isPlaceholder && currentPath === cat.href }]}
+        >
           {cat.label}
         </a>
       ))}
@@ -58,20 +60,20 @@ const currentPath = Astro.url.pathname;
 </header>
 
 <script>
-  // Xử lý chuyển đổi giao diện Dark/Light mode
-  const themeToggle = document.getElementById('themeToggle');
-  const htmlElement = document.documentElement;
+  document.addEventListener('DOMContentLoaded', () => {
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlElement = document.documentElement;
 
-  // Kiểm tra localStorage hoặc system preference khi tải trang
-  const savedTheme = localStorage.getItem('theme') || 'light';
-  if (savedTheme === 'dark') {
-    htmlElement.classList.add('dark');
-  }
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    if (savedTheme === 'dark') {
+      htmlElement.classList.add('dark');
+    }
 
-  themeToggle?.addEventListener('click', () => {
-    htmlElement.classList.toggle('dark');
-    const isDark = htmlElement.classList.contains('dark');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    themeToggle?.addEventListener('click', () => {
+      htmlElement.classList.toggle('dark');
+      const isDark = htmlElement.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
   });
 </script>
 
@@ -112,7 +114,6 @@ const currentPath = Astro.url.pathname;
     display: flex; align-items: center; justify-content: center;
   }
   
-  /* Logic hiển thị icon Mặt trời / Mặt trăng theo chế độ */
   .sun-icon { display: none; }
   .moon-icon { display: block; }
   :global(html.dark) .sun-icon { display: block; color: #facc15; }
