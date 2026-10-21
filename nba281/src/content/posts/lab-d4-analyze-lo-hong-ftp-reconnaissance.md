@@ -1,10 +1,12 @@
 ---
-title: "LAB D4 - Analyze lỗ hổng FTP Reconnaissance"
+title: LAB D4 - Analyze lỗ hổng FTP Reconnaissance
 date: 2021-06-17
-category: "LEGAL-HACKING"
-excerpt: "Search ftp type:auxiliary"
+category: LEGAL-HACKING
+excerpt: Search ftp type:auxiliary
+cover: /images/lab-d4-analyze-lo-hong-ftp-reconnaissance-anh-60.png
 draft: false
----Msfdb init
+---
+Msfdb init
 
 Msfconsole -q
 
