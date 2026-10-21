@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import Sidebar from '../components/Sidebar.astro';
 import Newsflash from '../components/Newsflash.astro';
+import HeroCarousel from '../components/HeroCarousel.astro';
 import { getCollection } from 'astro:content';
 
 const CATEGORY_ORDER = ['CEH', 'LEGAL-HACKING', 'SDN', 'nghien-cuu', 'Ebooks'];
@@ -11,9 +12,13 @@ const categorySlug = (c: string) => c.toLowerCase();
 const allPosts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-// Khối "Mới nhất": 8 bài gần đây nhất, dạng lưới ô nhỏ đều nhau.
-const latest = allPosts.slice(0, 8);
-const latestSlugs = new Set(latest.map((p) => p.slug));
+// Slider đầu trang: ưu tiên bài có ảnh bìa, lấy tối đa 5 bài mới nhất.
+const slidePosts = allPosts.filter((p) => p.data.cover).slice(0, 5);
+const slideSlugs = new Set(slidePosts.map((p) => p.slug));
+
+// Khối "Mới nhất": 8 bài gần đây nhất (không trùng bài trong slider), dạng lưới ô nhỏ đều nhau.
+const latest = allPosts.filter((p) => !slideSlugs.has(p.slug)).slice(0, 8);
+const latestSlugs = new Set([...slideSlugs, ...latest.map((p) => p.slug)]);
 
 const categoryBlocks = CATEGORY_ORDER.map((cat) => ({
   name: cat,
@@ -26,6 +31,12 @@ const categoryBlocks = CATEGORY_ORDER.map((cat) => ({
     <div class="main-col reveal">
       {allPosts.length === 0 && (
         <p class="empty">Chưa có bài viết nào. Vào <a href="/admin/">/admin</a> để viết bài đầu tiên.</p>
+      )}
+
+      {slidePosts.length > 0 && (
+        <section class="block">
+          <HeroCarousel posts={slidePosts} />
+        </section>
       )}
 
       {latest.length > 0 && (

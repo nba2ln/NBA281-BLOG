@@ -15,6 +15,18 @@ const categorySlug = (c) => c.toLowerCase();
 ---
 <aside class="sidebar">
   <section>
+    <h3>NBA 281 — YouTube</h3>
+    <div class="video">
+      <iframe
+        src="https://www.youtube.com/embed/videoseries?list=PLCGCn_dOfajK0iZFpDCiZ0TlP9sXM7GWv"
+        title="NBA281 YouTube playlist"
+        loading="lazy"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+
+  <section>
     <h3>Chuyên mục</h3>
     <ul class="plain">
       {Object.entries(categoryCounts).map(([cat, count]) => (
@@ -39,18 +51,6 @@ const categorySlug = (c) => c.toLowerCase();
         </li>
       ))}
     </ol>
-  </section>
-
-  <section>
-    <h3>NBA 281 — YouTube</h3>
-    <div class="video">
-      <iframe
-        src="https://www.youtube.com/embed/videoseries?list=PLCGCn_dOfajK0iZFpDCiZ0TlP9sXM7GWv"
-        title="NBA281 YouTube playlist"
-        loading="lazy"
-        allowfullscreen
-      ></iframe>
-    </div>
   </section>
 </aside>
 
