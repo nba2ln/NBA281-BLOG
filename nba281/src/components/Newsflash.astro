@@ -54,7 +54,12 @@ function timeAgo(date: Date) {
     padding: 0.25em 0.6em;
     border-radius: 3px;
   }
-  .scroller { overflow-x: auto; scrollbar-width: none; }
+  .scroller {
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent 0, black 18px, black calc(100% - 28px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, black 18px, black calc(100% - 28px), transparent 100%);
+  }
   .scroller::-webkit-scrollbar { display: none; }
   .scroller ul {
     list-style: none;

@@ -12,13 +12,25 @@ const CATEGORY_STYLE: Record<string, { color: string; icon: string }> = {
   'Ebooks': { color: '#f0a22f', icon: '▤' },
 };
 const style = CATEGORY_STYLE[category] || { color: '#2f8bf0', icon: '●' };
+
+// Mỗi bài không có ảnh bìa sẽ có 1 "khuôn mặt" riêng dựa trên tên bài,
+// thay vì mọi bài cùng chuyên mục trông giống hệt nhau:
+// - chữ cái đầu của tiêu đề làm monogram lớn
+// - góc nghiêng của hoạ tiết sọc được suy ra từ chính slug (ổn định, không đổi mỗi lần build)
+const monogram = (title.trim()[0] || '?').toUpperCase();
+let hash = 0;
+for (const ch of post.slug) hash = (hash * 31 + ch.charCodeAt(0)) % 360;
+const patternAngle = hash;
 ---
 <article class="card" class:list={[{ big }]} style={`--cat-color:${style.color}`}>
   <a href={`/bai-viet/${post.slug}/`} class="cover">
     {cover ? (
       <img src={cover} alt="" loading="lazy" />
     ) : (
-      <div class="no-cover" aria-hidden="true">{style.icon}</div>
+      <div class="no-cover" aria-hidden="true" style={`--pattern-angle:${patternAngle}deg`}>
+        <span class="no-cover-icon">{style.icon}</span>
+        <span class="no-cover-mono">{monogram}</span>
+      </div>
     )}
   </a>
   <div class="body">
@@ -56,16 +68,44 @@ const style = CATEGORY_STYLE[category] || { color: '#2f8bf0', icon: '●' };
     display: block;
   }
   .no-cover {
+    position: relative;
     width: 100%;
     aspect-ratio: 4/3;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--cat-color) 0%, color-mix(in srgb, var(--cat-color) 55%, black) 100%);
+    overflow: hidden;
+    background:
+      repeating-linear-gradient(
+        var(--pattern-angle, 135deg),
+        rgba(255,255,255,0.08) 0px,
+        rgba(255,255,255,0.08) 2px,
+        transparent 2px,
+        transparent 14px
+      ),
+      linear-gradient(135deg, var(--cat-color) 0%, color-mix(in srgb, var(--cat-color) 55%, black) 100%);
     color: #fff;
-    font-size: 2rem;
   }
-  .card.big .no-cover { font-size: 3.2rem; }
+  .no-cover-mono {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 4.5rem;
+    color: rgba(255,255,255,0.16);
+    line-height: 1;
+    user-select: none;
+  }
+  .no-cover-icon {
+    position: relative;
+    font-size: 1.7rem;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25));
+  }
+  .card.big .no-cover-icon { font-size: 2.6rem; }
+  .card.big .no-cover-mono { font-size: 7rem; }
   .body { padding: 0.8rem 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
   .meta {
     display: flex;
