@@ -1,10 +1,12 @@
 ---
-title: "LAB EC5 - Chỉnh sửa chứng cứ để qua mặt Security Analyst điều tra"
+title: LAB EC5 - Chỉnh sửa chứng cứ để qua mặt Security Analyst điều tra
 date: 2021-11-22
-category: "LEGAL-HACKING"
-excerpt: "timestomp c:\\\\\\\\wamp\\\\www\\\\\\\\uploads\\\\\\\\test.txt -v"
+category: LEGAL-HACKING
+excerpt: timestomp c:\\\\wamp\\www\\\\uploads\\\\test.txt -v
+cover: /images/lab-ec5-chinh-sua-chung-cu-de-qua-mat-security-analyst-dieu-tra-anh-10.png
 draft: false
----getsystem
+---
+getsystem
 
 timestomp h
 

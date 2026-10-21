@@ -1,10 +1,12 @@
 ---
-title: "LAB C6 - Commands có ích hay dùng lúc làm Network Penetration Testing"
+title: LAB C6 - Commands có ích hay dùng lúc làm Network Penetration Testing
 date: 2021-11-22
-category: "LEGAL-HACKING"
+category: LEGAL-HACKING
 excerpt: "Tập hợp những câu lệnh:"
+cover: /images/2026-10-21_084618.png
 draft: false
----Tập hợp những câu lệnh:
+---
+Tập hợp những câu lệnh:
 
                • Msfconsole -h (show các câu lệnh)
 
