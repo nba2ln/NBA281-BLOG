@@ -1,10 +1,12 @@
 ---
-title: "CEHv9 Labs all"
+title: CEHv9 Labs all
 date: 2020-06-16
-category: "CEH"
-excerpt: "cehv9-labs-module-00Tải về"
+category: CEH
+excerpt: cehv9-labs-module-00Tải về
+cover: /images/cehv9-labs-all-cropped-proxy.duckduckgo.com_.png
 draft: false
----![](/images/cehv9-labs-all-cropped-proxy.duckduckgo.com_.png)
+---
+![](/images/cehv9-labs-all-cropped-proxy.duckduckgo.com_.png)
 
 [cehv9-labs-module-00](https://nguoibian281.wordpress.com/wp-content/uploads/2020/06/cehv9-labs-module-00.pdf)[Tải về](https://nguoibian281.wordpress.com/wp-content/uploads/2020/06/cehv9-labs-module-00.pdf)
 
