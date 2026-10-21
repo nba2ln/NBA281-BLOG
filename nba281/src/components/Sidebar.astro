@@ -14,7 +14,7 @@ const categoryCounts = allPosts.reduce((acc, p) => {
 const categorySlug = (c) => c.toLowerCase();
 ---
 <aside class="sidebar">
-  <section>
+  <section class="side-card">
     <h3>NBA 281 — YouTube</h3>
     <div class="video">
       <iframe
@@ -26,7 +26,7 @@ const categorySlug = (c) => c.toLowerCase();
     </div>
   </section>
 
-  <section>
+  <section class="side-card">
     <h3>Chuyên mục</h3>
     <ul class="plain">
       {Object.entries(categoryCounts).map(([cat, count]) => (
@@ -38,7 +38,7 @@ const categorySlug = (c) => c.toLowerCase();
     </ul>
   </section>
 
-  <section>
+  <section class="side-card">
     <h3>Bài xem nhiều</h3>
     <ol class="ranked">
       {recent.map((p, i) => (
@@ -55,13 +55,14 @@ const categorySlug = (c) => c.toLowerCase();
 </aside>
 
 <style>
-  .sidebar { display: flex; flex-direction: column; gap: 2rem; }
+  .sidebar { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+  .side-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; box-shadow: var(--card-shadow); }
   h3 {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
     letter-spacing: 0.04em;
-    color: var(--text-muted);
-    margin-bottom: 0.8rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
     font-weight: 500;
   }
   .plain { list-style: none; margin: 0; padding: 0; }
@@ -71,7 +72,7 @@ const categorySlug = (c) => c.toLowerCase();
     gap: 0.6rem;
     padding: 0.5rem 0;
     border-bottom: 1px solid var(--line);
-    font-size: 0.92rem;
+    font-size: 0.84rem;
   }
   .plain li:last-child { border-bottom: none; }
   .plain a { color: var(--text); }
@@ -88,7 +89,7 @@ const categorySlug = (c) => c.toLowerCase();
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
+    gap: 0.7rem;
   }
   .ranked li {
     display: flex;
@@ -104,7 +105,7 @@ const categorySlug = (c) => c.toLowerCase();
     width: 1.5em;
   }
   .ranked-body { display: flex; flex-direction: column; gap: 0.3rem; }
-  .ranked a { color: var(--text); font-size: 0.92rem; line-height: 1.35; }
+  .ranked a { color: var(--text); font-size: 0.82rem; line-height: 1.4; }
   .ranked a:hover { color: var(--accent); text-decoration: none; }
   .shares {
     font-family: var(--font-mono);
@@ -116,7 +117,7 @@ const categorySlug = (c) => c.toLowerCase();
     position: relative;
     aspect-ratio: 16/9;
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 8px;
     overflow: hidden;
   }
   .video iframe {

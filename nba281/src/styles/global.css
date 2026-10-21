@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
   --ink: #eef1f6;
@@ -13,11 +13,11 @@
   --card-shadow: 0 1px 2px rgba(20,40,70,0.04), 0 4px 14px rgba(20,40,70,0.06);
 
   --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --max-content: 42rem;
-  --max-page: 80rem;
+  --max-content: 48rem;
+  --max-page: 76rem;
 
   color-scheme: light;
 }
@@ -54,8 +54,8 @@ body {
   background: var(--ink);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-size: 0.94rem;
+  line-height: 1.6;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -74,6 +74,10 @@ h1, h2, h3, h4 {
 p { margin: 0 0 1.1em; }
 
 img { max-width: 100%; display: block; border-radius: 4px; }
+
+::selection { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 
 .wrap {
   max-width: var(--max-page);
