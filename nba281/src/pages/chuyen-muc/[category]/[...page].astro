@@ -32,7 +32,7 @@ const { page, categoryName } = Astro.props as {
       <p class="eyebrow">Chuyên mục · trang {page.currentPage}/{page.lastPage}</p>
       <h1>{categoryName}</h1>
       <div class="grid">
-        {page.data.map((p) => <PostCard post={p} />)}
+        {page.data.map((p, i) => <PostCard post={p} big={i === 0 && page.currentPage === 1} />)}
       </div>
       {page.data.length === 0 && <p class="empty">Chưa có bài viết trong chuyên mục này.</p>}
 
@@ -85,6 +85,7 @@ const { page, categoryName } = Astro.props as {
   .grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    grid-auto-flow: dense;
     gap: 1rem;
   }
   .empty { color: var(--text-muted); }

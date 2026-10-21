@@ -12,17 +12,22 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content, headings } = await post.render();
 const { title, date, category, cover, excerpt } = post.data;
 const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 
 const related = (await getCollection('posts', ({ data, slug }) =>
   !data.draft && data.category === category && slug !== post.slug
 ))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
+
+const pageUrl = Astro.url.href;
 ---
 <Base title={title} description={excerpt}>
+  <div id="reading-progress" class="reading-progress"></div>
   {cover ? (
     <header class="hero">
       <img src={cover} alt="" />
@@ -45,9 +50,30 @@ const related = (await getCollection('posts', ({ data, slug }) =>
   )}
 
   <article class="wrap article">
+    {toc.length > 1 && (
+      <nav class="toc" aria-label="Mục lục">
+        <p class="toc-title">Mục lục</p>
+        <ul>
+          {toc.map((h) => (
+            <li class:list={[`toc-depth-${h.depth}`]}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
     <div class="prose">
       <Content />
     </div>
+
+    <div class="share">
+      <span class="share-label">Chia sẻ bài viết</span>
+      <a class="share-btn" target="_blank" rel="noopener" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`}>Facebook</a>
+      <a class="share-btn" target="_blank" rel="noopener" href={`https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(title)}`}>Telegram</a>
+      <button class="share-btn" type="button" id="copy-link-btn" data-url={pageUrl}>Sao chép link</button>
+    </div>
+
     <p class="back"><a href="/">← Về trang chủ</a></p>
   </article>
 
@@ -61,7 +87,112 @@ const related = (await getCollection('posts', ({ data, slug }) =>
   )}
 </Base>
 
+<script>
+  function initReadingProgress() {
+    const bar = document.getElementById('reading-progress');
+    if (!bar) return;
+    const update = () => {
+      const h = document.documentElement;
+      const scrolled = h.scrollTop;
+      const max = h.scrollHeight - h.clientHeight;
+      const pct = max > 0 ? (scrolled / max) * 100 : 0;
+      bar.style.width = pct + '%';
+    };
+    document.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
+  function initCopyLink() {
+    const btn = document.getElementById('copy-link-btn') as HTMLButtonElement | null;
+    if (!btn || btn.dataset.inited === '1') return;
+    btn.dataset.inited = '1';
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.url || location.href);
+        const original = btn.textContent;
+        btn.textContent = 'Đã sao chép!';
+        setTimeout(() => { btn.textContent = original; }, 1800);
+      } catch {
+        // im lặng bỏ qua nếu trình duyệt chặn clipboard
+      }
+    });
+  }
+
+  initReadingProgress();
+  initCopyLink();
+  document.addEventListener('astro:page-load', () => { initReadingProgress(); initCopyLink(); });
+</script>
+
 <style>
+  .reading-progress {
+    position: fixed;
+    top: env(safe-area-inset-top, 0px);
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 50;
+    transition: width 0.1s linear;
+  }
+
+  .toc {
+    max-width: var(--max-content);
+    margin: 0 auto 2rem;
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+  }
+  .toc-title {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin: 0 0 0.6rem;
+  }
+  .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+  .toc a { color: var(--text); font-size: 0.88rem; }
+  .toc a:hover { color: var(--accent); text-decoration: none; }
+  .toc-depth-3 { padding-left: 1.1rem; }
+  .toc-depth-3 a { font-size: 0.82rem; color: var(--text-muted); }
+
+  .prose > p:first-of-type::first-letter {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 3.2em;
+    line-height: 0.85;
+    float: left;
+    margin: 0.04em 0.08em 0 0;
+    color: var(--accent);
+  }
+
+  .share {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 2.2rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+  }
+  .share-label {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-right: 0.3rem;
+  }
+  .share-btn {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    padding: 0.4em 0.8em;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--text);
+    background: var(--surface);
+    cursor: pointer;
+  }
+  .share-btn:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+
   .hero { position: relative; }
   .hero img {
     width: 100%;

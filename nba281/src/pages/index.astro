@@ -45,7 +45,7 @@ const categoryBlocks = CATEGORY_ORDER.map((cat) => ({
             <h2>Mới nhất</h2>
           </div>
           <div class="grid">
-            {latest.map((p) => <PostCard post={p} />)}
+            {latest.map((p, i) => <PostCard post={p} big={i === 0} />)}
           </div>
         </section>
       )}
@@ -57,7 +57,7 @@ const categoryBlocks = CATEGORY_ORDER.map((cat) => ({
             <a class="see-all" href={`/chuyen-muc/${categorySlug(block.name)}/`}>Xem tất cả →</a>
           </div>
           <div class="grid">
-            {block.posts.map((p) => <PostCard post={p} />)}
+            {block.posts.map((p, i) => <PostCard post={p} big={i === 0} />)}
           </div>
         </section>
       ))}
@@ -101,6 +101,7 @@ const categoryBlocks = CATEGORY_ORDER.map((cat) => ({
   .grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    grid-auto-flow: dense;
     gap: 1rem;
   }
   .empty { color: var(--text-muted); }
