@@ -1,19 +1,19 @@
 ---
 const categories = [
-  { name: 'CEH', count: 12 },
-  { name: 'LEGAL-HACKING', count: 18 },
-  { name: 'NGHIEN-CUU', count: 9 },
-  { name: 'EBOOKS', count: 6 },
-  { name: 'Hệ thống', count: 24 },
-  { name: 'Mạng', count: 18 },
-  { name: 'Bảo mật', count: 16 },
-  { name: 'Công cụ', count: 12 },
-  { name: 'Khác', count: 8 },
+  { name: 'CEH', count: 12, icon: '🛡', color: '#2563eb' },
+  { name: 'LEGAL-HACKING', count: 18, icon: '⚑', color: '#10b981' },
+  { name: 'NGHIEN-CUU', count: 9, icon: '🔎', color: '#8b5cf6' },
+  { name: 'EBOOKS', count: 6, icon: '▤', color: '#f97316' },
+  { name: 'Hệ thống', count: 24, icon: '🖥', color: '#2563eb' },
+  { name: 'Mạng', count: 18, icon: '🌐', color: '#06b6d4' },
+  { name: 'Bảo mật', count: 16, icon: '🔒', color: '#059669' },
+  { name: 'Công cụ', count: 12, icon: '🛠', color: '#64748b' },
+  { name: 'Khác', count: 8, icon: '📂', color: '#f59e0b' },
 ];
 ---
 
 <aside class="sidebar">
-  <!-- YouTube Widget -->
+  <!-- Kênh YouTube Widget -->
   <section class="widget yt-widget">
     <div class="yt-head">
       <div class="yt-icon">▶</div>
@@ -21,21 +21,28 @@ const categories = [
         <span class="yt-title">Kênh YouTube</span>
         <strong class="yt-name">NBA281</strong>
       </div>
-      <a href="https://youtube.com" target="_blank" class="yt-btn">Đăng ký</a>
+      <a href="https://youtube.com/@nba2819" target="_blank" rel="noopener" class="yt-btn">Đăng ký</a>
     </div>
     <div class="yt-video">
       <iframe src="https://www.youtube.com/embed/videoseries?list=PLCGCn_dOfajK0iZFpDCiZ0TlP9sXM7GWv" title="YouTube video" loading="lazy" allowfullscreen></iframe>
     </div>
   </section>
 
-  <!-- Categories Widget -->
+  <!-- Chuyên mục Widget -->
   <section class="widget">
     <h3 class="widget-title">Chuyên mục</h3>
     <ul class="cat-list">
       {categories.map((cat) => (
         <li>
-          <a href="#">
-            <span class="cat-name">{cat.name}</span>
+          <a href={`/chuyen-muc/${cat.name.toLowerCase()}/`}>
+            <div class="cat-left">
+              <!-- Khung vuông màu + icon trắng -->
+              <span class="cat-square-icon" style={`background-color: ${cat.color};`}>
+                {cat.icon}
+              </span>
+              <!-- Tên chuyên mục chữ đen -->
+              <span class="cat-name">{cat.name}</span>
+            </div>
             <span class="cat-count">{cat.count}</span>
           </a>
         </li>
@@ -77,10 +84,7 @@ const categories = [
     justify-content: center;
     font-size: 0.8rem;
   }
-  .yt-text {
-    display: flex;
-    flex-direction: column;
-  }
+  .yt-text { display: flex; flex-direction: column; }
   .yt-title { font-size: 0.7rem; color: #64748b; }
   .yt-name { font-size: 0.9rem; color: #0f172a; }
   .yt-btn {
@@ -93,14 +97,9 @@ const categories = [
     border-radius: 20px;
     text-decoration: none;
   }
-  .yt-video {
-    aspect-ratio: 16 / 9;
-  }
-  .yt-video iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
+  .yt-video { aspect-ratio: 16 / 9; }
+  .yt-video iframe { width: 100%; height: 100%; border: none; }
+
   .widget-title {
     font-size: 0.95rem;
     font-weight: 700;
@@ -116,14 +115,41 @@ const categories = [
   }
   .cat-list li a {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    padding: 0.5rem 0;
+    padding: 0.45rem 0;
     border-bottom: 1px solid #f1f5f9;
-    color: #334155;
     text-decoration: none;
+  }
+  .cat-left {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  /* Khung vuông màu + icon trắng */
+  .cat-square-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+  }
+  /* Chữ chuyên mục màu đen */
+  .cat-name {
+    color: #0f172a;
     font-size: 0.82rem;
     font-weight: 600;
   }
-  .cat-list li a:hover { color: #2563eb; }
-  .cat-count { color: #94a3b8; }
+  .cat-list li a:hover .cat-name {
+    color: #2563eb;
+  }
+  .cat-count {
+    color: #94a3b8;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
 </style>

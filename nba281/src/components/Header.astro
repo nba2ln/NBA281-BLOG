@@ -1,6 +1,6 @@
 ---
 const categories = [
-  { label: 'CEH', href: '/chuyen-muc/ceh/', sub: [] },
+  { label: 'CEH', href: '/chuyen-muc/ceh/' },
   { label: 'LEGAL-HACKING', href: '/chuyen-muc/legal-hacking/' },
   { label: 'NGHIEN-CUU', href: '/chuyen-muc/nghien-cuu/' },
   { label: 'EBOOKS', href: '/chuyen-muc/ebooks/' },
@@ -15,23 +15,14 @@ const categories = [
 <header class="site-header">
   <div class="wrap top-header">
     <a href="/" class="brand">
-      <div class="brand-logo">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M12 8v8M8 12h8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div class="brand-text">
-        <span class="brand-title">NBA281</span>
-        <span class="brand-sub">Learn · Practice · Grow</span>
-      </div>
+      <img src="/logo-nba.webp" alt="NBA281 Logo" class="brand-logo-img" />
     </a>
 
     <div class="top-actions">
       <div class="search-bar">
         <input type="text" placeholder="Tìm kiếm bài viết..." />
         <button type="submit" aria-label="Search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
       </div>
 
@@ -48,7 +39,7 @@ const categories = [
   <nav class="nav-bar">
     <div class="wrap nav-container">
       <a href="/" class="nav-item active">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
         Trang chủ
       </a>
       {categories.map((cat) => (
@@ -72,25 +63,18 @@ const categories = [
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.75rem 1.5rem;
+    padding: 0.6rem 1.5rem;
   }
   .brand {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
     text-decoration: none;
   }
-  .brand-title {
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: #0f172a;
-    display: block;
-    line-height: 1.1;
-  }
-  .brand-sub {
-    font-size: 0.68rem;
-    color: #64748b;
-    font-weight: 500;
+  /* Thu nhỏ logo thật cân đối */
+  .brand-logo-img {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
   }
   .top-actions {
     display: flex;
@@ -99,7 +83,7 @@ const categories = [
   }
   .search-bar {
     position: relative;
-    width: 260px;
+    width: 240px;
   }
   .search-bar input {
     width: 100%;
@@ -135,28 +119,27 @@ const categories = [
   }
   .nav-container {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.35rem;
     overflow-x: auto;
-    padding: 0 1.5rem;
+    padding: 0.35rem 1.5rem;
   }
+  /* Menu bình thường: Chữ đen (#1e293b) */
   .nav-item {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.6rem 0.8rem;
+    padding: 0.45rem 0.85rem;
     font-size: 0.82rem;
     font-weight: 600;
-    color: #475569;
+    color: #1e293b;
     text-decoration: none;
     white-space: nowrap;
-    border-bottom: 2px solid transparent;
+    border-radius: 6px;
+    transition: all 0.15s ease-in-out;
   }
+  /* Menu khi Hover hoặc Active: Khối xanh background #2563eb + chữ trắng #ffffff */
   .nav-item:hover, .nav-item.active {
-    color: #2563eb;
-  }
-  .nav-item.active {
-    background: #2563eb;
-    color: #ffffff;
-    border-radius: 6px 6px 0 0;
+    background: #2563eb !important;
+    color: #ffffff !important;
   }
 </style>
