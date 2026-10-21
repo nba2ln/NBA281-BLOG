@@ -4,20 +4,20 @@ const categories = [
   { label: 'LEGAL-HACKING', href: '/chuyen-muc/legal-hacking/' },
   { label: 'NGHIEN-CUU', href: '/chuyen-muc/nghien-cuu/' },
   { label: 'EBOOKS', href: '/chuyen-muc/ebooks/' },
-  { label: 'Hệ thống', href: '/chuyen-muc/he-thong/' },
-  { label: 'Mạng', href: '/chuyen-muc/mang/' },
-  { label: 'Bảo mật', href: '/chuyen-muc/bao-mat/' },
-  { label: 'Công cụ', href: '/chuyen-muc/cong-cu/' },
-  { label: 'Khác', href: '/chuyen-muc/khac/' },
+  // Đẩy các danh mục chưa có trang riêng về Trang chủ '/' để không bị lỗi 404
+  { label: 'Hệ thống', href: '/' },
+  { label: 'Mạng', href: '/' },
+  { label: 'Bảo mật', href: '/' },
+  { label: 'Công cụ', href: '/' },
+  { label: 'Khác', href: '/' },
 ];
 ---
 
 <header class="site-header">
   <div class="wrap top-header">
-    <!-- VỊ TRÍ SỬA LOGO -->
+    <!-- ĐÃ BỎ HẲN CHỮ NBA281 BÊN CẠNH LOGO -->
     <a href="/" class="brand">
-      <img src="/logo-nba.webp" alt="NBA281" class="brand-logo-img" onerror="this.style.display='none'" />
-      <span class="brand-fallback-text">NBA281</span>
+      <img src="/logo-nba.webp" alt="NBA281" class="brand-logo-img" />
     </a>
 
     <div class="top-actions">
@@ -70,22 +70,13 @@ const categories = [
   .brand {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
     text-decoration: none;
   }
-
-  /* VỊ TRÍ SỬA CSS LOGO */
   .brand-logo-img {
     height: 32px;
     width: auto;
     object-fit: contain;
   }
-  .brand-fallback-text {
-    font-size: 1.1rem;
-    font-weight: 800;
-    color: #0f172a;
-  }
-
   .top-actions {
     display: flex;
     align-items: center;

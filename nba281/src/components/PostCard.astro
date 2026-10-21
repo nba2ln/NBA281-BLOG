@@ -1,6 +1,6 @@
 ---
 const { post, variant = 'post' } = Astro.props;
-const { title, date, category, cover, views = '12.4k' } = post.data;
+const { title, date, category, cover, views } = post.data;
 
 const dateStr = date ? date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 
@@ -42,8 +42,9 @@ const catColor = CATEGORY_COLORS[category?.toUpperCase()] || '#2563eb';
       </div>
     ) : (
       <div class="card-meta">
-        <span>🕒 {dateStr}</span>
-        <span>👁 {views}</span>
+        {dateStr && <span>🕒 {dateStr}</span>}
+        {/* CHỈ HIỂN THỊ ICON MẮT KHI CÓ DỮ LIỆU VIEWS */}
+        {views && <span>👁 {views}</span>}
       </div>
     )}
   </div>
@@ -63,8 +64,6 @@ const catColor = CATEGORY_COLORS[category?.toUpperCase()] || '#2563eb';
     transform: translateY(-2px);
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
   }
-
-  /* Thu nhỏ tỷ lệ ảnh cho thật nhỏ gọn và vừa vặn */
   .cover-wrapper {
     position: relative;
     width: 100%;
@@ -127,8 +126,6 @@ const catColor = CATEGORY_COLORS[category?.toUpperCase()] || '#2563eb';
     font-size: 0.68rem;
     color: #64748b;
   }
-
-  /* Thu nhỏ khối Ebooks */
   .card-book .cover-wrapper {
     aspect-ratio: 3 / 4;
     max-height: 180px;
