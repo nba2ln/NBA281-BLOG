@@ -1,83 +1,54 @@
 ---
-import { getCollection } from 'astro:content';
-
-const posts = (await getCollection('posts', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 6);
-
-function timeAgo(date: Date) {
-  const diffMs = Date.now() - date.valueOf();
-  const hours = Math.floor(diffMs / 36e5);
-  if (hours < 1) return 'vừa xong';
-  if (hours < 24) return `${hours} giờ trước`;
-  const days = Math.floor(hours / 24);
-  if (days < 30) return `${days} ngày trước`;
-  return date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'numeric', year: 'numeric' });
-}
+const news = [
+  'Hướng dẫn cấu hình VPN trên Windows Server 2012 R2',
+  'Các lệnh hữu ích khi làm việc với DNS',
+  'Tổng hợp tài liệu CEH (v10)',
+  'Lab: Pentest cơ bản với Kali Linux',
+];
 ---
-{posts.length > 0 && (
-  <div class="newsflash">
-    <div class="wrap bar">
-      <span class="label">MỚI NHẤT</span>
-      <div class="scroller">
-        <ul>
-          {posts.map((p) => (
-            <li>
-              <a href={`/bai-viet/${p.slug}/`}>{p.data.title}</a>
-              <span class="time">{timeAgo(p.data.date)}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+
+<div class="newsflash-bar wrap">
+  <span class="badge-latest">MỚI NHẤT</span>
+  <div class="news-list">
+    {news.map((item) => (
+      <a href="#" class="news-item">• {item}</a>
+    ))}
   </div>
-)}
+</div>
 
 <style>
-  .newsflash {
-    background: var(--surface-raised);
-    border-bottom: 1px solid var(--line);
-  }
-  .bar {
+  .newsflash-bar {
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 0.55rem 1.25rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    background: #ffffff;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
   }
-  .label {
-    flex-shrink: 0;
-    background: var(--accent);
-    color: #fff;
-    font-family: var(--font-mono);
+  .badge-latest {
+    background: #2563eb;
+    color: #ffffff;
     font-size: 0.7rem;
-    letter-spacing: 0.04em;
-    padding: 0.25em 0.6em;
-    border-radius: 3px;
-  }
-  .scroller {
-    overflow-x: auto;
-    scrollbar-width: none;
-    mask-image: linear-gradient(to right, transparent 0, black 18px, black calc(100% - 28px), transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0, black 18px, black calc(100% - 28px), transparent 100%);
-  }
-  .scroller::-webkit-scrollbar { display: none; }
-  .scroller ul {
-    list-style: none;
-    display: flex;
-    gap: 1.8rem;
-    margin: 0;
-    padding: 0;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
     white-space: nowrap;
   }
-  .scroller a {
-    color: var(--text);
-    font-size: 0.86rem;
+  .news-list {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    white-space: nowrap;
   }
-  .scroller a:hover { color: var(--accent); text-decoration: none; }
-  .time {
-    color: var(--text-muted);
-    font-size: 0.74rem;
-    font-family: var(--font-mono);
-    margin-left: 0.4em;
+  .news-item {
+    font-size: 0.8rem;
+    color: #334155;
+    text-decoration: none;
+  }
+  .news-item:hover {
+    color: #2563eb;
   }
 </style>

@@ -6,41 +6,35 @@ import Newsflash from '../components/Newsflash.astro';
 import HeroCarousel from '../components/HeroCarousel.astro';
 import { getCollection } from 'astro:content';
 
-const CATEGORY_ORDER = ['CEH', 'LEGAL-HACKING', 'SDN', 'nghien-cuu', 'Ebooks'];
-const categorySlug = (c: string) => c.toLowerCase();
+const CATEGORY_ORDER = ['CEH', 'LEGAL-HACKING', 'NGHIÊN CỨU', 'EBOOKS'];
+const categorySlug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
 
 const allPosts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-// Slider đầu trang: ưu tiên bài có ảnh bìa, lấy tối đa 5 bài mới nhất.
 const slidePosts = allPosts.filter((p) => p.data.cover).slice(0, 5);
 const slideSlugs = new Set(slidePosts.map((p) => p.slug));
 
-// "Bài viết nổi bật": 6 bài gần đây nhất (không trùng bài trong slider), lưới 3 cột đều nhau.
 const featured = allPosts.filter((p) => !slideSlugs.has(p.slug)).slice(0, 6);
 const usedSlugs = new Set([...slideSlugs, ...featured.map((p) => p.slug)]);
 
-// Ebooks tách riêng, hiển thị kiểu bìa sách dọc.
 const ebookBlock = {
-  name: 'Ebooks',
-  posts: allPosts.filter((p) => p.data.category === 'Ebooks' && !usedSlugs.has(p.slug)).slice(0, 4),
+  name: 'EBOOKS',
+  posts: allPosts.filter((p) => p.data.category?.toUpperCase() === 'EBOOKS' && !usedSlugs.has(p.slug)).slice(0, 4),
 };
 
-const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'Ebooks').map((cat) => ({
+const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'EBOOKS').map((cat) => ({
   name: cat,
-  posts: allPosts.filter((p) => p.data.category === cat && !usedSlugs.has(p.slug)).slice(0, 3),
+  posts: allPosts.filter((p) => p.data.category?.toUpperCase() === cat && !usedSlugs.has(p.slug)).slice(0, 3),
 })).filter((block) => block.posts.length > 0);
 ---
+
 <Base>
   <Newsflash />
   <div class="wrap layout">
-    <div class="main-col reveal">
-      {allPosts.length === 0 && (
-        <p class="empty">Chưa có bài viết nào. Vào <a href="/admin/">/admin</a> để viết bài đầu tiên.</p>
-      )}
-
+    <div class="main-col">
       {slidePosts.length > 0 && (
-        <section class="block">
+        <section class="block hero-block">
           <HeroCarousel posts={slidePosts} />
         </section>
       )}
@@ -48,7 +42,8 @@ const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'Ebooks').map((cat) =>
       {featured.length > 0 && (
         <section class="block">
           <div class="block-head">
-            <h2>Bài viết nổi bật</h2>
+            <h2 class="title-with-bar bar-blue">Bài viết nổi bật</h2>
+            <a class="see-all" href="/chuyen-muc/noi-bat/">Xem tất cả &rarr;</a>
           </div>
           <div class="grid grid-3">
             {featured.map((p) => <PostCard post={p} />)}
@@ -59,8 +54,8 @@ const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'Ebooks').map((cat) =>
       {categoryBlocks.map((block) => (
         <section class="block">
           <div class="block-head">
-            <h2 class:list={[`cat-${categorySlug(block.name)}`]}>{block.name}</h2>
-            <a class="see-all" href={`/chuyen-muc/${categorySlug(block.name)}/`}>Xem tất cả →</a>
+            <h2 class={`title-with-bar bar-${categorySlug(block.name)}`}>{block.name}</h2>
+            <a class="see-all" href={`/chuyen-muc/${categorySlug(block.name)}/`}>Xem tất cả &rarr;</a>
           </div>
           <div class="grid grid-3">
             {block.posts.map((p) => <PostCard post={p} />)}
@@ -71,8 +66,8 @@ const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'Ebooks').map((cat) =>
       {ebookBlock.posts.length > 0 && (
         <section class="block">
           <div class="block-head">
-            <h2 class="cat-ebooks">Ebooks</h2>
-            <a class="see-all" href="/chuyen-muc/ebooks/">Xem tất cả →</a>
+            <h2 class="title-with-bar bar-orange">EBOOKS</h2>
+            <a class="see-all" href="/chuyen-muc/ebooks/">Xem tất cả &rarr;</a>
           </div>
           <div class="grid grid-books">
             {ebookBlock.posts.map((p) => <PostCard post={p} variant="book" />)}
@@ -80,6 +75,7 @@ const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'Ebooks').map((cat) =>
         </section>
       )}
     </div>
+
     <Sidebar />
   </div>
 </Base>
@@ -88,60 +84,54 @@ const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'Ebooks').map((cat) =>
   .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 2.5rem;
-    padding-top: 2rem;
+    gap: 1.5rem;
     padding-bottom: 3rem;
   }
-  .main-col { max-width: none; }
-  .block { margin-bottom: 2.8rem; }
-  .block:last-child { margin-bottom: 0; }
+  .block { margin-bottom: 2rem; }
   .block-head {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    border-bottom: 2px solid var(--accent);
-    padding-bottom: 0.5rem;
-    margin-bottom: 1.2rem;
+    margin-bottom: 1rem;
   }
-  .block-head h2 {
+  .title-with-bar {
     font-size: 1.1rem;
+    font-weight: 800;
     margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    position: relative;
-    padding-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #0f172a;
   }
-  .block-head h2::after {
+  .title-with-bar::before {
     content: '';
-    position: absolute;
-    left: 0; bottom: -2px;
-    width: 2.2rem;
-    height: 3px;
-    background: var(--accent);
+    display: inline-block;
+    width: 4px;
+    height: 1.1rem;
     border-radius: 2px;
   }
-  .cat-ceh::after { background: #2f8bf0; }
-  .cat-legal-hacking::after { background: #e0574f; }
-  .cat-sdn::after { background: #8a5cf5; }
-  .cat-nghien-cuu::after { background: #2fb08b; }
-  .cat-ebooks::after { background: #f0a22f; }
+  .bar-blue::before { background: #2563eb; }
+  .bar-ceh::before { background: #2563eb; }
+  .bar-legal-hacking::before { background: #10b981; }
+  .bar-nghiên-cứu::before { background: #8b5cf6; }
+  .bar-orange::before { background: #f97316; }
+
   .see-all {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    flex-shrink: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #2563eb;
+    text-decoration: none;
   }
-  .see-all:hover { color: var(--accent); text-decoration: none; }
+
   .grid { display: grid; gap: 1rem; }
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
   .grid-books { grid-template-columns: repeat(4, 1fr); }
-  .empty { color: var(--text-muted); }
-  @media (max-width: 860px) {
+
+  @media (max-width: 992px) {
     .layout { grid-template-columns: 1fr; }
-    .grid-3 { grid-template-columns: repeat(2, 1fr); }
-    .grid-books { grid-template-columns: repeat(2, 1fr); }
   }
-  @media (max-width: 480px) {
-    .grid { gap: 0.7rem; }
+  @media (max-width: 640px) {
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-books { grid-template-columns: repeat(2, 1fr); }
   }
 </style>

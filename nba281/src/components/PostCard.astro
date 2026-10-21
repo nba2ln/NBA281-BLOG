@@ -1,156 +1,142 @@
 ---
-// big=true dùng cho bài đầu tiên mỗi khối trên trang chủ, chiếm 2 ô để tạo điểm nhấn.
-// variant="book" dùng cho khối Ebooks, hiển thị dạng bìa sách dọc thay vì thẻ bài viết ngang.
-const { post, big = false, variant = 'post' } = Astro.props;
-const { title, date, category, cover } = post.data;
-const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'short' });
+const { post, variant = 'post' } = Astro.props;
+const { title, date, category, cover, views = '12.4k' } = post.data;
 
-const CATEGORY_STYLE: Record<string, { color: string; icon: string }> = {
-  'CEH': { color: '#2f8bf0', icon: '🛡' },
-  'LEGAL-HACKING': { color: '#e0574f', icon: '⚑' },
-  'SDN': { color: '#8a5cf5', icon: '◈' },
-  'nghien-cuu': { color: '#2fb08b', icon: '🔎' },
-  'Ebooks': { color: '#f0a22f', icon: '▤' },
+const dateStr = date ? date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+
+const CATEGORY_COLORS: Record<string, string> = {
+  'CEH': '#2563eb',
+  'LEGAL-HACKING': '#10b981',
+  'NGHIÊN CỨU': '#8b5cf6',
+  'EBOOKS': '#f97316',
+  'HỆ THỐNG': '#2563eb',
+  'MẠNG': '#06b6d4',
+  'CÔNG CỤ': '#059669',
 };
-const style = CATEGORY_STYLE[category] || { color: '#2f8bf0', icon: '●' };
-
-// Mỗi bài không có ảnh bìa sẽ có 1 "khuôn mặt" riêng dựa trên tên bài,
-// thay vì mọi bài cùng chuyên mục trông giống hệt nhau:
-// - chữ cái đầu của tiêu đề làm monogram lớn
-// - góc nghiêng của hoạ tiết sọc được suy ra từ chính slug (ổn định, không đổi mỗi lần build)
-const monogram = (title.trim()[0] || '?').toUpperCase();
-let hash = 0;
-for (const ch of post.slug) hash = (hash * 31 + ch.charCodeAt(0)) % 360;
-const patternAngle = hash;
+const catColor = CATEGORY_COLORS[category?.toUpperCase()] || '#2563eb';
 ---
-<article class="card" class:list={[{ big, book: variant === 'book' }]} style={`--cat-color:${style.color}`}>
-  <a href={`/bai-viet/${post.slug}/`} class="cover">
+
+<article class={`card ${variant === 'book' ? 'card-book' : ''}`}>
+  <a href={`/bai-viet/${post.slug}/`} class="cover-wrapper">
     {cover ? (
-      <img src={cover} alt="" loading="lazy" />
+      <img src={cover} alt={title} loading="lazy" />
     ) : (
-      <div class="no-cover" aria-hidden="true" style={`--pattern-angle:${patternAngle}deg`}>
-        <span class="no-cover-icon">{style.icon}</span>
-        <span class="no-cover-mono">{monogram}</span>
+      <div class="no-cover" style={`background: ${catColor}`}>
+        <span>{category || 'NBA281'}</span>
       </div>
     )}
+    {variant !== 'book' && category && (
+      <span class="category-badge" style={`background: ${catColor}`}>{category}</span>
+    )}
   </a>
-  <div class="body">
+
+  <div class="card-body">
+    <h3 class="card-title">
+      <a href={`/bai-viet/${post.slug}/`}>{title}</a>
+    </h3>
+
     {variant === 'book' ? (
-      <h2><a href={`/bai-viet/${post.slug}/`}>{title}</a></h2>
+      <div class="book-meta">
+        <span class="file-type">PDF</span>
+        <span class="file-size">• 2.4 MB</span>
+      </div>
     ) : (
-      <>
-        <p class="meta">
-          <span class="tag">{category}</span>
-          <time>{dateStr}</time>
-        </p>
-        <h2><a href={`/bai-viet/${post.slug}/`}>{title}</a></h2>
-      </>
+      <div class="card-meta">
+        <span>🕒 {dateStr}</span>
+        <span>👁 {views}</span>
+      </div>
     )}
   </div>
 </article>
 
 <style>
   .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--cat-color);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: var(--card-shadow);
-    transition: box-shadow 0.15s ease, transform 0.15s ease;
-    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .card:hover { box-shadow: 0 2px 4px rgba(20,40,70,0.06), 0 10px 22px rgba(20,40,70,0.1); transform: translateY(-2px); }
-  .card.big { grid-column: span 2; grid-row: span 2; }
-  .card.big .cover img,
-  .card.big .no-cover { aspect-ratio: 16/10; }
-  .card.big h2 { font-size: 1.25rem; -webkit-line-clamp: 3; }
-  .cover { display: block; }
-  .cover img {
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+  }
+  .cover-wrapper {
+    position: relative;
     width: 100%;
-    aspect-ratio: 4/3;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #f1f5f9;
+  }
+  .cover-wrapper img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    display: block;
   }
   .no-cover {
-    position: relative;
     width: 100%;
-    aspect-ratio: 4/3;
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
-    background:
-      repeating-linear-gradient(
-        var(--pattern-angle, 135deg),
-        rgba(255,255,255,0.08) 0px,
-        rgba(255,255,255,0.08) 2px,
-        transparent 2px,
-        transparent 14px
-      ),
-      linear-gradient(135deg, var(--cat-color) 0%, color-mix(in srgb, var(--cat-color) 55%, black) 100%);
-    color: #fff;
-  }
-  .no-cover-mono {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-display);
+    color: #ffffff;
     font-weight: 700;
-    font-size: 4.5rem;
-    color: rgba(255,255,255,0.16);
-    line-height: 1;
-    user-select: none;
   }
-  .no-cover-icon {
-    position: relative;
-    font-size: 1.7rem;
-    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25));
+  .category-badge {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
   }
-  .card.big .no-cover-icon { font-size: 2.6rem; }
-  .card.big .no-cover-mono { font-size: 7rem; }
-  .body { padding: 0.8rem 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
-  .meta {
+  .card-body {
+    padding: 0.9rem;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: space-between;
-    gap: 0.5rem;
-    margin: 0;
+    flex: 1;
   }
-  .meta time { color: var(--text-muted); font-size: 0.72rem; font-family: var(--font-mono); flex-shrink: 0; }
-  .tag {
-    font-size: 0.68rem;
-    padding: 0.08em 0.5em;
-    background: var(--cat-color);
-    color: #fff;
-    border: none;
-  }
-  h2 {
-    font-size: 0.92rem;
-    margin: 0;
-    line-height: 1.35;
+  .card-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 0.6rem 0;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  h2 a { color: var(--text); }
-  h2 a:hover { color: var(--accent); text-decoration: none; }
-  @media (max-width: 480px) {
-    .card.big { grid-column: span 2; grid-row: span 1; }
-    .card.big .cover img, .card.big .no-cover { aspect-ratio: 4/3; }
-    .card.big h2 { font-size: 1rem; -webkit-line-clamp: 2; }
+  .card-title a {
+    color: #0f172a;
+    text-decoration: none;
+  }
+  .card-title a:hover { color: #2563eb; }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: #64748b;
   }
 
-  .card.book { border-left: none; border-top: 3px solid var(--cat-color); }
-  .card.book .cover img,
-  .card.book .no-cover { aspect-ratio: 3/4; }
-  .card.book .no-cover-mono { font-size: 3.5rem; }
-  .card.book .no-cover-icon { font-size: 1.4rem; }
-  .card.book .body { padding: 0.6rem 0.7rem 0.8rem; }
-  .card.book h2 { font-size: 0.82rem; text-align: center; -webkit-line-clamp: 2; }
+  /* Style Ebooks */
+  .card-book .cover-wrapper {
+    aspect-ratio: 3 / 4;
+    padding: 8px;
+    background: #f8fafc;
+  }
+  .card-book .cover-wrapper img {
+    border-radius: 6px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+  }
+  .book-meta {
+    font-size: 0.72rem;
+    color: #64748b;
+    font-weight: 600;
+  }
 </style>

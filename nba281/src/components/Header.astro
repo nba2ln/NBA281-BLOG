@@ -1,236 +1,162 @@
 ---
-import { getCollection } from 'astro:content';
-
-const nav = [
-  { label: 'TRANG CHỦ', href: '/', icon: '⌂', category: null },
-  { label: 'CEH', href: '/chuyen-muc/ceh/', icon: '🛡', category: 'CEH' },
-  { label: 'NGHIÊN CỨU', href: '/chuyen-muc/nghien-cuu/', icon: '🔎', category: 'nghien-cuu' },
-  { label: 'LEGAL-HACKING', href: '/chuyen-muc/legal-hacking/', icon: '⚑', category: 'LEGAL-HACKING' },
-  { label: 'SDN', href: '/chuyen-muc/sdn/', icon: '◈', category: 'SDN' },
-  { label: 'EBOOKS', href: '/chuyen-muc/ebooks/', icon: '▤', category: 'Ebooks' },
+const categories = [
+  { label: 'CEH', href: '/chuyen-muc/ceh/', sub: [] },
+  { label: 'LEGAL-HACKING', href: '/chuyen-muc/legal-hacking/' },
+  { label: 'NGHIEN-CUU', href: '/chuyen-muc/nghien-cuu/' },
+  { label: 'EBOOKS', href: '/chuyen-muc/ebooks/' },
+  { label: 'Hệ thống', href: '/chuyen-muc/he-thong/' },
+  { label: 'Mạng', href: '/chuyen-muc/mang/' },
+  { label: 'Bảo mật', href: '/chuyen-muc/bao-mat/' },
+  { label: 'Công cụ', href: '/chuyen-muc/cong-cu/' },
+  { label: 'Khác', href: '/chuyen-muc/khac/' },
 ];
-
-const allPosts = await getCollection('posts', ({ data }) => !data.draft);
-
-const navWithSub = nav.map((item) => {
-  if (!item.category) return { ...item, sub: [] };
-  const sub = allPosts
-    .filter((p) => p.data.category === item.category)
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-    .slice(0, 5);
-  return { ...item, sub };
-});
 ---
+
 <header class="site-header">
-  <div class="wrap top-bar">
-    <a class="brand" href="/">
-      <span class="brand-badge" aria-hidden="true">🛡</span>
-      <span class="brand-text">
-        <span class="brand-name"><span class="brand-mark">NBA</span><span class="brand-num">281</span></span>
-        <span class="brand-tag">Học · Thực hành · An toàn</span>
-      </span>
+  <div class="wrap top-header">
+    <a href="/" class="brand">
+      <div class="brand-logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 8v8M8 12h8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">NBA281</span>
+        <span class="brand-sub">Learn · Practice · Grow</span>
+      </div>
     </a>
-    <div class="search-box">
-      <span aria-hidden="true">⌕</span>
-      <input type="text" placeholder="Tìm kiếm bài viết..." aria-label="Tìm kiếm bài viết" />
+
+    <div class="top-actions">
+      <div class="search-bar">
+        <input type="text" placeholder="Tìm kiếm bài viết..." />
+        <button type="submit" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+      </div>
+
+      <button class="theme-toggle" aria-label="Toggle Theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+
+      <a href="https://github.com" target="_blank" class="icon-link" aria-label="GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
     </div>
   </div>
 
-  <div class="nav-bar">
-    <nav class="wrap" aria-label="Trình đơn chính">
-      <ul>
-        {navWithSub.map((item) => (
-          <li class:list={['nav-item', { 'has-sub': item.sub.length > 0 }]}>
-            <a href={item.href}><span class="nav-icon" aria-hidden="true">{item.icon}</span>{item.label}</a>
-            {item.sub.length > 0 && (
-              <div class="dropdown">
-                <ul>
-                  {item.sub.map((p) => (
-                    <li><a href={`/bai-viet/${p.slug}/`}>{p.data.title}</a></li>
-                  ))}
-                </ul>
-                <a class="dropdown-all" href={item.href}>Xem tất cả {item.label} →</a>
-              </div>
-            )}
-          </li>
-        ))}
-      </ul>
-    </nav>
-  </div>
+  <nav class="nav-bar">
+    <div class="wrap nav-container">
+      <a href="/" class="nav-item active">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        Trang chủ
+      </a>
+      {categories.map((cat) => (
+        <a href={cat.href} class="nav-item">
+          {cat.label}
+        </a>
+      ))}
+    </div>
+  </nav>
 </header>
 
 <style>
   .site-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
     position: sticky;
     top: 0;
-    z-index: 10;
-    padding-top: env(safe-area-inset-top, 0px);
+    z-index: 50;
   }
-  .top-bar {
+  .top-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
-    padding-top: 0.8rem;
-    padding-bottom: 0.8rem;
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-    flex-wrap: wrap;
+    padding: 0.75rem 1.5rem;
   }
   .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-  .brand:hover { text-decoration: none; }
-  .brand-badge {
-    width: 2.3rem;
-    height: 2.3rem;
-    border-radius: 8px;
-    background: var(--accent);
-    color: #fff;
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 1.15rem;
-    flex-shrink: 0;
+    gap: 0.75rem;
+    text-decoration: none;
   }
-  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-  .brand-name {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+  .brand-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+    display: block;
+    line-height: 1.1;
   }
-  .brand-mark { color: var(--text); }
-  .brand-num { color: var(--accent); }
-  .brand-tag {
-    font-family: var(--font-mono);
+  .brand-sub {
     font-size: 0.68rem;
-    color: var(--text-muted);
-    letter-spacing: 0.02em;
+    color: #64748b;
+    font-weight: 500;
   }
-  .search-box {
+  .top-actions {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    background: var(--surface-raised);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 0.5rem 1rem;
-    width: min(360px, 48vw);
-    color: var(--text-muted);
+    gap: 1rem;
   }
-  .search-box input {
-    border: none;
-    background: none;
-    outline: none;
-    font-family: var(--font-body);
-    font-size: 0.86rem;
-    color: var(--text);
+  .search-bar {
+    position: relative;
+    width: 260px;
+  }
+  .search-bar input {
     width: 100%;
+    padding: 0.4rem 2rem 0.4rem 0.8rem;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    font-size: 0.82rem;
+    outline: none;
   }
-  .search-box input::placeholder { color: var(--text-muted); }
-
-  .nav-bar {
-    background: var(--surface-raised);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-bar nav { padding: 0.55rem 1.25rem; }
-  nav ul {
-    list-style: none;
-    display: flex;
-    gap: 1.4rem;
-    margin: 0;
-    padding: 0;
-    flex-wrap: wrap;
-  }
-  nav > ul > li > a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    color: var(--text);
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    letter-spacing: 0.02em;
-    padding: 0.3rem 0;
-  }
-  nav > ul > li > a:hover { color: var(--accent); text-decoration: none; }
-  .nav-icon { font-size: 0.95em; color: var(--accent); }
-  @media (max-width: 640px) {
-    .search-box { width: 100%; order: 3; }
-    .brand-tag { display: none; }
-  }
-
-  .nav-item { position: relative; }
-  .nav-item.has-sub > a::after {
-    content: '▾';
-    margin-left: 0.25em;
-    font-size: 0.7em;
-    opacity: 0.6;
-  }
-  .dropdown {
+  .search-bar button {
     position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 280px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
-    padding: 0.7rem;
-    opacity: 0;
-    visibility: hidden;
-    translate: 0 6px;
-    transition: opacity 0.15s ease, translate 0.15s ease, visibility 0.15s;
-    z-index: 20;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
   }
-  .nav-item:hover .dropdown,
-  .nav-item:focus-within .dropdown {
-    opacity: 1;
-    visibility: visible;
-    translate: 0 0;
-  }
-  .dropdown ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-    margin: 0;
-    padding: 0;
-  }
-  .dropdown ul a {
-    display: block;
-    padding: 0.5rem 0.6rem;
-    border-radius: 5px;
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 0.85rem;
-    line-height: 1.35;
-  }
-  .dropdown ul a:hover { background: var(--surface-raised); color: var(--accent); text-decoration: none; }
-  .dropdown-all {
-    display: block;
-    margin-top: 0.4rem;
-    padding: 0.5rem 0.6rem;
-    border-top: 1px solid var(--line);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--accent);
-  }
-  .dropdown-all:hover { text-decoration: none; opacity: 0.8; }
-  .search-btn {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    border: 1px solid var(--line);
-    width: 2.1rem;
-    height: 2.1rem;
+  .theme-toggle, .icon-link {
+    background: none;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 50%;
-    flex-shrink: 0;
   }
-  .search-btn:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+  .nav-bar {
+    background: #ffffff;
+    border-top: 1px solid #f1f5f9;
+  }
+  .nav-container {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0 1.5rem;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #475569;
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-item:hover, .nav-item.active {
+    color: #2563eb;
+  }
+  .nav-item.active {
+    background: #2563eb;
+    color: #ffffff;
+    border-radius: 6px 6px 0 0;
+  }
 </style>
