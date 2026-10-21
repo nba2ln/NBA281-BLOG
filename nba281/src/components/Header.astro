@@ -14,8 +14,10 @@ const categories = [
 
 <header class="site-header">
   <div class="wrap top-header">
+    <!-- VỊ TRÍ SỬA LOGO -->
     <a href="/" class="brand">
-      <img src="/logo-nba.webp" alt="NBA281 Logo" class="brand-logo-img" />
+      <img src="/logo-nba.webp" alt="NBA281" class="brand-logo-img" onerror="this.style.display='none'" />
+      <span class="brand-fallback-text">NBA281</span>
     </a>
 
     <div class="top-actions">
@@ -68,14 +70,22 @@ const categories = [
   .brand {
     display: flex;
     align-items: center;
+    gap: 0.5rem;
     text-decoration: none;
   }
-  /* Thu nhỏ logo thật cân đối */
+
+  /* VỊ TRÍ SỬA CSS LOGO */
   .brand-logo-img {
-    height: 38px;
+    height: 32px;
     width: auto;
     object-fit: contain;
   }
+  .brand-fallback-text {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
   .top-actions {
     display: flex;
     align-items: center;
@@ -123,7 +133,6 @@ const categories = [
     overflow-x: auto;
     padding: 0.35rem 1.5rem;
   }
-  /* Menu bình thường: Chữ đen (#1e293b) */
   .nav-item {
     display: flex;
     align-items: center;
@@ -137,7 +146,6 @@ const categories = [
     border-radius: 6px;
     transition: all 0.15s ease-in-out;
   }
-  /* Menu khi Hover hoặc Active: Khối xanh background #2563eb + chữ trắng #ffffff */
   .nav-item:hover, .nav-item.active {
     background: #2563eb !important;
     color: #ffffff !important;
