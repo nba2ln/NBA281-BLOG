@@ -2,39 +2,61 @@
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
-  <div class="wrap foot-bar">
-    <p>© {year} NBA281 — Ghi chép học CEH, mạng &amp; bảo mật.</p>
+  <div class="wrap foot-top">
+    <a class="foot-brand" href="/">
+      <span class="foot-badge" aria-hidden="true">🛡</span>
+      <span>
+        <span class="foot-name">NBA<span class="foot-accent">281</span></span>
+        <span class="foot-tag">Học · Thực hành · An toàn</span>
+      </span>
+    </a>
     <div class="social">
       <a href="https://www.youtube.com/@nba2819" aria-label="YouTube">YouTube</a>
       <a href="https://x.com/" aria-label="X / Twitter">X</a>
       <a href="https://t.me/" aria-label="Telegram">Telegram</a>
     </div>
   </div>
+  <div class="wrap foot-bottom">
+    <p>© {year} NBA281 — Ghi chép học CEH, mạng &amp; bảo mật.</p>
+  </div>
 </footer>
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--line);
     margin-top: 4rem;
-    padding: 1.5rem 0 calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    background: var(--ink-dark, #0b1420);
+    color: rgba(255,255,255,0.75);
   }
-  .foot-bar {
+  .foot-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.8rem;
+    gap: 1rem;
+    padding: 1.6rem 1.25rem;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
   }
-  .foot-bar p {
-    margin: 0;
-    color: var(--text-muted);
-    font-size: 0.85rem;
+  .foot-brand { display: inline-flex; align-items: center; gap: 0.6rem; }
+  .foot-brand:hover { text-decoration: none; }
+  .foot-badge {
+    width: 2rem; height: 2rem;
+    border-radius: 7px;
+    background: var(--accent);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
   }
-  .social { display: flex; gap: 1rem; }
+  .foot-name { display: block; font-family: var(--font-display); font-weight: 700; color: #fff; }
+  .foot-accent { color: var(--accent); }
+  .foot-tag { display: block; font-family: var(--font-mono); font-size: 0.68rem; color: rgba(255,255,255,0.5); }
+  .social { display: flex; gap: 1.2rem; }
   .social a {
     font-family: var(--font-mono);
     font-size: 0.78rem;
-    color: var(--text-muted);
+    color: rgba(255,255,255,0.65);
   }
-  .social a:hover { color: var(--accent); }
+  .social a:hover { color: #fff; }
+  .foot-bottom {
+    padding: 0.9rem 1.25rem calc(0.9rem + env(safe-area-inset-bottom, 0px));
+  }
+  .foot-bottom p { margin: 0; font-size: 0.78rem; color: rgba(255,255,255,0.45); }
 </style>

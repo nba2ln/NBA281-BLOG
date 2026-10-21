@@ -22,11 +22,22 @@ const navWithSub = nav.map((item) => {
 });
 ---
 <header class="site-header">
-  <div class="wrap bar">
+  <div class="wrap top-bar">
     <a class="brand" href="/">
-      <span class="brand-mark">NBA</span><span class="brand-num">281</span>
+      <span class="brand-badge" aria-hidden="true">🛡</span>
+      <span class="brand-text">
+        <span class="brand-name"><span class="brand-mark">NBA</span><span class="brand-num">281</span></span>
+        <span class="brand-tag">Học · Thực hành · An toàn</span>
+      </span>
     </a>
-    <nav aria-label="Trình đơn chính">
+    <div class="search-box">
+      <span aria-hidden="true">⌕</span>
+      <input type="text" placeholder="Tìm kiếm bài viết..." aria-label="Tìm kiếm bài viết" />
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <nav class="wrap" aria-label="Trình đơn chính">
       <ul>
         {navWithSub.map((item) => (
           <li class:list={['nav-item', { 'has-sub': item.sub.length > 0 }]}>
@@ -45,7 +56,6 @@ const navWithSub = nav.map((item) => {
         ))}
       </ul>
     </nav>
-    <a class="search-btn" href="#" aria-label="Tìm kiếm">⌕</a>
   </div>
 </header>
 
@@ -54,29 +64,79 @@ const navWithSub = nav.map((item) => {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: color-mix(in srgb, var(--ink) 88%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
     padding-top: env(safe-area-inset-top, 0px);
   }
-  .bar {
+  .top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    padding-top: 0.9rem;
-    padding-bottom: 0.9rem;
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
     flex-wrap: wrap;
   }
   .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .brand:hover { text-decoration: none; }
+  .brand-badge {
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-name {
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 700;
     letter-spacing: -0.01em;
   }
-  .brand:hover { text-decoration: none; }
   .brand-mark { color: var(--text); }
   .brand-num { color: var(--accent); }
+  .brand-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    width: min(360px, 48vw);
+    color: var(--text-muted);
+  }
+  .search-box input {
+    border: none;
+    background: none;
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    color: var(--text);
+    width: 100%;
+  }
+  .search-box input::placeholder { color: var(--text-muted); }
+
+  .nav-bar {
+    background: var(--surface-raised);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-bar nav { padding: 0.55rem 1.25rem; }
   nav ul {
     list-style: none;
     display: flex;
@@ -89,14 +149,18 @@ const navWithSub = nav.map((item) => {
     display: inline-flex;
     align-items: center;
     gap: 0.4em;
-    color: var(--text-muted);
+    color: var(--text);
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     letter-spacing: 0.02em;
-    padding: 0.4rem 0;
+    padding: 0.3rem 0;
   }
   nav > ul > li > a:hover { color: var(--accent); text-decoration: none; }
   .nav-icon { font-size: 0.95em; color: var(--accent); }
+  @media (max-width: 640px) {
+    .search-box { width: 100%; order: 3; }
+    .brand-tag { display: none; }
+  }
 
   .nav-item { position: relative; }
   .nav-item.has-sub > a::after {

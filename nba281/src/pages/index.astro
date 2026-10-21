@@ -9,30 +9,26 @@ import { getCollection } from 'astro:content';
 const CATEGORY_ORDER = ['CEH', 'LEGAL-HACKING', 'SDN', 'nghien-cuu', 'Ebooks'];
 const categorySlug = (c: string) => c.toLowerCase();
 
-const rawPosts = await getCollection('posts', ({ data }) => !data.draft);
-
-// Chuẩn hóa ngày tháng (hỗ trợ cả p.data.date lẫn p.data.pubDate để không bị mất bài viết)
-const allPosts = rawPosts
-  .map(p => ({
-    ...p,
-    data: {
-      ...p.data,
-      date: p.data.date || p.data.pubDate || new Date()
-    }
-  }))
+const allPosts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 // Slider đầu trang: ưu tiên bài có ảnh bìa, lấy tối đa 5 bài mới nhất.
 const slidePosts = allPosts.filter((p) => p.data.cover).slice(0, 5);
 const slideSlugs = new Set(slidePosts.map((p) => p.slug));
 
-// Khối "Mới nhất": 8 bài gần đây nhất (không trùng bài trong slider)
-const latest = allPosts.filter((p) => !slideSlugs.has(p.slug)).slice(0, 8);
-const latestSlugs = new Set([...slideSlugs, ...latest.map((p) => p.slug)]);
+// "Bài viết nổi bật": 6 bài gần đây nhất (không trùng bài trong slider), lưới 3 cột đều nhau.
+const featured = allPosts.filter((p) => !slideSlugs.has(p.slug)).slice(0, 6);
+const usedSlugs = new Set([...slideSlugs, ...featured.map((p) => p.slug)]);
 
-const categoryBlocks = CATEGORY_ORDER.map((cat) => ({
+// Ebooks tách riêng, hiển thị kiểu bìa sách dọc.
+const ebookBlock = {
+  name: 'Ebooks',
+  posts: allPosts.filter((p) => p.data.category === 'Ebooks' && !usedSlugs.has(p.slug)).slice(0, 4),
+};
+
+const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'Ebooks').map((cat) => ({
   name: cat,
-  posts: allPosts.filter((p) => p.data.category === cat && !latestSlugs.has(p.slug)).slice(0, 4),
+  posts: allPosts.filter((p) => p.data.category === cat && !usedSlugs.has(p.slug)).slice(0, 3),
 })).filter((block) => block.posts.length > 0);
 ---
 <Base>
@@ -49,13 +45,13 @@ const categoryBlocks = CATEGORY_ORDER.map((cat) => ({
         </section>
       )}
 
-      {latest.length > 0 && (
+      {featured.length > 0 && (
         <section class="block">
           <div class="block-head">
-            <h2>Mới nhất</h2>
+            <h2>Bài viết nổi bật</h2>
           </div>
-          <div class="grid">
-            {latest.map((p, i) => <PostCard post={p} big={i === 0} />)}
+          <div class="grid grid-3">
+            {featured.map((p) => <PostCard post={p} />)}
           </div>
         </section>
       )}
@@ -63,14 +59,26 @@ const categoryBlocks = CATEGORY_ORDER.map((cat) => ({
       {categoryBlocks.map((block) => (
         <section class="block">
           <div class="block-head">
-            <h2>{block.name}</h2>
+            <h2 class:list={[`cat-${categorySlug(block.name)}`]}>{block.name}</h2>
             <a class="see-all" href={`/chuyen-muc/${categorySlug(block.name)}/`}>Xem tất cả →</a>
           </div>
-          <div class="grid category-grid">
+          <div class="grid grid-3">
             {block.posts.map((p) => <PostCard post={p} />)}
           </div>
         </section>
       ))}
+
+      {ebookBlock.posts.length > 0 && (
+        <section class="block">
+          <div class="block-head">
+            <h2 class="cat-ebooks">Ebooks</h2>
+            <a class="see-all" href="/chuyen-muc/ebooks/">Xem tất cả →</a>
+          </div>
+          <div class="grid grid-books">
+            {ebookBlock.posts.map((p) => <PostCard post={p} variant="book" />)}
+          </div>
+        </section>
+      )}
     </div>
     <Sidebar />
   </div>
@@ -79,74 +87,61 @@ const categoryBlocks = CATEGORY_ORDER.map((cat) => ({
 <style>
   .layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 292px;
-    gap: clamp(1.25rem, 2.2vw, 2rem);
-    padding-top: 1.35rem;
-    padding-bottom: 2.5rem;
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 2.5rem;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
   }
-  .main-col { min-width: 0; }
-  .block { margin-bottom: 2rem; }
+  .main-col { max-width: none; }
+  .block { margin-bottom: 2.8rem; }
   .block:last-child { margin-bottom: 0; }
   .block-head {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 1rem;
-    border-bottom: 1px solid var(--line);
-    padding: 0 0 .65rem .8rem;
-    margin-bottom: .9rem;
-    position: relative;
-  }
-  .block-head::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: .08rem;
-    bottom: .68rem;
-    width: 4px;
-    border-radius: 99px;
-    background: var(--accent);
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.2rem;
   }
   .block-head h2 {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     margin: 0;
     text-transform: uppercase;
-    letter-spacing: .01em;
+    letter-spacing: 0.02em;
+    position: relative;
+    padding-bottom: 0.5rem;
   }
+  .block-head h2::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 2.2rem;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .cat-ceh::after { background: #2f8bf0; }
+  .cat-legal-hacking::after { background: #e0574f; }
+  .cat-sdn::after { background: #8a5cf5; }
+  .cat-nghien-cuu::after { background: #2fb08b; }
+  .cat-ebooks::after { background: #f0a22f; }
   .see-all {
-    font-family: var(--font-display);
-    font-size: .78rem;
-    color: var(--accent-dim);
-    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
     flex-shrink: 0;
   }
   .see-all:hover { color: var(--accent); text-decoration: none; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-flow: row;
-    align-items: stretch;
-    gap: .85rem;
-  }
-  .category-grid { grid-auto-rows: auto; }
+  .grid { display: grid; gap: 1rem; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-books { grid-template-columns: repeat(4, 1fr); }
   .empty { color: var(--text-muted); }
-  @media (min-width: 1400px) {
-    .layout { grid-template-columns: minmax(0, 1fr) 310px; }
-    .grid { gap: 1rem; }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .grid-books { grid-template-columns: repeat(2, 1fr); }
   }
-  @media (max-width: 1050px) {
-    .layout { grid-template-columns: minmax(0, 1fr) 260px; gap: 1.25rem; }
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 780px) {
-    .layout { grid-template-columns: minmax(0, 1fr); padding-top: 1rem; }
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 420px) {
-    .grid { gap: .65rem; }
-    .block { margin-bottom: 1.6rem; }
-    .block-head h2 { font-size: .95rem; }
-    .see-all { font-size: .72rem; }
+  @media (max-width: 480px) {
+    .grid { gap: 0.7rem; }
   }
 </style>

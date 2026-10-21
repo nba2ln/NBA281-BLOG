@@ -1,12 +1,10 @@
 ---
-title: LAB C7 – Một câu lệnh tấn công tích hợp toàn bộ
+title: "LAB C7 – Một câu lệnh tấn công tích hợp toàn bộ"
 date: 2021-11-22
-category: LEGAL-HACKING
-excerpt: MsfGui là giao diện tương tác.
-cover: /images/2026-10-21_084926.png
+category: "LEGAL-HACKING"
+excerpt: "MsfGui là giao diện tương tác."
 draft: false
----
-```
+---```
  MsfGui là giao diện tương tác.
 ```
 
