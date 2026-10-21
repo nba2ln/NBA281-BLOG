@@ -1,10 +1,13 @@
 ---
-title: "LAB D1 - Phục vụ tấn công leo thang bằng cách tiến hành khai thác sâu thông Tin."
+title: LAB D1 - Phục vụ tấn công leo thang bằng cách tiến hành khai thác sâu
+  thông Tin.
 date: 2021-06-17
-category: "LEGAL-HACKING"
-excerpt: "• Khai thác lổ hổng smb và samba"
+category: LEGAL-HACKING
+excerpt: • Khai thác lổ hổng smb và samba
+cover: /images/lab-d1-phuc-vu-tan-cong-leo-thang-bang-cach-tien-hanh-khai-thac-sau-thong-tin-anh-44.png
 draft: false
----• Khai thác lổ hổng smb và samba
+---
+• Khai thác lổ hổng smb và samba
 
             • Công cụ nmap là công cụ mạnh mẽ để scanning
 
