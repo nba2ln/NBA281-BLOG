@@ -143,3 +143,17 @@ button:focus-visible {
 }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose a { text-decoration: underline; text-underline-offset: 0.15em; }
+/* Chuẩn hóa màu chữ toàn bộ trang blog sang nền tối (Dark mode) */
+body, h1, h2, h3, h4, h5, h6, p, span, a {
+  color: #f8fafc !important;
+}
+
+/* Màu riêng cho các đoạn mô tả phụ, phụ đề */
+p, .cat-desc, .hero-desc, .stat-label {
+  color: #94a3b8 !important;
+}
+
+/* Màu cho các liên kết hoặc chữ nổi bật */
+a:hover, .gradient-text {
+  color: #38bdf8 !important;
+}
