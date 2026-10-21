@@ -4,18 +4,20 @@ import { getCollection } from 'astro:content';
 const allPosts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const recentPosts = allPosts.slice(0, 5);
+// Tăng số lượng bài viết mới hiển thị ở sidebar lên 6 bài cho cân đối
+const recentPosts = allPosts.slice(0, 6);
 
 const categories = [
-  { name: 'CEH', count: 12, icon: '🛡', color: '#2563eb' },
-  { name: 'LEGAL-HACKING', count: 18, icon: '⚑', color: '#10b981' },
-  { name: 'NGHIEN-CUU', count: 9, icon: '🔎', color: '#8b5cf6' },
-  { name: 'EBOOKS', count: 6, icon: '▤', color: '#f97316' },
-  { name: 'Hệ thống', count: 24, icon: '🖥', color: '#2563eb' },
-  { name: 'Mạng', count: 18, icon: '🌐', color: '#06b6d4' },
-  { name: 'Bảo mật', count: 16, icon: '🔒', color: '#059669' },
-  { name: 'Công cụ', count: 12, icon: '🛠', color: '#64748b' },
-  { name: 'Khác', count: 8, icon: '📂', color: '#f59e0b' },
+  { name: 'CEH', count: 12, icon: '🛡', color: '#2563eb', href: '/chuyen-muc/ceh/' },
+  { name: 'LEGAL-HACKING', count: 18, icon: '⚑', color: '#10b981', href: '/chuyen-muc/legal-hacking/' },
+  { name: 'NGHIEN-CUU', count: 9, icon: '🔎', color: '#8b5cf6', href: '/chuyen-muc/nghien-cuu/' },
+  { name: 'EBOOKS', count: 6, icon: '▤', color: '#f97316', href: '/chuyen-muc/ebooks/' },
+  // Các chuyên mục chưa có trang riêng sẽ trỏ về trang chủ '/'
+  { name: 'Hệ thống', count: 24, icon: '🖥', color: '#2563eb', href: '/' },
+  { name: 'Mạng', count: 18, icon: '🌐', color: '#06b6d4', href: '/' },
+  { name: 'Bảo mật', count: 16, icon: '🔒', color: '#059669', href: '/' },
+  { name: 'Công cụ', count: 12, icon: '🛠', color: '#64748b', href: '/' },
+  { name: 'Khác', count: 8, icon: '📂', color: '#f59e0b', href: '/' },
 ];
 ---
 
@@ -41,7 +43,7 @@ const categories = [
     <ul class="cat-list">
       {categories.map((cat) => (
         <li>
-          <a href={`/chuyen-muc/${cat.name.toLowerCase()}/`}>
+          <a href={cat.href}>
             <div class="cat-left">
               <span class="cat-square-icon" style={`background-color: ${cat.color};`}>
                 {cat.icon}
@@ -55,12 +57,13 @@ const categories = [
     </ul>
   </section>
 
-  <!-- Widget Bài viết mới nhất bên dưới Sidebar -->
+  <!-- Widget Bài viết mới nhất (Đã ẩn mắt nếu không có views) -->
   <section class="widget">
     <h3 class="widget-title">Bài viết mới nhất</h3>
     <div class="recent-list">
       {recentPosts.map((post) => {
         const dateStr = post.data.date ? post.data.date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+        const views = post.data.views;
         return (
           <a href={`/bai-viet/${post.slug}/`} class="recent-item">
             <div class="recent-thumb">
@@ -73,8 +76,9 @@ const categories = [
             <div class="recent-info">
               <h4 class="recent-title">{post.data.title}</h4>
               <div class="recent-meta">
-                <span>🕒 {dateStr}</span>
-                <span>👁 {post.data.views || '8.2k'}</span>
+                {dateStr && <span>🕒 {dateStr}</span>}
+                {/* Chỉ hiển thị số lượt xem và icon mắt khi có dữ liệu views */}
+                {views && <span>👁 {views}</span>}
               </div>
             </div>
           </a>
@@ -181,7 +185,6 @@ const categories = [
     font-size: 0.75rem;
   }
 
-  /* Style Bài viết mới nhất (Recent List) */
   .recent-list {
     display: flex;
     flex-direction: column;
