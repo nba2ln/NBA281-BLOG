@@ -45,8 +45,13 @@ const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'EBOOKS').map((cat) =>
             <h2 class="title-with-bar bar-blue">Bài viết nổi bật</h2>
             <a class="see-all" href="/chuyen-muc/noi-bat/">Xem tất cả &rarr;</a>
           </div>
-          <div class="grid grid-3">
-            {featured.map((p) => <PostCard post={p} />)}
+          <!-- Lưới Bento Grid: Bài viết đầu tiên to gấp đôi -->
+          <div class="bento-grid">
+            {featured.map((p, idx) => (
+              <div class={idx === 0 ? "bento-hero" : "bento-item"}>
+                <PostCard post={p} />
+              </div>
+            ))}
           </div>
         </section>
       )}
@@ -87,7 +92,7 @@ const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'EBOOKS').map((cat) =>
     gap: 1.5rem;
     padding-bottom: 3rem;
   }
-  .block { margin-bottom: 2rem; }
+  .block { margin-bottom: 2.2rem; }
   .block-head {
     display: flex;
     align-items: center;
@@ -103,12 +108,14 @@ const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'EBOOKS').map((cat) =>
     gap: 0.5rem;
     color: #0f172a;
   }
+  :global(html.dark) .title-with-bar { color: #f8fafc; }
+
   .title-with-bar::before {
     content: '';
     display: inline-block;
     width: 4px;
     height: 1.1rem;
-    border-radius: 2px;
+    border-radius: 4px;
   }
   .bar-blue::before { background: #2563eb; }
   .bar-ceh::before { background: #2563eb; }
@@ -123,6 +130,17 @@ const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'EBOOKS').map((cat) =>
     text-decoration: none;
   }
 
+  /* Cấu hình Bento Grid */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .bento-hero {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
   .grid { display: grid; gap: 1rem; }
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
   .grid-books { grid-template-columns: repeat(4, 1fr); }
@@ -131,6 +149,8 @@ const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'EBOOKS').map((cat) =>
     .layout { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
+    .bento-grid { grid-template-columns: 1fr; }
+    .bento-hero { grid-column: span 1; grid-row: span 1; }
     .grid-3 { grid-template-columns: 1fr; }
     .grid-books { grid-template-columns: repeat(2, 1fr); }
   }

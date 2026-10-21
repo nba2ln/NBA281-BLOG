@@ -5,15 +5,15 @@ const { title, date, category, cover, views } = post.data;
 const dateStr = date ? date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 
 const CATEGORY_COLORS: Record<string, string> = {
-  'CEH': '#2563eb',
-  'LEGAL-HACKING': '#10b981',
-  'NGHIÊN CỨU': '#8b5cf6',
-  'EBOOKS': '#f97316',
-  'HỆ THỐNG': '#2563eb',
-  'MẠNG': '#06b6d4',
-  'CÔNG CỤ': '#059669',
+  'CEH': 'linear-gradient(135deg, #2563eb, #1d4ed8)',
+  'LEGAL-HACKING': 'linear-gradient(135deg, #10b981, #059669)',
+  'NGHIÊN CỨU': 'linear-gradient(135deg, #8b5cf6, #7c3aed)',
+  'EBOOKS': 'linear-gradient(135deg, #f97316, #ea580c)',
+  'HỆ THỐNG': 'linear-gradient(135deg, #2563eb, #1d4ed8)',
+  'MẠNG': 'linear-gradient(135deg, #06b6d4, #0891b2)',
+  'CÔNG CỤ': 'linear-gradient(135deg, #059669, #047857)',
 };
-const catColor = CATEGORY_COLORS[category?.toUpperCase()] || '#2563eb';
+const catGradient = CATEGORY_COLORS[category?.toUpperCase()] || 'linear-gradient(135deg, #2563eb, #1d4ed8)';
 ---
 
 <article class={`card ${variant === 'book' ? 'card-book' : ''}`}>
@@ -21,12 +21,12 @@ const catColor = CATEGORY_COLORS[category?.toUpperCase()] || '#2563eb';
     {cover ? (
       <img src={cover} alt={title} loading="lazy" />
     ) : (
-      <div class="no-cover" style={`background: ${catColor}`}>
+      <div class="no-cover" style={`background: ${catGradient}`}>
         <span>{category || 'NBA281'}</span>
       </div>
     )}
     {variant !== 'book' && category && (
-      <span class="category-badge" style={`background: ${catColor}`}>{category}</span>
+      <span class="category-badge" style={`background: ${catGradient}`}>{category}</span>
     )}
   </a>
 
@@ -43,7 +43,6 @@ const catColor = CATEGORY_COLORS[category?.toUpperCase()] || '#2563eb';
     ) : (
       <div class="card-meta">
         {dateStr && <span>🕒 {dateStr}</span>}
-        {/* CHỈ HIỂN THỊ ICON MẮT KHI CÓ DỮ LIỆU VIEWS */}
         {views && <span>👁 {views}</span>}
       </div>
     )}
@@ -53,17 +52,28 @@ const catColor = CATEGORY_COLORS[category?.toUpperCase()] || '#2563eb';
 <style>
   .card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 12px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
   }
+  :global(html.dark) .card {
+    background: #111827;
+    border-color: rgba(31, 41, 55, 0.8);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
   .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
   }
+  :global(html.dark) .card:hover {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  }
+
   .cover-wrapper {
     position: relative;
     width: 100%;
@@ -76,7 +86,12 @@ const catColor = CATEGORY_COLORS[category?.toUpperCase()] || '#2563eb';
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.4s ease;
   }
+  .card:hover .cover-wrapper img {
+    transform: scale(1.05);
+  }
+
   .no-cover {
     width: 100%;
     height: 100%;
@@ -87,29 +102,33 @@ const catColor = CATEGORY_COLORS[category?.toUpperCase()] || '#2563eb';
     font-weight: 700;
     font-size: 0.8rem;
   }
+
+  /* Badge dạng pill bo tròn sang trọng */
   .category-badge {
     position: absolute;
-    bottom: 5px;
-    left: 5px;
+    bottom: 8px;
+    left: 8px;
     color: #ffffff;
     font-size: 0.6rem;
     font-weight: 700;
-    padding: 1px 6px;
-    border-radius: 3px;
+    padding: 3px 10px;
+    border-radius: 999px;
     text-transform: uppercase;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   }
+
   .card-body {
-    padding: 0.65rem 0.75rem;
+    padding: 0.8rem 0.9rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     flex: 1;
   }
   .card-title {
-    font-size: 0.82rem;
+    font-size: 0.85rem;
     font-weight: 700;
-    line-height: 1.35;
-    margin: 0 0 0.4rem 0;
+    line-height: 1.4;
+    margin: 0 0 0.5rem 0;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -118,23 +137,30 @@ const catColor = CATEGORY_COLORS[category?.toUpperCase()] || '#2563eb';
   .card-title a {
     color: #0f172a;
     text-decoration: none;
+    transition: color 0.15s;
   }
+  :global(html.dark) .card-title a { color: #f1f5f9; }
   .card-title a:hover { color: #2563eb; }
+
   .card-meta {
     display: flex;
     justify-content: space-between;
     font-size: 0.68rem;
     color: #64748b;
   }
+  :global(html.dark) .card-meta { color: #94a3b8; }
+
+  /* Style Ebooks */
   .card-book .cover-wrapper {
     aspect-ratio: 3 / 4;
     max-height: 180px;
-    padding: 6px;
+    padding: 8px;
     background: #f8fafc;
   }
+  :global(html.dark) .card-book .cover-wrapper { background: #1e293b; }
   .card-book .cover-wrapper img {
-    border-radius: 4px;
-    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
   }
   .book-meta {
     font-size: 0.68rem;
