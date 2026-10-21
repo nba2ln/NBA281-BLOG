@@ -45,13 +45,9 @@ const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'EBOOKS').map((cat) =>
             <h2 class="title-with-bar bar-blue">Bài viết nổi bật</h2>
             <a class="see-all" href="/chuyen-muc/noi-bat/">Xem tất cả &rarr;</a>
           </div>
-          <!-- Lưới Bento Grid: Bài viết đầu tiên to gấp đôi -->
-          <div class="bento-grid">
-            {featured.map((p, idx) => (
-              <div class={idx === 0 ? "bento-hero" : "bento-item"}>
-                <PostCard post={p} />
-              </div>
-            ))}
+          <!-- Dùng grid-3 đồng đều để hiển thị bài viết nổi bật gọn gàng, không bị lỗi layout -->
+          <div class="grid grid-3">
+            {featured.map((p) => <PostCard post={p} />)}
           </div>
         </section>
       )}
@@ -130,17 +126,6 @@ const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'EBOOKS').map((cat) =>
     text-decoration: none;
   }
 
-  /* Cấu hình Bento Grid */
-  .bento-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-  }
-  .bento-hero {
-    grid-column: span 2;
-    grid-row: span 2;
-  }
-
   .grid { display: grid; gap: 1rem; }
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
   .grid-books { grid-template-columns: repeat(4, 1fr); }
@@ -149,8 +134,6 @@ const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'EBOOKS').map((cat) =>
     .layout { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
-    .bento-grid { grid-template-columns: 1fr; }
-    .bento-hero { grid-column: span 1; grid-row: span 1; }
     .grid-3 { grid-template-columns: 1fr; }
     .grid-books { grid-template-columns: repeat(2, 1fr); }
   }
