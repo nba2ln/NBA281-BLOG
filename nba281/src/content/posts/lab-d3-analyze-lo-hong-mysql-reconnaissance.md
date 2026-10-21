@@ -1,10 +1,12 @@
 ---
-title: "LAB D3 - Analyze lỗ hổng MYSQL Reconnaissance"
+title: LAB D3 - Analyze lỗ hổng MYSQL Reconnaissance
 date: 2021-06-17
-category: "LEGAL-HACKING"
-excerpt: "Search mysql type:auxiliary"
+category: LEGAL-HACKING
+excerpt: Search mysql type:auxiliary
+cover: /images/lab-d3-analyze-lo-hong-mysql-reconnaissance-anh-52.png
 draft: false
----Msfdb init
+---
+Msfdb init
 
 Msfconsole -q
 
