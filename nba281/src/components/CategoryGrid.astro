@@ -1,0 +1,43 @@
+---
+const categories = [
+  { name: 'Cybersecurity', desc: 'CEH • CHFI • Pentest', count: '18 bài viết', icon: '🛡️', color: '#0284c7', href: '/chuyen-muc/ceh/' },
+  { name: 'Network & Systems', desc: 'CCNA • Windows Server', count: '24 bài viết', icon: '🌐', color: '#059669', href: '/mang/' },
+  { name: 'System Admin', desc: 'AD • DNS • Firewall', count: '20 bài viết', icon: '🖥️', color: '#2563eb', href: '/he-thong/' },
+  { name: 'Tools & Scripts', desc: 'Python • PowerShell', count: '12 bài viết', icon: '💻', color: '#7c3aed', href: '/cong-cu/' },
+  { name: 'Tài liệu & Ebook', desc: 'Sách • Giáo trình', count: '8 bài viết', icon: '📚', color: '#ea580c', href: '/chuyen-muc/ebooks/' },
+  { name: 'Lab & Thực hành', desc: 'Cấu hình • Bài tập', count: '15 bài viết', icon: '🧪', color: '#0891b2', href: '/chuyen-muc/legal-hacking/' },
+];
+---
+
+<section id="categories" class="cat-section">
+  <h2 class="section-title">KHÁM PHÁ THEO CHUYÊN MỤC</h2>
+  <div class="cat-grid">
+    {categories.map(c => (
+      <a href={c.href} class="cat-card">
+        <div class="cat-icon" style={`background: ${c.color}20; color: ${c.color};`}>{c.icon}</div>
+        <h3 class="cat-title">{c.name}</h3>
+        <p class="cat-desc">{c.desc}</p>
+        <span class="cat-count">{c.count}</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .cat-section { margin-bottom: 2.5rem; }
+  .section-title { font-size: 0.85rem; font-weight: 800; color: #64748b; letter-spacing: 1px; margin-bottom: 1.2rem; }
+  .cat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+  .cat-card {
+    background: #0b0f19; border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px; padding: 1.2rem 0.8rem; text-align: center; text-decoration: none;
+    transition: all 0.25s ease;
+  }
+  .cat-card:hover { transform: translateY(-4px); border-color: #38bdf8; box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+  .cat-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.8rem auto; font-size: 1.2rem; }
+  .cat-title { font-size: 0.82rem; font-weight: 700; color: #f8fafc; margin: 0 0 0.3rem 0; }
+  .cat-desc { font-size: 0.68rem; color: #64748b; margin: 0 0 0.8rem 0; }
+  .cat-count { font-size: 0.65rem; color: #38bdf8; font-weight: 700; background: rgba(56, 189, 248, 0.1); padding: 2px 8px; border-radius: 99px; }
+
+  @media (max-width: 1024px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>

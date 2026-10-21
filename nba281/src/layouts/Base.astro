@@ -7,7 +7,7 @@ const { title = "NBA281 - Security & Technology Blog" } = Astro.props;
 ---
 
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,15 +17,11 @@ const { title = "NBA281 - Security & Technology Blog" } = Astro.props;
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- Họa tiết nền lưới chấm chìm chuẩn Tech -->
   <div class="bg-pattern"></div>
-
   <Header />
-
   <main class="main-content">
     <slot />
   </main>
-
   <Footer />
 
   <style is:global>
@@ -34,52 +30,25 @@ const { title = "NBA281 - Security & Technology Blog" } = Astro.props;
     }
     body {
       font-family: var(--font-main);
-      background-color: #f8fafc;
-      color: #0f172a;
+      background-color: #0b0f19;
+      color: #f8fafc;
       margin: 0;
       position: relative;
       min-height: 100vh;
     }
-    html.dark body {
-      background-color: #090d16;
-      color: #f8fafc;
-    }
 
-    /* Hiệu ứng nền Dot Matrix */
     .bg-pattern {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      pointer-events: none;
-      background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
-      background-size: 24px 24px;
-      opacity: 0.4;
-    }
-    html.dark .bg-pattern {
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: -1; pointer-events: none;
       background-image: radial-gradient(#1e293b 0.85px, transparent 0.85px);
-      opacity: 0.6;
+      background-size: 24px 24px; opacity: 0.6;
     }
 
-    /* Tối ưu thanh cuộn Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 999px;
-    }
-    html.dark ::-webkit-scrollbar-thumb {
-      background: #334155;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #2563eb;
-    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
   </style>
 </body>
 </html>
