@@ -1,14 +1,17 @@
 import { defineCollection, z } from 'astro:content';
-import { glob } from 'astro/loaders'; // Import glob loader từ Astro
+import { glob } from 'astro/loaders';
 
 const posts = defineCollection({
-  // Sử dụng loader thay cho kiểu cũ
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/posts" }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
-    pubDate: z.coerce.date(),
-    // ... các trường schema khác của bạn (nếu có)
+    // Hỗ trợ linh hoạt cả trường 'date' lẫn 'pubDate' để không bị mất bài viết
+    date: z.coerce.date().optional(),
+    pubDate: z.coerce.date().optional(),
+    cover: z.string().optional(),
+    category: z.string().optional(),
+    draft: z.boolean().default(false), // Đặt mặc định là false nếu bài viết không ghi chữ draft
   }),
 });
 

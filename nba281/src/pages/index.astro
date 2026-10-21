@@ -9,14 +9,24 @@ import { getCollection } from 'astro:content';
 const CATEGORY_ORDER = ['CEH', 'LEGAL-HACKING', 'SDN', 'nghien-cuu', 'Ebooks'];
 const categorySlug = (c: string) => c.toLowerCase();
 
-const allPosts = (await getCollection('posts', ({ data }) => !data.draft))
+const rawPosts = await getCollection('posts', ({ data }) => !data.draft);
+
+// Chuẩn hóa ngày tháng (hỗ trợ cả p.data.date lẫn p.data.pubDate để không bị mất bài viết)
+const allPosts = rawPosts
+  .map(p => ({
+    ...p,
+    data: {
+      ...p.data,
+      date: p.data.date || p.data.pubDate || new Date()
+    }
+  }))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 // Slider đầu trang: ưu tiên bài có ảnh bìa, lấy tối đa 5 bài mới nhất.
 const slidePosts = allPosts.filter((p) => p.data.cover).slice(0, 5);
 const slideSlugs = new Set(slidePosts.map((p) => p.slug));
 
-// Khối "Mới nhất": 8 bài gần đây nhất (không trùng bài trong slider), dạng lưới ô nhỏ đều nhau.
+// Khối "Mới nhất": 8 bài gần đây nhất (không trùng bài trong slider)
 const latest = allPosts.filter((p) => !slideSlugs.has(p.slug)).slice(0, 8);
 const latestSlugs = new Set([...slideSlugs, ...latest.map((p) => p.slug)]);
 
