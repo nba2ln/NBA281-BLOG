@@ -1,25 +1,23 @@
-
-Postcard · ASTRO
 ---
 // big=true dùng cho bài đầu tiên mỗi khối trên trang chủ, chiếm 2 ô để tạo điểm nhấn.
 // variant="book" dùng cho khối Ebooks, hiển thị dạng bìa sách dọc thay vì thẻ bài viết ngang.
 const { post, big = false, variant = 'post' } = Astro.props;
 const { title, date, category, cover } = post.data;
 const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'short' });
- 
+
 // Thời gian đọc tính thật từ số từ trong bài (~200 từ/phút), không phải số bịa.
 const wordCount = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
 const readMins = Math.max(1, Math.round(wordCount / 200));
- 
+
 const CATEGORY_STYLE: Record<string, { color: string; icon: string }> = {
-  'CEH': { color: '#2f8bf0', icon: '🛡' },
-  'LEGAL-HACKING': { color: '#e0574f', icon: '⚑' },
-  'SDN': { color: '#8a5cf5', icon: '◈' },
-  'nghien-cuu': { color: '#2fb08b', icon: '🔎' },
-  'Ebooks': { color: '#f0a22f', icon: '▤' },
+  'CEH': { color: '#00d2ff', icon: '🛡' },
+  'LEGAL-HACKING': { color: '#f43f5e', icon: '⚑' },
+  'SDN': { color: '#8b5cf6', icon: '◈' },
+  'nghien-cuu': { color: '#10b981', icon: '🔎' },
+  'Ebooks': { color: '#f59e0b', icon: '▤' },
 };
 const style = CATEGORY_STYLE[category] || { color: '#2f8bf0', icon: '●' };
- 
+
 // Mỗi bài không có ảnh bìa sẽ có 1 "khuôn mặt" riêng dựa trên tên bài,
 // thay vì mọi bài cùng chuyên mục trông giống hệt nhau:
 // - chữ cái đầu của tiêu đề làm monogram lớn
@@ -35,6 +33,7 @@ const patternAngle = hash;
       <img src={cover} alt="" loading="lazy" />
     ) : (
       <div class="no-cover" aria-hidden="true" style={`--pattern-angle:${patternAngle}deg`}>
+        <span class="no-cover-ring"></span>
         <span class="no-cover-icon">{style.icon}</span>
         <span class="no-cover-mono">{monogram}</span>
       </div>
@@ -55,7 +54,7 @@ const patternAngle = hash;
     )}
   </div>
 </article>
- 
+
 <style>
   .card {
     display: flex;
@@ -69,7 +68,11 @@ const patternAngle = hash;
     transition: box-shadow 0.15s ease, transform 0.15s ease;
     height: 100%;
   }
-  .card:hover { box-shadow: 0 2px 4px rgba(20,40,70,0.06), 0 10px 22px rgba(20,40,70,0.1); transform: translateY(-2px); }
+  .card:hover {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.25), 0 10px 26px var(--accent-glow);
+    border-color: var(--cat-color);
+    transform: translateY(-3px);
+  }
   .card.big { grid-column: span 2; grid-row: span 2; }
   .card.big .cover img,
   .card.big .no-cover { aspect-ratio: 16/10; }
@@ -113,6 +116,14 @@ const patternAngle = hash;
     line-height: 1;
     user-select: none;
   }
+  .no-cover-ring {
+    position: absolute;
+    width: 72%;
+    aspect-ratio: 1/1;
+    max-height: 72%;
+    border: 1.5px dashed rgba(255,255,255,0.3);
+    border-radius: 50%;
+  }
   .no-cover-icon {
     position: relative;
     font-size: 1.7rem;
@@ -153,7 +164,7 @@ const patternAngle = hash;
     .card.big .cover img, .card.big .no-cover { aspect-ratio: 4/3; }
     .card.big h2 { font-size: 1rem; -webkit-line-clamp: 2; }
   }
- 
+
   .card.book { border-left: none; border-top: 3px solid var(--cat-color); }
   .card.book .cover img,
   .card.book .no-cover { aspect-ratio: 3/4; }
@@ -162,5 +173,3 @@ const patternAngle = hash;
   .card.book .body { padding: 0.6rem 0.7rem 0.8rem; }
   .card.book h2 { font-size: 0.82rem; text-align: center; -webkit-line-clamp: 2; }
 </style>
- 
-Claude đã trả lời xong
