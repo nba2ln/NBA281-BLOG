@@ -1,144 +1,291 @@
-
-Index · ASTRO
 ---
 import Base from '../layouts/Base.astro';
-import PostCard from '../components/PostCard.astro';
-import Sidebar from '../components/Sidebar.astro';
-import Newsflash from '../components/Newsflash.astro';
-import Hero from '../components/Hero.astro';
-import CategoryGrid from '../components/CategoryGrid.astro';
-import { getCollection } from 'astro:content';
- 
-const CATEGORY_ORDER = ['CEH', 'LEGAL-HACKING', 'SDN', 'nghien-cuu', 'Ebooks'];
-const categorySlug = (c: string) => c.toLowerCase();
- 
-const allPosts = (await getCollection('posts', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
- 
-// "Bài viết nổi bật": 6 bài gần đây nhất, lưới 3 cột đều nhau.
-const featured = allPosts.slice(0, 6);
-const usedSlugs = new Set(featured.map((p) => p.slug));
- 
-// Ebooks tách riêng, hiển thị kiểu bìa sách dọc.
-const ebookBlock = {
-  name: 'Ebooks',
-  posts: allPosts.filter((p) => p.data.category === 'Ebooks' && !usedSlugs.has(p.slug)).slice(0, 4),
-};
- 
-const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'Ebooks').map((cat) => ({
-  name: cat,
-  posts: allPosts.filter((p) => p.data.category === cat && !usedSlugs.has(p.slug)).slice(0, 3),
-})).filter((block) => block.posts.length > 0);
+
+// Bạn có thể giữ nguyên cấu trúc này hoặc kết nối lại với file markdown của bạn nếu có
 ---
-<Base>
-  <Hero />
-  <CategoryGrid />
-  <Newsflash />
-  <div class="wrap layout">
-    <div class="main-col reveal">
-      {allPosts.length === 0 && (
-        <p class="empty">Chưa có bài viết nào. Vào <a href="/admin/">/admin</a> để viết bài đầu tiên.</p>
-      )}
- 
-      {featured.length > 0 && (
-        <section class="block">
-          <div class="block-head">
-            <h2>Bài viết nổi bật</h2>
+
+<Base title="NBA281 - Chia sẻ kiến thức về Hệ thống – Mạng – Bảo mật">
+  
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+    
+    <!-- 1. HERO BANNER CONTAINER -->
+    <section class="theme-card relative overflow-hidden p-8 md:p-12 bg-gradient-to-r from-slate-900 via-slate-900 to-sky-950/60">
+      <div class="max-w-2xl z-10 relative space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20">
+          🛡️ WELCOME TO NBA281 BLOG
+        </span>
+        
+        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Chia sẻ kiến thức <br/>
+          <span class="text-sky-400">về Hệ thống – Mạng – Bảo mật</span>
+        </h1>
+        
+        <p class="text-sm md:text-base text-slate-300 leading-relaxed">
+          Ghi chép, tổng hợp và chia sẻ kinh nghiệm thực tế trong quản trị hệ thống, mạng máy tính, an ninh mạng và các bài lab kỹ thuật.
+        </p>
+        
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#featured" class="px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-medium text-sm transition-all shadow-lg shadow-sky-600/30">
+            Khám phá bài viết →
+          </a>
+          <a href="#categories" class="px-5 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium text-sm transition-all">
+            Danh mục kiến thức
+          </a>
+        </div>
+
+        <!-- THỐNG KÊ (METRICS) -->
+        <div class="grid grid-cols-3 gap-6 pt-6 border-t border-slate-800/80 text-slate-300">
+          <div>
+            <div class="text-xl font-bold text-white">100+</div>
+            <div class="text-xs text-slate-400">Bài viết</div>
           </div>
-          <div class="grid grid-3">
-            {featured.map((p) => <PostCard post={p} />)}
+          <div>
+            <div class="text-xl font-bold text-white">12</div>
+            <div class="text-xs text-slate-400">Danh mục</div>
           </div>
-        </section>
-      )}
- 
-      {categoryBlocks.map((block) => (
-        <section class="block">
-          <div class="block-head">
-            <h2 class:list={[`cat-${categorySlug(block.name)}`]}>{block.name}</h2>
-            <a class="see-all" href={`/chuyen-muc/${categorySlug(block.name)}/`}>Xem tất cả →</a>
+          <div>
+            <div class="text-xl font-bold text-white">1.2K+</div>
+            <div class="text-xs text-slate-400">Lượt truy cập</div>
           </div>
-          <div class="grid grid-3">
-            {block.posts.map((p) => <PostCard post={p} />)}
+        </div>
+      </div>
+
+      <!-- TRÍCH DẪN BÊN PHẢI HERO -->
+      <div class="hidden lg:block absolute right-12 top-1/2 -translate-y-1/2 w-80 text-right p-6 rounded-2xl bg-slate-950/40 border border-sky-500/20 backdrop-blur-sm">
+        <p class="text-sm italic text-sky-200">
+          “Học để hiểu, Thực hành để giỏi, Bảo mật để an toàn.”
+        </p>
+        <p class="text-xs font-bold text-sky-400 mt-2">– NBA281</p>
+      </div>
+    </section>
+
+    <!-- 2. LƯỚI CHUYÊN MỤC (CATEGORY GRID) -->
+    <section id="categories" class="space-y-4">
+      <h2 class="text-lg font-bold uppercase tracking-wider text-slate-300">KHÁM PHÁ THEO CHUYÊN MỤC</h2>
+      
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="theme-card p-4 text-center cursor-pointer hover:border-sky-500/50">
+          <div class="text-2xl mb-1">🛡️</div>
+          <h3 class="font-bold text-sm text-white">Cybersecurity</h3>
+          <p class="text-[11px] text-slate-400 mt-1">18 bài viết</p>
+        </div>
+
+        <div class="theme-card p-4 text-center cursor-pointer hover:border-sky-500/50">
+          <div class="text-2xl mb-1">🌐</div>
+          <h3 class="font-bold text-sm text-white">Network & Systems</h3>
+          <p class="text-[11px] text-slate-400 mt-1">24 bài viết</p>
+        </div>
+
+        <div class="theme-card p-4 text-center cursor-pointer hover:border-sky-500/50">
+          <div class="text-2xl mb-1">🖥️</div>
+          <h3 class="font-bold text-sm text-white">System Admin</h3>
+          <p class="text-[11px] text-slate-400 mt-1">20 bài viết</p>
+        </div>
+
+        <div class="theme-card p-4 text-center cursor-pointer hover:border-sky-500/50">
+          <div class="text-2xl mb-1">⚡</div>
+          <h3 class="font-bold text-sm text-white">Tools & Scripts</h3>
+          <p class="text-[11px] text-slate-400 mt-1">12 bài viết</p>
+        </div>
+
+        <div class="theme-card p-4 text-center cursor-pointer hover:border-sky-500/50">
+          <div class="text-2xl mb-1">📚</div>
+          <h3 class="font-bold text-sm text-white">Tài liệu & Ebook</h3>
+          <p class="text-[11px] text-slate-400 mt-1">8 bài viết</p>
+        </div>
+
+        <div class="theme-card p-4 text-center cursor-pointer hover:border-sky-500/50">
+          <div class="text-2xl mb-1">🧪</div>
+          <h3 class="font-bold text-sm text-white">Lab & Thực hành</h3>
+          <p class="text-[11px] text-slate-400 mt-1">15 bài viết</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MAIN SECTION: BÀI VIẾT NỔI BẬT & SIDEBAR -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- CỘT TRÁI: BÀI VIẾT NỔI BẬT -->
+      <div class="lg:col-span-2 space-y-6" id="featured">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <h2 class="text-lg font-bold text-white flex items-center gap-2">
+            ⭐ BÀI VIẾT NỔI BẬT
+          </h2>
+          <a href="#" class="text-xs text-sky-400 hover:underline">Xem tất cả →</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- BÀI 1 -->
+          <article class="theme-card overflow-hidden flex flex-col">
+            <div class="h-40 bg-slate-800 relative">
+              <div class="absolute inset-0 bg-sky-950/40 flex items-center justify-center font-mono text-sky-400 font-bold">
+                [CEH ETHICAL HACKING]
+              </div>
+              <span class="absolute top-3 left-3 bg-sky-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Cybersecurity</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <h3 class="font-bold text-base text-white hover:text-sky-400 transition-colors">
+                  Tổng quan về CEH – Ethical Hacking và các kỹ thuật tấn công phổ biến
+                </h3>
+                <p class="text-xs text-slate-400 mt-2 line-clamp-2">
+                  Bài viết tổng hợp kiến thức cơ bản về CEH, các giai đoạn tấn công và công cụ thường dùng trong thực tế.
+                </p>
+              </div>
+              <div class="text-[11px] text-slate-500 flex justify-between pt-2 border-t border-slate-800">
+                <span>📅 12/10/2024</span>
+                <span>⏱️ 8 phút đọc</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- BÀI 2 -->
+          <article class="theme-card overflow-hidden flex flex-col">
+            <div class="h-40 bg-slate-800 relative">
+              <div class="absolute inset-0 bg-indigo-950/40 flex items-center justify-center font-mono text-indigo-400 font-bold">
+                [WINDOWS SERVER 2012]
+              </div>
+              <span class="absolute top-3 left-3 bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">System Admin</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <h3 class="font-bold text-base text-white hover:text-sky-400 transition-colors">
+                  Cấu hình DNS Forwarder trên Windows Server cho 100+ người dùng
+                </h3>
+                <p class="text-xs text-slate-400 mt-2 line-clamp-2">
+                  Hướng dẫn chi tiết cách cấu hình DNS Forwarder tối ưu hiệu suất và các tham số khuyến nghị.
+                </p>
+              </div>
+              <div class="text-[11px] text-slate-500 flex justify-between pt-2 border-t border-slate-800">
+                <span>📅 08/10/2024</span>
+                <span>⏱️ 6 phút đọc</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- BÀI 3 -->
+          <article class="theme-card overflow-hidden flex flex-col">
+            <div class="h-40 bg-slate-800 relative">
+              <div class="absolute inset-0 bg-emerald-950/40 flex items-center justify-center font-mono text-emerald-400 font-bold">
+                [GOOGLE APPS SCRIPT]
+              </div>
+              <span class="absolute top-3 left-3 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Tools & Scripts</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <h3 class="font-bold text-base text-white hover:text-sky-400 transition-colors">
+                  Tự động sao chép dữ liệu từ Google Drive vào Server bằng Google Apps Script
+                </h3>
+                <p class="text-xs text-slate-400 mt-2 line-clamp-2">
+                  Giải pháp tự động hóa giúp sao lưu và đồng bộ dữ liệu an toàn, tiết kiệm thời gian.
+                </p>
+              </div>
+              <div class="text-[11px] text-slate-500 flex justify-between pt-2 border-t border-slate-800">
+                <span>📅 28/09/2024</span>
+                <span>⏱️ 5 phút đọc</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- BÀI 4 -->
+          <article class="theme-card overflow-hidden flex flex-col">
+            <div class="h-40 bg-slate-800 relative">
+              <div class="absolute inset-0 bg-rose-950/40 flex items-center justify-center font-mono text-rose-400 font-bold">
+                [SQL INJECTION LAB]
+              </div>
+              <span class="absolute top-3 left-3 bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Lab & Thực hành</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <h3 class="font-bold text-base text-white hover:text-sky-400 transition-colors">
+                  Lab: Khai thác Web App với SQL Injection
+                </h3>
+                <p class="text-xs text-slate-400 mt-2 line-clamp-2">
+                  Hướng dẫn từng bước thực hành khai thác lỗ hổng SQL Injection trên môi trường lab an toàn.
+                </p>
+              </div>
+              <div class="text-[11px] text-slate-500 flex justify-between pt-2 border-t border-slate-800">
+                <span>📅 20/09/2024</span>
+                <span>⏱️ 10 phút đọc</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- CỘT PHẢI: SIDEBAR WIDGETS -->
+      <aside class="space-y-6">
+        
+        <!-- WIDGET TÌM KIẾM -->
+        <div class="theme-card p-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">TÌM KIẾM BÀI VIẾT</h3>
+          <div class="flex gap-2">
+            <input type="text" placeholder="Nhập từ khóa..." class="flex-1 bg-slate-800 border border-slate-700 text-xs rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-sky-500" />
+            <button class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-4 py-2 rounded-lg">Tìm</button>
           </div>
-        </section>
-      ))}
- 
-      {ebookBlock.posts.length > 0 && (
-        <section class="block">
-          <div class="block-head">
-            <h2 class="cat-ebooks">Ebooks</h2>
-            <a class="see-all" href="/chuyen-muc/ebooks/">Xem tất cả →</a>
+        </div>
+
+        <!-- WIDGET BÀI VIẾT MỚI NHẤT -->
+        <div class="theme-card p-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">BÀI VIẾT MỚI NHẤT</h3>
+          <div class="space-y-3 text-xs">
+            <a href="#" class="block hover:text-sky-400 border-b border-slate-800 pb-2">
+              <p class="font-semibold text-slate-200">Tổng quan về CEH – Ethical Hacking và các kỹ thuật tấn công</p>
+              <span class="text-[10px] text-slate-500">📅 12/10/2024 • Cybersecurity</span>
+            </a>
+            <a href="#" class="block hover:text-sky-400 border-b border-slate-800 pb-2">
+              <p class="font-semibold text-slate-200">Cấu hình DNS Forwarder trên Windows Server</p>
+              <span class="text-[10px] text-slate-500">📅 06/10/2024 • Network & Systems</span>
+            </a>
+            <a href="#" class="block hover:text-sky-400">
+              <p class="font-semibold text-slate-200">Cấu hình VPN trên FortiGate 200F (Policy-based)</p>
+              <span class="text-[10px] text-slate-500">📅 05/10/2024 • System Admin</span>
+            </a>
           </div>
-          <div class="grid grid-books">
-            {ebookBlock.posts.map((p) => <PostCard post={p} variant="book" />)}
+        </div>
+
+        <!-- WIDGET TOP BÀI VIẾT ĐỌC NHIỀU -->
+        <div class="theme-card p-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">BÀI VIẾT ĐỌC NHIỀU NHẤT</h3>
+          <ol class="space-y-2 text-xs">
+            <li class="flex justify-between items-center text-slate-300">
+              <span><b class="text-sky-400 mr-2">1.</b> Cấu hình VPN FortiGate 200F</span>
+              <span class="text-[10px] text-slate-500">12.5K</span>
+            </li>
+            <li class="flex justify-between items-center text-slate-300">
+              <span><b class="text-sky-400 mr-2">2.</b> Tổng quan về CEH</span>
+              <span class="text-[10px] text-slate-500">10.2K</span>
+            </li>
+            <li class="flex justify-between items-center text-slate-300">
+              <span><b class="text-sky-400 mr-2">3.</b> Cấu hình DNS Forwarder</span>
+              <span class="text-[10px] text-slate-500">8.7K</span>
+            </li>
+            <li class="flex justify-between items-center text-slate-300">
+              <span><b class="text-sky-400 mr-2">4.</b> Lab: SQL Injection</span>
+              <span class="text-[10px] text-slate-500">6.9K</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- WIDGET YOUTUBE CHANNEL -->
+        <div class="theme-card p-4 space-y-3 text-center">
+          <div class="flex items-center justify-center gap-2 text-rose-500 font-bold text-sm">
+            <span>▶️</span> Kênh YouTube NBA281
           </div>
-        </section>
-      )}
+          <p class="text-xs text-slate-400">
+            Video hướng dẫn, lab thực hành và chia sẻ kiến thức công nghệ, bảo mật.
+          </p>
+          <a href="#" target="_blank" class="inline-block w-full py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs">
+            Xem kênh →
+          </a>
+        </div>
+
+      </aside>
+
     </div>
-    <Sidebar />
+
   </div>
+
 </Base>
- 
-<style>
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 2.5rem;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-  }
-  .main-col { max-width: none; }
-  .block { margin-bottom: 2.8rem; }
-  .block:last-child { margin-bottom: 0; }
-  .block-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    border-bottom: 2px solid var(--accent);
-    padding-bottom: 0.5rem;
-    margin-bottom: 1.2rem;
-  }
-  .block-head h2 {
-    font-size: 1.1rem;
-    margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    position: relative;
-    padding-bottom: 0.5rem;
-  }
-  .block-head h2::after {
-    content: '';
-    position: absolute;
-    left: 0; bottom: -2px;
-    width: 2.2rem;
-    height: 3px;
-    background: var(--accent);
-    border-radius: 2px;
-  }
-  .cat-ceh::after { background: #2f8bf0; }
-  .cat-legal-hacking::after { background: #e0574f; }
-  .cat-sdn::after { background: #8a5cf5; }
-  .cat-nghien-cuu::after { background: #2fb08b; }
-  .cat-ebooks::after { background: #f0a22f; }
-  .see-all {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    flex-shrink: 0;
-  }
-  .see-all:hover { color: var(--accent); text-decoration: none; }
-  .grid { display: grid; gap: 1rem; }
-  .grid-3 { grid-template-columns: repeat(3, 1fr); }
-  .grid-books { grid-template-columns: repeat(4, 1fr); }
-  .empty { color: var(--text-muted); }
-  @media (max-width: 860px) {
-    .layout { grid-template-columns: 1fr; }
-    .grid-3 { grid-template-columns: repeat(2, 1fr); }
-    .grid-books { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 480px) {
-    .grid { gap: 0.7rem; }
-  }
-</style>
- 
-Claude đã trả lời xong
