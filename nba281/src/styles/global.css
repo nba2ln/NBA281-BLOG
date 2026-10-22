@@ -39,3 +39,25 @@ p, .hero-desc, .cat-desc, .stat-label, time {
   background-color: var(--card-bg) !important;
   border-color: var(--border-color) !important;
 }
+/* --- TÙY CHỈNH KHU VỰC HIỂN THỊ MÃ LỆNH (TERMINAL / CODE BLOCKS) --- */
+pre, code, .code-block, .terminal-output {
+  background-color: var(--card-bg, #0f172a) !important;
+  color: #38bdf8 !important; /* Màu xanh cyber đặc trưng cho chữ code */
+  border: 1px solid var(--border-color, rgba(56, 189, 248, 0.2)) !important;
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: monospace, Consolas, Monaco;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin: 1rem 0;
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* Đảm bảo văn bản thường trong các đoạn mô tả dài không bị vỡ giao diện */
+p, li {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
