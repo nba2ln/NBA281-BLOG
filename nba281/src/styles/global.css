@@ -1,76 +1,41 @@
-/* --- GIAO DIỆN TỐI (DARK MODE - Mặc định) --- */
-:root, html.dark {
-  --bg-color: #0b0f19;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --card-bg: rgba(15, 23, 42, 0.8);
-  --border-color: rgba(255, 255, 255, 0.08);
+/* --- CỐ ĐỊNH GIAO DIỆN TỐI (DARK MODE) CHO TOÀN BỘ TRANG --- */
+:root {
+  color-scheme: dark;
 }
 
-/* --- GIAO DIỆN SÁNG (LIGHT MODE) --- */
-html:not(.dark) {
-  --bg-color: #f8fafc;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --card-bg: #ffffff;
-  --border-color: rgba(0, 0, 0, 0.1);
-}
-
-/* Áp dụng biến màu động cho toàn bộ trang */
 body {
-  background-color: var(--bg-color) !important;
-  color: var(--text-primary) !important;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  background-color: #0b0f19 !important;
+  color: #f8fafc !important;
 }
 
-/* Chuẩn hóa các tiêu đề */
+/* Tiêu đề sáng rõ */
 h1, h2, h3, h4, h5, h6, 
 .post-title, .title-with-bar, .cat-title {
-  color: var(--text-primary) !important;
+  color: #f8fafc !important;
 }
 
-/* Chuẩn hóa các đoạn mô tả, chữ phụ */
+/* Mô tả và văn bản phụ */
 p, .hero-desc, .cat-desc, .stat-label, time {
-  color: var(--text-secondary) !important;
+  color: #94a3b8 !important;
 }
 
-/* Đồng bộ background cho các khung thẻ (card) */
+/* Liên kết */
+a {
+  color: #f8fafc;
+  text-decoration: none;
+}
+a:hover {
+  color: #38bdf8 !important;
+}
+
+/* Khung thẻ (Cards) */
 .post-card, .hero-container, .category-box, .sidebar-widget {
-  background-color: var(--card-bg) !important;
-  border-color: var(--border-color) !important;
-}
-/* --- TÙY CHỈNH KHU VỰC HIỂN THỊ MÃ LỆNH (TERMINAL / CODE BLOCKS) --- */
-pre, code, .code-block, .terminal-output {
-  background-color: var(--card-bg, #0f172a) !important;
-  color: #38bdf8 !important; /* Màu xanh cyber đặc trưng cho chữ code */
-  border: 1px solid var(--border-color, rgba(56, 189, 248, 0.2)) !important;
-  border-radius: 8px;
-  padding: 1rem;
-  overflow-x: auto;
-  font-family: monospace, Consolas, Monaco;
-  font-size: 0.88rem;
-  line-height: 1.5;
-  margin: 1rem 0;
-  display: block;
-  white-space: pre-wrap;
-  word-break: break-all;
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
 }
 
-/* Đảm bảo văn bản thường trong các đoạn mô tả dài không bị vỡ giao diện */
-p, li {
-  overflow-wrap: break-word;
-  word-wrap: break-word;
-}
-/* --- KHẮC PHỤC TRÀN KHUNG NỘI DUNG VÀ MÃ LỆNH --- */
-.prose, .post-content, article, main {
-  max-width: 100%;
-  overflow-x: hidden;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}
-
-/* Đưa các đoạn mã lệnh vào khung terminal gọn gàng, không bị tràn */
-.prose pre, .post-content pre, article pre, pre {
+/* --- CHỐNG TRÀN VÀ LÀM ĐẸP KHUNG MÃ LỆNH / TERMINAL --- */
+pre, code, .prose pre {
   background-color: #0f172a !important;
   color: #38bdf8 !important;
   border: 1px solid rgba(56, 189, 248, 0.2);
@@ -81,13 +46,11 @@ p, li {
   word-break: break-all;
   max-width: 100%;
   margin: 1rem 0;
+  font-family: monospace, Consolas, Monaco;
+  font-size: 0.88rem;
 }
 
-.prose code, .post-content code, code {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #f43f5e;
-  padding: 0.2rem 0.4rem;
-  border-radius: 4px;
-  font-size: 0.88em;
-  word-break: break-all;
+p, li {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }

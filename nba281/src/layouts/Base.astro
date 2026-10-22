@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-// Các import component khác (nếu có) của bạn giữ nguyên bên trên này
 const { title = "NBA281 Blog" } = Astro.props;
 ---
 
@@ -10,26 +9,8 @@ const { title = "NBA281 Blog" } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
-    
-    {/* Script tự động nhận diện và chuyển đổi giao diện Sáng / Tối mượt mà */}
-    <script is:inline>
-      const theme = (() => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-          return localStorage.getItem('theme');
-        }
-        return 'dark'; // Mặc định là Dark mode
-      })();
-    
-      if (theme === 'light') {
-        document.documentElement.classList.remove('dark');
-      } else {
-        document.documentElement.classList.add('dark');
-      }
-      window.localStorage.setItem('theme', theme);
-    </script>
   </head>
-  <body>
-    <!-- Slot chứa nội dung các trang con -->
+  <body class="bg-[#0b0f19] text-slate-100 min-h-screen">
     <slot />
   </body>
 </html>
