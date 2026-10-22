@@ -1,41 +1,28 @@
-/* --- CỐ ĐỊNH GIAO DIỆN TỐI (DARK MODE) CHO TOÀN BỘ TRANG --- */
-:root {
-  color-scheme: dark;
-}
-
-body {
+/* Ép nền tối chuẩn cho toàn bộ website */
+html, body {
   background-color: #0b0f19 !important;
   color: #f8fafc !important;
 }
 
-/* Tiêu đề sáng rõ */
+/* Chuẩn hóa toàn bộ tiêu đề */
 h1, h2, h3, h4, h5, h6, 
-.post-title, .title-with-bar, .cat-title {
+.post-title, .title-with-bar, .cat-title, a {
   color: #f8fafc !important;
 }
 
-/* Mô tả và văn bản phụ */
-p, .hero-desc, .cat-desc, .stat-label, time {
+/* Các đoạn mô tả và văn bản phụ */
+p, .hero-desc, .cat-desc, .stat-label, time, span {
   color: #94a3b8 !important;
 }
 
-/* Liên kết */
-a {
-  color: #f8fafc;
-  text-decoration: none;
-}
-a:hover {
-  color: #38bdf8 !important;
-}
-
-/* Khung thẻ (Cards) */
-.post-card, .hero-container, .category-box, .sidebar-widget {
-  background-color: rgba(15, 23, 42, 0.8) !important;
+/* Khung các bài viết, card, sidebar */
+.post-card, .hero-container, .category-box, .sidebar-widget, div[class*="bg-"] {
+  background-color: #0f172a !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
 }
 
-/* --- CHỐNG TRÀN VÀ LÀM ĐẸP KHUNG MÃ LỆNH / TERMINAL --- */
-pre, code, .prose pre {
+/* Ẩn các đoạn mã/terminal thừa nếu chưa bọc thẻ */
+pre, code {
   background-color: #0f172a !important;
   color: #38bdf8 !important;
   border: 1px solid rgba(56, 189, 248, 0.2);
@@ -44,13 +31,4 @@ pre, code, .prose pre {
   overflow-x: auto;
   white-space: pre-wrap;
   word-break: break-all;
-  max-width: 100%;
-  margin: 1rem 0;
-  font-family: monospace, Consolas, Monaco;
-  font-size: 0.88rem;
-}
-
-p, li {
-  overflow-wrap: break-word;
-  word-wrap: break-word;
 }
