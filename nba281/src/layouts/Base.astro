@@ -1,54 +1,35 @@
 ---
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
 import '../styles/global.css';
-
-const { title = "NBA281 - Security & Technology Blog" } = Astro.props;
+// Các import component khác (nếu có) của bạn giữ nguyên bên trên này
+const { title = "NBA281 Blog" } = Astro.props;
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi" class="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
-  <div class="bg-pattern"></div>
-  <Header />
-  <main class="main-content">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    
+    {/* Script tự động nhận diện và chuyển đổi giao diện Sáng / Tối mượt mà */}
+    <script is:inline>
+      const theme = (() => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+          return localStorage.getItem('theme');
+        }
+        return 'dark'; // Mặc định là Dark mode
+      })();
+    
+      if (theme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+      window.localStorage.setItem('theme', theme);
+    </script>
+  </head>
+  <body>
+    <!-- Slot chứa nội dung các trang con -->
     <slot />
-  </main>
-  <Footer />
-
-  <style is:global>
-    :root {
-      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    }
-    body {
-      font-family: var(--font-main);
-      background-color: #0b0f19;
-      color: #f8fafc;
-      margin: 0;
-      position: relative;
-      min-height: 100vh;
-    }
-
-    .bg-pattern {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      z-index: -1; pointer-events: none;
-      background-image: radial-gradient(#1e293b 0.85px, transparent 0.85px);
-      background-size: 24px 24px; opacity: 0.6;
-    }
-
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
-  </style>
-</body>
+  </body>
 </html>
