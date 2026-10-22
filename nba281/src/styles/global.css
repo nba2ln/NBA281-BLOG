@@ -61,3 +61,33 @@ p, li {
   overflow-wrap: break-word;
   word-wrap: break-word;
 }
+/* --- KHẮC PHỤC TRÀN KHUNG NỘI DUNG VÀ MÃ LỆNH --- */
+.prose, .post-content, article, main {
+  max-width: 100%;
+  overflow-x: hidden;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Đưa các đoạn mã lệnh vào khung terminal gọn gàng, không bị tràn */
+.prose pre, .post-content pre, article pre, pre {
+  background-color: #0f172a !important;
+  color: #38bdf8 !important;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-width: 100%;
+  margin: 1rem 0;
+}
+
+.prose code, .post-content code, code {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #f43f5e;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+  word-break: break-all;
+}
