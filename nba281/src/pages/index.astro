@@ -1,71 +1,73 @@
+
+Index · ASTRO
 ---
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import Sidebar from '../components/Sidebar.astro';
 import Newsflash from '../components/Newsflash.astro';
-import HeroSection from '../components/HeroSection.astro';
+import Hero from '../components/Hero.astro';
 import CategoryGrid from '../components/CategoryGrid.astro';
 import { getCollection } from 'astro:content';
-
-const CATEGORY_ORDER = ['CEH', 'LEGAL-HACKING', 'NGHIÊN CỨU', 'EBOOKS'];
-const categorySlug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
-
+ 
+const CATEGORY_ORDER = ['CEH', 'LEGAL-HACKING', 'SDN', 'nghien-cuu', 'Ebooks'];
+const categorySlug = (c: string) => c.toLowerCase();
+ 
 const allPosts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
+ 
+// "Bài viết nổi bật": 6 bài gần đây nhất, lưới 3 cột đều nhau.
 const featured = allPosts.slice(0, 6);
 const usedSlugs = new Set(featured.map((p) => p.slug));
-
+ 
+// Ebooks tách riêng, hiển thị kiểu bìa sách dọc.
 const ebookBlock = {
-  name: 'EBOOKS',
-  posts: allPosts.filter((p) => p.data.category?.toUpperCase() === 'EBOOKS' && !usedSlugs.has(p.slug)).slice(0, 4),
+  name: 'Ebooks',
+  posts: allPosts.filter((p) => p.data.category === 'Ebooks' && !usedSlugs.has(p.slug)).slice(0, 4),
 };
-
-const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'EBOOKS').map((cat) => ({
+ 
+const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'Ebooks').map((cat) => ({
   name: cat,
-  posts: allPosts.filter((p) => p.data.category?.toUpperCase() === cat && !usedSlugs.has(p.slug)).slice(0, 3),
+  posts: allPosts.filter((p) => p.data.category === cat && !usedSlugs.has(p.slug)).slice(0, 3),
 })).filter((block) => block.posts.length > 0);
 ---
-
 <Base>
+  <Hero />
+  <CategoryGrid />
   <Newsflash />
   <div class="wrap layout">
-    <div class="main-col">
-      <!-- Khối Hero Banner hoành tráng -->
-      <HeroSection />
-
-      <!-- Lưới Chuyên mục trực quan -->
-      <CategoryGrid />
-
+    <div class="main-col reveal">
+      {allPosts.length === 0 && (
+        <p class="empty">Chưa có bài viết nào. Vào <a href="/admin/">/admin</a> để viết bài đầu tiên.</p>
+      )}
+ 
       {featured.length > 0 && (
-        <section id="featured" class="block">
+        <section class="block">
           <div class="block-head">
-            <h2 class="title-with-bar bar-blue">☆ BÀI VIẾT NỔI BẬT</h2>
-            <a class="see-all" href="/chuyen-muc/noi-bat/">Xem tất cả &rarr;</a>
+            <h2>Bài viết nổi bật</h2>
           </div>
           <div class="grid grid-3">
             {featured.map((p) => <PostCard post={p} />)}
           </div>
         </section>
       )}
-
+ 
       {categoryBlocks.map((block) => (
         <section class="block">
           <div class="block-head">
-            <h2 class={`title-with-bar bar-${categorySlug(block.name)}`}>{block.name}</h2>
-            <a class="see-all" href={`/chuyen-muc/${categorySlug(block.name)}/`}>Xem tất cả &rarr;</a>
+            <h2 class:list={[`cat-${categorySlug(block.name)}`]}>{block.name}</h2>
+            <a class="see-all" href={`/chuyen-muc/${categorySlug(block.name)}/`}>Xem tất cả →</a>
           </div>
           <div class="grid grid-3">
             {block.posts.map((p) => <PostCard post={p} />)}
           </div>
         </section>
       ))}
-
+ 
       {ebookBlock.posts.length > 0 && (
         <section class="block">
           <div class="block-head">
-            <h2 class="title-with-bar bar-orange">EBOOKS</h2>
-            <a class="see-all" href="/chuyen-muc/ebooks/">Xem tất cả &rarr;</a>
+            <h2 class="cat-ebooks">Ebooks</h2>
+            <a class="see-all" href="/chuyen-muc/ebooks/">Xem tất cả →</a>
           </div>
           <div class="grid grid-books">
             {ebookBlock.posts.map((p) => <PostCard post={p} variant="book" />)}
@@ -73,64 +75,70 @@ const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'EBOOKS').map((cat) =>
         </section>
       )}
     </div>
-
     <Sidebar />
   </div>
 </Base>
-
+ 
 <style>
   .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 1.5rem;
+    gap: 2.5rem;
+    padding-top: 2rem;
     padding-bottom: 3rem;
   }
-  .block { margin-bottom: 2.2rem; }
+  .main-col { max-width: none; }
+  .block { margin-bottom: 2.8rem; }
+  .block:last-child { margin-bottom: 0; }
   .block-head {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
-    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.2rem;
   }
-  .title-with-bar {
+  .block-head h2 {
     font-size: 1.1rem;
-    font-weight: 800;
     margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: #f8fafc;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    position: relative;
+    padding-bottom: 0.5rem;
   }
-
-  .title-with-bar::before {
+  .block-head h2::after {
     content: '';
-    display: inline-block;
-    width: 4px;
-    height: 1.1rem;
-    border-radius: 4px;
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 2.2rem;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
   }
-  .bar-blue::before { background: #38bdf8; }
-  .bar-ceh::before { background: #2563eb; }
-  .bar-legal-hacking::before { background: #10b981; }
-  .bar-nghiên-cứu::before { background: #8b5cf6; }
-  .bar-orange::before { background: #f97316; }
-
+  .cat-ceh::after { background: #2f8bf0; }
+  .cat-legal-hacking::after { background: #e0574f; }
+  .cat-sdn::after { background: #8a5cf5; }
+  .cat-nghien-cuu::after { background: #2fb08b; }
+  .cat-ebooks::after { background: #f0a22f; }
   .see-all {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: #38bdf8;
-    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
   }
-
+  .see-all:hover { color: var(--accent); text-decoration: none; }
   .grid { display: grid; gap: 1rem; }
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
   .grid-books { grid-template-columns: repeat(4, 1fr); }
-
-  @media (max-width: 992px) {
+  .empty { color: var(--text-muted); }
+  @media (max-width: 860px) {
     .layout { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
-    .grid-3 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
     .grid-books { grid-template-columns: repeat(2, 1fr); }
   }
+  @media (max-width: 480px) {
+    .grid { gap: 0.7rem; }
+  }
 </style>
+ 
+Claude đã trả lời xong

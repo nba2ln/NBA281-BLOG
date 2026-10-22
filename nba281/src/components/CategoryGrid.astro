@@ -1,43 +1,90 @@
----
-const categories = [
-  { name: 'Cybersecurity', desc: 'CEH • CHFI • Pentest', count: '18 bài viết', icon: '🛡️', color: '#0284c7', href: '/chuyen-muc/ceh/' },
-  { name: 'Network & Systems', desc: 'CCNA • Windows Server', count: '24 bài viết', icon: '🌐', color: '#059669', href: '/mang/' },
-  { name: 'System Admin', desc: 'AD • DNS • Firewall', count: '20 bài viết', icon: '🖥️', color: '#2563eb', href: '/he-thong/' },
-  { name: 'Tools & Scripts', desc: 'Python • PowerShell', count: '12 bài viết', icon: '💻', color: '#7c3aed', href: '/cong-cu/' },
-  { name: 'Tài liệu & Ebook', desc: 'Sách • Giáo trình', count: '8 bài viết', icon: '📚', color: '#ea580c', href: '/chuyen-muc/ebooks/' },
-  { name: 'Lab & Thực hành', desc: 'Cấu hình • Bài tập', count: '15 bài viết', icon: '🧪', color: '#0891b2', href: '/chuyen-muc/legal-hacking/' },
-];
----
 
-<section id="categories" class="cat-section">
-  <h2 class="section-title">KHÁM PHÁ THEO CHUYÊN MỤC</h2>
+Categorygrid · ASTRO
+---
+import { getCollection } from 'astro:content';
+ 
+const allPosts = await getCollection('posts', ({ data }) => !data.draft);
+ 
+const CATEGORIES = [
+  { key: 'CEH', label: 'CEH', sub: 'Ethical Hacking · Pentest', icon: '🛡', color: '#2f8bf0' },
+  { key: 'SDN', label: 'SDN', sub: 'Software Defined Networking', icon: '◈', color: '#8a5cf5' },
+  { key: 'nghien-cuu', label: 'Nghiên cứu', sub: 'Bảo mật · Công nghệ mới', icon: '🔎', color: '#2fb08b' },
+  { key: 'LEGAL-HACKING', label: 'Legal Hacking', sub: 'Lab & thực hành', icon: '⚑', color: '#e0574f' },
+  { key: 'Ebooks', label: 'Ebooks', sub: 'Sách · Tài liệu', icon: '📖', color: '#f0a22f' },
+];
+ 
+const withCounts = CATEGORIES.map((c) => ({
+  ...c,
+  count: allPosts.filter((p) => p.data.category === c.key).length,
+})).filter((c) => c.count > 0);
+ 
+const categorySlug = (c: string) => c.toLowerCase();
+---
+<section id="chuyen-muc" class="wrap cat-section">
+  <p class="section-eyebrow">KHÁM PHÁ THEO CHUYÊN MỤC</p>
   <div class="cat-grid">
-    {categories.map(c => (
-      <a href={c.href} class="cat-card">
-        <div class="cat-icon" style={`background: ${c.color}20; color: ${c.color};`}>{c.icon}</div>
-        <h3 class="cat-title">{c.name}</h3>
-        <p class="cat-desc">{c.desc}</p>
-        <span class="cat-count">{c.count}</span>
+    {withCounts.map((c) => (
+      <a class="cat-tile" href={`/chuyen-muc/${categorySlug(c.key)}/`} style={`--tile-color:${c.color}`}>
+        <span class="cat-tile-icon">{c.icon}</span>
+        <span class="cat-tile-label">{c.label}</span>
+        <span class="cat-tile-sub">{c.sub}</span>
+        <span class="cat-tile-count">{c.count} bài viết</span>
       </a>
     ))}
   </div>
 </section>
-
+ 
 <style>
-  .cat-section { margin-bottom: 2.5rem; }
-  .section-title { font-size: 0.85rem; font-weight: 800; color: #64748b; letter-spacing: 1px; margin-bottom: 1.2rem; }
-  .cat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
-  .cat-card {
-    background: #0b0f19; border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px; padding: 1.2rem 0.8rem; text-align: center; text-decoration: none;
-    transition: all 0.25s ease;
+  .cat-section { padding: 2.5rem 1.25rem 0.5rem; }
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin: 0 0 1rem;
   }
-  .cat-card:hover { transform: translateY(-4px); border-color: #38bdf8; box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
-  .cat-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.8rem auto; font-size: 1.2rem; }
-  .cat-title { font-size: 0.82rem; font-weight: 700; color: #f8fafc; margin: 0 0 0.3rem 0; }
-  .cat-desc { font-size: 0.68rem; color: #64748b; margin: 0 0 0.8rem 0; }
-  .cat-count { font-size: 0.65rem; color: #38bdf8; font-weight: 700; background: rgba(56, 189, 248, 0.1); padding: 2px 8px; border-radius: 99px; }
-
-  @media (max-width: 1024px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 640px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+  }
+  .cat-tile {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.3rem 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .cat-tile:hover { transform: translateY(-3px); border-color: var(--tile-color); text-decoration: none; }
+  .cat-tile-icon {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 10px;
+    background: var(--tile-color);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+  .cat-tile-label { font-weight: 700; color: var(--text); font-size: 0.95rem; }
+  .cat-tile-sub { font-size: 0.72rem; color: var(--text-muted); }
+  .cat-tile-count { font-family: var(--font-mono); font-size: 0.7rem; color: var(--tile-color); margin-top: 0.3rem; }
+ 
+  @media (max-width: 860px) {
+    .cat-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  }
 </style>
+ 
+Claude đã trả lời xong
+
