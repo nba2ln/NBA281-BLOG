@@ -1,21 +1,23 @@
+
+Categorygrid · ASTRO
 ---
 import { getCollection } from 'astro:content';
-
+ 
 const allPosts = await getCollection('posts', ({ data }) => !data.draft);
-
+ 
 const CATEGORIES = [
-  { key: 'CEH', label: 'CEH', sub: 'Ethical Hacking · Pentest', icon: '🛡', color: '#00d2ff' },
-  { key: 'SDN', label: 'SDN', sub: 'Software Defined Networking', icon: '◈', color: '#8b5cf6' },
-  { key: 'nghien-cuu', label: 'Nghiên cứu', sub: 'Bảo mật · Công nghệ mới', icon: '🔎', color: '#10b981' },
-  { key: 'LEGAL-HACKING', label: 'Legal Hacking', sub: 'Lab & thực hành', icon: '⚑', color: '#f43f5e' },
-  { key: 'Ebooks', label: 'Ebooks', sub: 'Sách · Tài liệu', icon: '📖', color: '#f59e0b' },
+  { key: 'CEH', label: 'CEH', sub: 'Ethical Hacking · Pentest', icon: '🛡', color: '#2f8bf0' },
+  { key: 'SDN', label: 'SDN', sub: 'Software Defined Networking', icon: '◈', color: '#8a5cf5' },
+  { key: 'nghien-cuu', label: 'Nghiên cứu', sub: 'Bảo mật · Công nghệ mới', icon: '🔎', color: '#2fb08b' },
+  { key: 'LEGAL-HACKING', label: 'Legal Hacking', sub: 'Lab & thực hành', icon: '⚑', color: '#e0574f' },
+  { key: 'Ebooks', label: 'Ebooks', sub: 'Sách · Tài liệu', icon: '📖', color: '#f0a22f' },
 ];
-
+ 
 const withCounts = CATEGORIES.map((c) => ({
   ...c,
   count: allPosts.filter((p) => p.data.category === c.key).length,
 })).filter((c) => c.count > 0);
-
+ 
 const categorySlug = (c: string) => c.toLowerCase();
 ---
 <section id="chuyen-muc" class="wrap cat-section">
@@ -31,7 +33,7 @@ const categorySlug = (c: string) => c.toLowerCase();
     ))}
   </div>
 </section>
-
+ 
 <style>
   .cat-section { padding: 2.5rem 1.25rem 0.5rem; }
   .section-eyebrow {
@@ -59,13 +61,7 @@ const categorySlug = (c: string) => c.toLowerCase();
     box-shadow: var(--card-shadow);
     transition: transform 0.15s ease, border-color 0.15s ease;
   }
-  .cat-tile:hover {
-    transform: translateY(-3px);
-    border-color: var(--tile-color);
-    box-shadow: var(--card-shadow), 0 0 20px color-mix(in srgb, var(--tile-color) 35%, transparent);
-    text-decoration: none;
-  }
-  .cat-tile:hover .cat-tile-icon { transform: scale(1.1); }
+  .cat-tile:hover { transform: translateY(-3px); border-color: var(--tile-color); text-decoration: none; }
   .cat-tile-icon {
     width: 2.6rem;
     height: 2.6rem;
@@ -81,7 +77,7 @@ const categorySlug = (c: string) => c.toLowerCase();
   .cat-tile-label { font-weight: 700; color: var(--text); font-size: 0.95rem; }
   .cat-tile-sub { font-size: 0.72rem; color: var(--text-muted); }
   .cat-tile-count { font-family: var(--font-mono); font-size: 0.7rem; color: var(--tile-color); margin-top: 0.3rem; }
-
+ 
   @media (max-width: 860px) {
     .cat-grid { grid-template-columns: repeat(3, 1fr); }
   }
@@ -89,3 +85,6 @@ const categorySlug = (c: string) => c.toLowerCase();
     .cat-grid { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
+ 
+Claude đã trả lời xong
+

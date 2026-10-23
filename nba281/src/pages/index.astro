@@ -1,142 +1,172 @@
 ---
 import Base from '../layouts/Base.astro';
-import PostCard from '../components/PostCard.astro';
-import Sidebar from '../components/Sidebar.astro';
-import Newsflash from '../components/Newsflash.astro';
-import Hero from '../components/Hero.astro';
-import CategoryGrid from '../components/CategoryGrid.astro';
-import TerminalLab from '../components/TerminalLab.astro';
 import { getCollection } from 'astro:content';
 
-const CATEGORY_ORDER = ['CEH', 'LEGAL-HACKING', 'SDN', 'nghien-cuu', 'Ebooks'];
-const categorySlug = (c: string) => c.toLowerCase();
-
-const allPosts = (await getCollection('posts', ({ data }) => !data.draft))
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
-// "Bài viết nổi bật": 6 bài gần đây nhất, lưới 3 cột đều nhau.
-const featured = allPosts.slice(0, 6);
-const usedSlugs = new Set(featured.map((p) => p.slug));
-
-// Ebooks tách riêng, hiển thị kiểu bìa sách dọc.
-const ebookBlock = {
-  name: 'Ebooks',
-  posts: allPosts.filter((p) => p.data.category === 'Ebooks' && !usedSlugs.has(p.slug)).slice(0, 4),
-};
-
-const categoryBlocks = CATEGORY_ORDER.filter((c) => c !== 'Ebooks').map((cat) => ({
-  name: cat,
-  posts: allPosts.filter((p) => p.data.category === cat && !usedSlugs.has(p.slug)).slice(0, 3),
-})).filter((block) => block.posts.length > 0);
+const categories = [
+  { key: 'CEH', label: 'Cybersecurity', sub: 'Ethical hacking · Pentest', icon: '⌘', color: '#38bdf8' },
+  { key: 'SDN', label: 'Network & SDN', sub: 'Mạng máy tính · SDN', icon: '◈', color: '#a78bfa' },
+  { key: 'LEGAL-HACKING', label: 'Legal Hacking', sub: 'Lab · Thực hành', icon: '⚑', color: '#fb7185' },
+  { key: 'nghien-cuu', label: 'Nghiên cứu', sub: 'Bảo mật · Công nghệ', icon: '⌕', color: '#34d399' },
+  { key: 'Ebooks', label: 'Ebooks & tài liệu', sub: 'Sách · Tài liệu học tập', icon: '▤', color: '#fbbf24' },
+];
+const categoryCounts = categories.map(c => ({ ...c, count: posts.filter(p => p.data.category === c.key).length }));
+const featured = posts.slice(0, 6);
+const recent = posts.slice(0, 5);
+const categoryLabel = (key: string) => categories.find(c => c.key === key)?.label || key;
+const excerptFor = (post: typeof posts[number]) => post.data.excerpt || post.body.replace(/[#>*`_\-\[\]()!]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 145);
+const formatDate = (date: Date) => date.toLocaleDateString('vi-VN', { day: '2-digit', month: 'short', year: 'numeric' });
 ---
-<Base>
-  <Hero />
-  <CategoryGrid />
-  <Newsflash />
-  <div class="wrap layout">
-    <div class="main-col reveal">
-      {allPosts.length === 0 && (
-        <p class="empty">Chưa có bài viết nào. Vào <a href="/admin/">/admin</a> để viết bài đầu tiên.</p>
-      )}
+<Base title="NBA281 Blog — Tech · Network · Security">
+  <main class="home-shell">
+    <section class="hero-panel">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> TECH · NETWORK · SECURITY</div>
+          <h1>Khám phá công nghệ.<br /><span>Thực hành bảo mật.</span></h1>
+          <p>Ghi chép kỹ thuật thực tế về quản trị hệ thống, mạng máy tính, an ninh mạng và tự động hóa — được đúc kết để dễ tìm, dễ học và dễ áp dụng.</p>
+          <div class="hero-actions">
+            <a class="button-primary" href="#bai-viet">Khám phá bài viết <span aria-hidden="true">↗</span></a>
+            <a class="button-secondary" href="#chuyen-muc">Xem chuyên mục</a>
+          </div>
+          <div class="hero-metrics">
+            <div><strong>{posts.length}</strong><span>Bài viết</span></div>
+            <div><strong>{categoryCounts.filter(c => c.count > 0).length}</strong><span>Chuyên mục</span></div>
+            <div><strong>Thực tế</strong><span>Hướng dẫn & lab</span></div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-grid"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="shield"><span>⌑</span></div>
+          <div class="float-chip chip-top"><i></i> SYSTEM ONLINE</div>
+          <div class="float-chip chip-bottom"><b>NBA281</b><span>LEARN · BUILD · SECURE</span></div>
+          <div class="visual-code">01001110<br/>01000010<br/><span>SECURITY / NETWORK</span></div>
+        </div>
+      </div>
+    </section>
 
-      {featured.length > 0 && (
-        <section class="block">
-          <div class="block-head">
-            <h2>Bài viết nổi bật</h2>
-          </div>
-          <div class="grid grid-3">
-            {featured.map((p) => <PostCard post={p} />)}
-          </div>
-        </section>
-      )}
+    <section id="chuyen-muc" class="section-block">
+      <div class="section-heading"><div><p class="section-kicker">BẮT ĐẦU TỪ ĐÂU?</p><h2>Khám phá theo chuyên mục</h2></div><span class="heading-note">Kiến thức được sắp xếp dễ tìm</span></div>
+      <div class="category-grid">
+        {categoryCounts.filter(c => c.count > 0).map(c => (
+          <a class="category-card" href={`/chuyen-muc/${c.key.toLowerCase()}/`} style={`--category-color:${c.color}`}>
+            <span class="category-icon">{c.icon}</span><span class="category-title">{c.label}</span>
+            <span class="category-sub">{c.sub}</span><span class="category-count">{c.count} bài viết <b>↗</b></span>
+          </a>
+        ))}
+      </div>
+    </section>
 
-      {categoryBlocks.map((block) => (
-        <section class="block">
-          <div class="block-head">
-            <h2 class:list={[`cat-${categorySlug(block.name)}`]}>{block.name}</h2>
-            <a class="see-all" href={`/chuyen-muc/${categorySlug(block.name)}/`}>Xem tất cả →</a>
-          </div>
-          <div class="grid grid-3">
-            {block.posts.map((p) => <PostCard post={p} />)}
-          </div>
-        </section>
-      ))}
+    <section id="bai-viet" class="content-layout section-block">
+      <div class="article-main">
+        <div class="section-heading"><div><p class="section-kicker">CẬP NHẬT TỪ THƯ VIỆN</p><h2>Bài viết mới nhất</h2></div><span class="heading-note">{posts.length} bài trong thư viện</span></div>
+        <div class="post-grid" id="post-grid">
+          {featured.map((post, index) => {
+            const category = categories.find(c => c.key === post.data.category);
+            const words = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
+            const readMins = Math.max(1, Math.round(words / 200));
+            return (
+              <article class:list={['post-card', { 'post-card-featured': index === 0 }]} data-search={`${post.data.title} ${post.data.category} ${post.data.excerpt || ''}`.toLowerCase()} style={`--category-color:${category?.color || '#38bdf8'}`}>
+                <a class="post-cover" href={`/bai-viet/${post.slug}/`} aria-label={`Đọc bài ${post.data.title}`}>
+                  {post.data.cover ? <img src={post.data.cover} alt="" loading={index < 2 ? 'eager' : 'lazy'} /> : <span class="cover-fallback"><b>{category?.icon || '⌘'}</b><i>{post.data.category.toUpperCase()}</i></span>}
+                  <span class="cover-arrow">↗</span>
+                </a>
+                <div class="post-body">
+                  <div class="post-meta"><span class="post-tag">{categoryLabel(post.data.category)}</span><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time></div>
+                  <h3><a href={`/bai-viet/${post.slug}/`}>{post.data.title}</a></h3>
+                  <p class="post-excerpt">{excerptFor(post)}</p>
+                  <div class="post-footer"><span>◷ {readMins} phút đọc</span><a href={`/bai-viet/${post.slug}/`}>Đọc bài <b>→</b></a></div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <div class="all-posts-row"><a class="button-secondary" href="/chuyen-muc/ceh/">Khám phá kho bài viết <span>→</span></a></div>
+      </div>
 
-      {ebookBlock.posts.length > 0 && (
-        <section class="block">
-          <div class="block-head">
-            <h2 class="cat-ebooks">Ebooks</h2>
-            <a class="see-all" href="/chuyen-muc/ebooks/">Xem tất cả →</a>
-          </div>
-          <div class="grid grid-books">
-            {ebookBlock.posts.map((p) => <PostCard post={p} variant="book" />)}
-          </div>
+      <aside class="home-sidebar">
+        <section class="sidebar-panel search-panel">
+          <p class="panel-kicker">TÌM NHANH</p><h3>Tìm kiến thức bạn cần</h3>
+          <form id="site-search" class="search-form" role="search">
+            <label class="sr-only" for="search-query">Từ khóa tìm kiếm</label>
+            <input id="search-query" type="search" placeholder="VD: DNS, FortiGate, CEH..." />
+            <button aria-label="Tìm kiếm" type="submit">⌕</button>
+          </form>
+          <p id="search-status" class="search-status" aria-live="polite">Tìm trong các bài viết mới nhất.</p>
         </section>
-      )}
-    </div>
-    <Sidebar />
-  </div>
-  <TerminalLab />
+        <section class="sidebar-panel">
+          <div class="panel-heading"><div><p class="panel-kicker">ĐỌC TIẾP</p><h3>Bài mới trong thư viện</h3></div></div>
+          <ul class="recent-list">
+            {recent.map(post => (
+              <li><a class="recent-icon" href={`/bai-viet/${post.slug}/`}>{(categories.find(c => c.key === post.data.category)?.icon) || '⌘'}</a><div><a class="recent-title" href={`/bai-viet/${post.slug}/`}>{post.data.title}</a><time>{formatDate(post.data.date)}</time></div></li>
+            ))}
+          </ul>
+        </section>
+        <section class="youtube-panel">
+          <div class="youtube-icon">▶</div><div><p class="panel-kicker">VIDEO & LAB</p><h3>Kênh YouTube NBA281</h3><p>Video hướng dẫn, thực hành và chia sẻ kiến thức công nghệ.</p><a href="https://www.youtube.com/@nba2819" target="_blank" rel="noopener noreferrer">Xem kênh YouTube ↗</a></div>
+        </section>
+        <section class="sidebar-panel quick-links"><p class="panel-kicker">ĐIỂM ĐẾN NHANH</p><a href="#chuyen-muc">▦ <span>Tất cả chuyên mục</span><b>→</b></a><a href="#bai-viet">▤ <span>Bài viết mới nhất</span><b>→</b></a><a href="https://github.com/" target="_blank" rel="noopener noreferrer">⌘ <span>Mã nguồn & dự án</span><b>↗</b></a></section>
+      </aside>
+    </section>
+    <section class="lab-preview section-block" id="lab-thuc-hanh">
+      <div class="section-heading"><div><p class="section-kicker">LEARN BY DOING</p><h2>Góc thực hành kỹ thuật</h2></div><span class="heading-note">Ví dụ minh họa trong môi trường lab</span></div>
+      <div class="lab-window">
+        <div class="lab-topbar"><div class="window-dots"><i></i><i></i><i></i></div><span>nba281-lab — demo terminal</span><span class="lab-status"><i></i> OFFLINE DEMO</span></div>
+        <div class="lab-tabs" role="tablist" aria-label="Chọn ví dụ lab">
+          <button class="lab-tab active" type="button" data-lab="network" role="tab" aria-selected="true">Network</button>
+          <button class="lab-tab" type="button" data-lab="dns" role="tab" aria-selected="false">DNS</button>
+          <button class="lab-tab" type="button" data-lab="linux" role="tab" aria-selected="false">Linux</button>
+        </div>
+        <div class="lab-output" aria-live="polite"><p class="lab-comment"># Kiểm tra kết nối trong mạng lab của bạn</p><p><span class="lab-prompt">user@nba281:~$</span> <span id="lab-command">ping -c 4 192.168.1.1</span></p><pre id="lab-result">PING 192.168.1.1 (192.168.1.1): 56 data bytes
+64 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=1.2 ms
+64 bytes from 192.168.1.1: icmp_seq=2 ttl=64 time=1.0 ms
+--- ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss</pre><p class="lab-disclaimer">Đây là đầu ra giả lập để minh họa, không thực thi lệnh trên máy chủ.</p></div>
+      </div>
+    </section>
+
+    <section class="closing-banner"><div><p class="section-kicker">NBA281 · KNOWLEDGE BASE</p><h2>Học liên tục. Thực hành có trách nhiệm.</h2><p>Mỗi ghi chép là một bước tiến trong hành trình làm chủ công nghệ.</p></div><a class="button-primary" href="#bai-viet">Bắt đầu đọc <span>↑</span></a></section>
+  </main>
+  <script is:inline>
+    const labExamples = {
+      network: { command: 'ping -c 4 192.168.1.1', result: 'PING 192.168.1.1 (192.168.1.1): 56 data bytes\n64 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=1.2 ms\n64 bytes from 192.168.1.1: icmp_seq=2 ttl=64 time=1.0 ms\n--- ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss', comment: '# Kiểm tra kết nối trong mạng lab của bạn' },
+      dns: { command: 'nslookup nba281.com', result: 'Server:  192.168.1.1\nAddress: 192.168.1.1#53\n\nNon-authoritative answer:
+Name:    nba281.com\nAddress: [địa chỉ IP do DNS trả về]', comment: '# Minh họa truy vấn phân giải tên miền' },
+      linux: { command: 'df -h', result: 'Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        80G   32G   44G  43% /\ntmpfs           3.9G     0  3.9G   0% /dev/shm', comment: '# Kiểm tra dung lượng filesystem trên Linux' }
+    };
+    document.querySelectorAll('[data-lab]').forEach((tab) => tab.addEventListener('click', () => {
+      const sample = labExamples[tab.dataset.lab];
+      if (!sample) return;
+      document.querySelectorAll('[data-lab]').forEach((item) => { item.classList.toggle('active', item === tab); item.setAttribute('aria-selected', String(item === tab)); });
+      const command = document.getElementById('lab-command');
+      const result = document.getElementById('lab-result');
+      const comment = document.querySelector('.lab-comment');
+      if (command) command.textContent = sample.command;
+      if (result) result.textContent = sample.result;
+      if (comment) comment.textContent = sample.comment;
+    }));
+
+    const searchForm = document.getElementById('site-search');
+    const searchInput = document.getElementById('search-query');
+    const searchStatus = document.getElementById('search-status');
+    searchForm?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const query = (searchInput?.value || '').trim().toLocaleLowerCase('vi');
+      const cards = Array.from(document.querySelectorAll('#post-grid .post-card'));
+      let visible = 0;
+      cards.forEach((card) => {
+        const match = !query || (card.getAttribute('data-search') || '').toLocaleLowerCase('vi').includes(query);
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      if (searchStatus) searchStatus.textContent = query ? `Tìm thấy ${visible} bài phù hợp trong 6 bài viết mới nhất đang hiển thị.` : 'Đang hiển thị các bài viết mới nhất.';
+    });
+    searchInput?.addEventListener('input', () => {
+      if (!searchInput.value.trim()) {
+        document.querySelectorAll('#post-grid .post-card').forEach((card) => card.hidden = false);
+        if (searchStatus) searchStatus.textContent = 'Tìm trong các bài viết mới nhất.';
+      }
+    });
+  </script>
 </Base>
-
-<style>
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 2.5rem;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-  }
-  .main-col { max-width: none; }
-  .block { margin-bottom: 2.8rem; }
-  .block:last-child { margin-bottom: 0; }
-  .block-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    border-bottom: 2px solid var(--accent);
-    padding-bottom: 0.5rem;
-    margin-bottom: 1.2rem;
-  }
-  .block-head h2 {
-    font-size: 1.1rem;
-    margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    position: relative;
-    padding-bottom: 0.5rem;
-  }
-  .block-head h2::after {
-    content: '';
-    position: absolute;
-    left: 0; bottom: -2px;
-    width: 2.2rem;
-    height: 3px;
-    background: var(--accent);
-    border-radius: 2px;
-  }
-  .cat-ceh::after { background: #00d2ff; }
-  .cat-legal-hacking::after { background: #f43f5e; }
-  .cat-sdn::after { background: #8b5cf6; }
-  .cat-nghien-cuu::after { background: #10b981; }
-  .cat-ebooks::after { background: #f59e0b; }
-  .see-all {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    flex-shrink: 0;
-  }
-  .see-all:hover { color: var(--accent); text-decoration: none; }
-  .grid { display: grid; gap: 1rem; }
-  .grid-3 { grid-template-columns: repeat(3, 1fr); }
-  .grid-books { grid-template-columns: repeat(4, 1fr); }
-  .empty { color: var(--text-muted); }
-  @media (max-width: 860px) {
-    .layout { grid-template-columns: 1fr; }
-    .grid-3 { grid-template-columns: repeat(2, 1fr); }
-    .grid-books { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 480px) {
-    .grid { gap: 0.7rem; }
-  }
-</style>

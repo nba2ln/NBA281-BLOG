@@ -26,10 +26,7 @@ const navWithSub = nav.map((item) => {
 <header class="site-header">
   <div class="wrap top-bar">
     <a class="brand" href="/">
-      <span class="brand-logo-wrap">
-        <img class="brand-logo" src="/logo.webp" alt="NBA281" />
-        <span class="pulse-dot" aria-hidden="true"><span class="pulse-ping"></span></span>
-      </span>
+      <img class="brand-logo" src="/logo.webp" alt="NBA281" />
     </a>
     <div class="top-right">
       <div class="search-box">
@@ -113,32 +110,10 @@ const navWithSub = nav.map((item) => {
     align-items: center;
   }
   .brand:hover { text-decoration: none; }
-  .brand-logo-wrap { position: relative; display: inline-flex; }
   .brand-logo {
     height: 2.4rem;
     width: auto;
     display: block;
-  }
-  .pulse-dot {
-    position: absolute;
-    top: -2px;
-    right: -2px;
-    width: 0.6rem;
-    height: 0.6rem;
-    border-radius: 50%;
-    background: var(--accent);
-    display: block;
-  }
-  .pulse-ping {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: var(--accent);
-    opacity: 0.75;
-    animation: ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-  @keyframes ping {
-    75%, 100% { transform: scale(2.2); opacity: 0; }
   }
   .top-right { display: flex; align-items: center; gap: 0.7rem; }
   .theme-toggle {
