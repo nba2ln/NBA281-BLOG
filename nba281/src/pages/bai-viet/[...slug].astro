@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
+import Sidebar from '../../components/Sidebar.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -28,63 +29,63 @@ const pageUrl = Astro.url.href;
 ---
 <Base title={title} description={excerpt}>
   <div id="reading-progress" class="reading-progress"></div>
-  {cover ? (
-    <header class="hero">
-      <img src={cover} alt="" />
-      <div class="hero-overlay">
-        <div class="wrap">
-          <span class="tag tag-float">{category}</span>
-          <h1>{title}</h1>
-          <p class="meta"><time>{dateStr}</time></p>
+
+  <div class="wrap layout">
+    
+    <main class="main-col">
+      <div class="post-header-block">
+        <p class="eyebrow">Chuyên mục · {category}</p>
+        <h1>{title}</h1>
+        <p class="post-meta-line"><time>{dateStr}</time></p>
+      </div>
+
+      {cover && (
+        <div class="hero-image-wrap">
+          <img src={cover} alt={title} />
         </div>
-      </div>
-    </header>
-  ) : (
-    <header class="wrap no-cover-head">
-      <p class="meta">
-        <span class="tag">{category}</span>
-        <time>{dateStr}</time>
-      </p>
-      <h1>{title}</h1>
-    </header>
-  )}
+      )}
 
-  <article class="wrap article">
-    {toc.length > 1 && (
-      <nav class="toc" aria-label="Mục lục">
-        <p class="toc-title">Mục lục</p>
-        <ul>
-          {toc.map((h) => (
-            <li class:list={[`toc-depth-${h.depth}`]}>
-              <a href={`#${h.slug}`}>{h.text}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    )}
+      <article class="article">
+        {toc.length > 1 && (
+          <nav class="toc" aria-label="Mục lục">
+            <p class="toc-title">Mục lục</p>
+            <ul>
+              {toc.map((h) => (
+                <li class:list={[`toc-depth-${h.depth}`]}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
 
-    <div class="prose">
-      <Content />
-    </div>
+        <div class="prose">
+          <Content />
+        </div>
 
-    <div class="share">
-      <span class="share-label">Chia sẻ bài viết</span>
-      <a class="share-btn" target="_blank" rel="noopener" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`}>Facebook</a>
-      <a class="share-btn" target="_blank" rel="noopener" href={`https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(title)}`}>Telegram</a>
-      <button class="share-btn" type="button" id="copy-link-btn" data-url={pageUrl}>Sao chép link</button>
-    </div>
+        <div class="share">
+          <span class="share-label">Chia sẻ bài viết</span>
+          <a class="share-btn" target="_blank" rel="noopener" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`}>Facebook</a>
+          <a class="share-btn" target="_blank" rel="noopener" href={`https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(title)}`}>Telegram</a>
+          <button class="share-btn" type="button" id="copy-link-btn" data-url={pageUrl}>Sao chép link</button>
+        </div>
 
-    <p class="back"><a href="/">← Về trang chủ</a></p>
-  </article>
+        <p class="back"><a href="/">← Về trang chủ</a></p>
+      </article>
 
-  {related.length > 0 && (
-    <section class="wrap related">
-      <h2>Bài liên quan</h2>
-      <div class="grid">
-        {related.map((p) => <PostCard post={p} />)}
-      </div>
-    </section>
-  )}
+      {related.length > 0 && (
+        <section class="related">
+          <h2>Bài viết liên quan</h2>
+          <div class="grid">
+            {related.map((p) => <PostCard post={p} />)}
+          </div>
+        </section>
+      )}
+    </main>
+
+    <Sidebar />
+
+  </div>
 </Base>
 
 <script>
@@ -112,9 +113,7 @@ const pageUrl = Astro.url.href;
         const original = btn.textContent;
         btn.textContent = 'Đã sao chép!';
         setTimeout(() => { btn.textContent = original; }, 1800);
-      } catch {
-        // im lặng bỏ qua nếu trình duyệt chặn clipboard
-      }
+      } catch {}
     });
   }
 
@@ -124,6 +123,52 @@ const pageUrl = Astro.url.href;
 </script>
 
 <style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 2.5rem;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .main-col {
+    min-width: 0;
+  }
+
+  .post-header-block {
+    margin-bottom: 1.5rem;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 0 0 0.2em;
+    text-transform: uppercase;
+  }
+  .post-header-block h1 {
+    font-size: 2.1rem;
+    margin-top: 0.2em;
+    margin-bottom: 0.5em;
+    line-height: 1.25;
+  }
+  .post-meta-line {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .hero-image-wrap {
+    margin-bottom: 2rem;
+  }
+  .hero-image-wrap img {
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+  }
+
   .reading-progress {
     position: fixed;
     top: env(safe-area-inset-top, 0px);
@@ -136,12 +181,11 @@ const pageUrl = Astro.url.href;
   }
 
   .toc {
-    max-width: var(--max-content);
-    margin: 0 auto 2rem;
+    margin: 0 0 2rem;
     background: var(--surface-raised);
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
   }
   .toc-title {
     font-family: var(--font-mono);
@@ -193,34 +237,6 @@ const pageUrl = Astro.url.href;
   }
   .share-btn:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
 
-  .hero { position: relative; }
-  .hero img {
-    width: 100%;
-    max-height: 220px;
-    object-fit: cover;
-    display: block;
-    border-radius: 0 0 12px 12px;
-  }
-  .hero-overlay {
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    padding: 1.6rem 0 1rem;
-    background: linear-gradient(to top, rgba(10,16,20,0.9) 0%, rgba(10,16,20,0.4) 65%, transparent 100%);
-    border-radius: 0 0 12px 12px;
-  }
-  .hero-overlay .wrap { max-width: var(--max-content); }
-  .hero-overlay h1 { color: #fff; font-size: 1.4rem; margin: 0.3em 0 0.15em; }
-  .hero-overlay .meta { color: rgba(255,255,255,0.75); margin: 0; }
-  .tag-float { background: var(--accent); color: #fff; border: none; font-family: var(--font-mono); }
-
-  .no-cover-head { max-width: var(--max-content); padding-top: 2.5rem; }
-  .no-cover-head h1 { font-size: 1.9rem; margin-top: 0.4em; }
-
-  .article {
-    max-width: var(--max-content);
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-  }
   .back {
     margin-top: 3rem;
     padding-top: 1.2rem;
@@ -228,11 +244,12 @@ const pageUrl = Astro.url.href;
   }
   .back a { font-family: var(--font-mono); font-size: 0.85rem; }
 
+  /* Đồng bộ giao diện card bài viết liên quan giống trang chủ */
   .related {
-    max-width: var(--max-page);
     padding-bottom: 3.5rem;
     border-top: 1px solid var(--line);
     padding-top: 2rem;
+    margin-top: 3rem;
   }
   .related h2 {
     font-size: 1rem;
@@ -243,10 +260,16 @@ const pageUrl = Astro.url.href;
   }
   .related .grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
   }
-  @media (max-width: 760px) {
-    .related .grid { grid-template-columns: repeat(2, 1fr); }
+
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .related .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 </style>

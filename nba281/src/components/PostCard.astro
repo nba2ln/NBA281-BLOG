@@ -1,5 +1,3 @@
-
-Postcard · ASTRO
 ---
 // big=true dùng cho bài đầu tiên mỗi khối trên trang chủ, chiếm 2 ô để tạo điểm nhấn.
 // variant="book" dùng cho khối Ebooks, hiển thị dạng bìa sách dọc thay vì thẻ bài viết ngang.
@@ -7,7 +5,7 @@ const { post, big = false, variant = 'post' } = Astro.props;
 const { title, date, category, cover } = post.data;
 const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'short' });
  
-// Thời gian đọc tính thật từ số từ trong bài (~200 từ/phút), không phải số bịa.
+// Thời gian đọc tính thật từ số từ trong bài (~200 từ/phút)
 const wordCount = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
 const readMins = Math.max(1, Math.round(wordCount / 200));
  
@@ -20,10 +18,6 @@ const CATEGORY_STYLE: Record<string, { color: string; icon: string }> = {
 };
 const style = CATEGORY_STYLE[category] || { color: '#2f8bf0', icon: '●' };
  
-// Mỗi bài không có ảnh bìa sẽ có 1 "khuôn mặt" riêng dựa trên tên bài,
-// thay vì mọi bài cùng chuyên mục trông giống hệt nhau:
-// - chữ cái đầu của tiêu đề làm monogram lớn
-// - góc nghiêng của hoạ tiết sọc được suy ra từ chính slug (ổn định, không đổi mỗi lần build)
 const monogram = (title.trim()[0] || '?').toUpperCase();
 let hash = 0;
 for (const ch of post.slug) hash = (hash * 31 + ch.charCodeAt(0)) % 360;
@@ -61,26 +55,36 @@ const patternAngle = hash;
     display: flex;
     flex-direction: column;
     background: var(--surface);
+    /* Đã bỏ viền trái đậm, dùng chung viền mảnh đều các cạnh giống trang chủ */
     border: 1px solid var(--line);
-    border-left: 3px solid var(--cat-color);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: var(--card-shadow);
-    transition: box-shadow 0.15s ease, transform 0.15s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     height: 100%;
   }
-  .card:hover { box-shadow: 0 2px 4px rgba(20,40,70,0.06), 0 10px 22px rgba(20,40,70,0.1); transform: translateY(-2px); }
+  .card:hover { 
+    transform: translateY(-3px); 
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    border-color: var(--accent);
+  }
   .card.big { grid-column: span 2; grid-row: span 2; }
   .card.big .cover img,
   .card.big .no-cover { aspect-ratio: 16/10; }
   .card.big h2 { font-size: 1.25rem; -webkit-line-clamp: 3; }
-  .cover { display: block; }
+  
+  .cover { display: block; overflow: hidden; }
   .cover img {
     width: 100%;
     aspect-ratio: 16/9;
     object-fit: cover;
     display: block;
+    transition: transform 0.3s ease;
   }
+  .card:hover .cover img {
+    transform: scale(1.03);
+  }
+
   .no-cover {
     position: relative;
     width: 100%;
@@ -120,7 +124,8 @@ const patternAngle = hash;
   }
   .card.big .no-cover-icon { font-size: 2.6rem; }
   .card.big .no-cover-mono { font-size: 7rem; }
-  .body { padding: 0.8rem 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+  
+  .body { padding: 0.9rem 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
   .meta {
     display: flex;
     align-items: center;
@@ -132,15 +137,18 @@ const patternAngle = hash;
   .read-time { color: var(--text-muted); font-size: 0.72rem; font-family: var(--font-mono); margin-left: auto; flex-shrink: 0; }
   .tag {
     font-size: 0.68rem;
-    padding: 0.08em 0.5em;
+    padding: 0.1em 0.55em;
     background: var(--cat-color);
     color: #fff;
     border: none;
+    border-radius: 4px;
+    font-family: var(--font-mono);
   }
+  
   h2 {
-    font-size: 0.92rem;
+    font-size: 0.95rem;
     margin: 0;
-    line-height: 1.35;
+    line-height: 1.4;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -148,17 +156,18 @@ const patternAngle = hash;
   }
   h2 a { color: var(--text); }
   h2 a:hover { color: var(--accent); text-decoration: none; }
+  
   @media (max-width: 480px) {
     .card.big { grid-column: span 2; grid-row: span 1; }
     .card.big .cover img, .card.big .no-cover { aspect-ratio: 4/3; }
     .card.big h2 { font-size: 1rem; -webkit-line-clamp: 2; }
   }
  
-  .card.book { border-left: none; border-top: 3px solid var(--cat-color); }
+  .card.book { border-top: none; }
   .card.book .cover img,
   .card.book .no-cover { aspect-ratio: 3/4; }
   .card.book .no-cover-mono { font-size: 3.5rem; }
   .card.book .no-cover-icon { font-size: 1.4rem; }
-  .card.book .body { padding: 0.6rem 0.7rem 0.8rem; }
+  .card.book .body { padding: 0.7rem 0.8rem 0.9rem; }
   .card.book h2 { font-size: 0.82rem; text-align: center; -webkit-line-clamp: 2; }
 </style>
