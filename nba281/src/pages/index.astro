@@ -67,7 +67,7 @@ const formatDate = (date: Date) => date.toLocaleDateString('vi-VN', { day: '2-di
             const words = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
             const readMins = Math.max(1, Math.round(words / 200));
             return (
-              <article class:list={['post-card', { 'post-card-featured': index === 0 }]} data-search={`${post.data.title} ${post.data.category} ${post.data.excerpt || ''}`.toLowerCase()} style={`--category-color:${category?.color || '#38bdf8'}`}>
+              <article class:list={['post-card', { 'post-card-featured': index === 0 || index === featured.length - 1 }]} data-search={`${post.data.title} ${post.data.category} ${post.data.excerpt || ''}`.toLowerCase()} style={`--category-color:${category?.color || '#38bdf8'}`}>
                 <a class="post-cover" href={`/bai-viet/${post.slug}/`} aria-label={`Đọc bài ${post.data.title}`}>
                   {post.data.cover ? <img src={post.data.cover} alt="" loading={index < 2 ? 'eager' : 'lazy'} /> : <span class="cover-fallback"><b>{category?.icon || '⌘'}</b><i>{post.data.category.toUpperCase()}</i></span>}
                   <span class="cover-arrow">↗</span>
@@ -131,8 +131,7 @@ const formatDate = (date: Date) => date.toLocaleDateString('vi-VN', { day: '2-di
   <script is:inline>
     const labExamples = {
       network: { command: 'ping -c 4 192.168.1.1', result: 'PING 192.168.1.1 (192.168.1.1): 56 data bytes\n64 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=1.2 ms\n64 bytes from 192.168.1.1: icmp_seq=2 ttl=64 time=1.0 ms\n--- ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss', comment: '# Kiểm tra kết nối trong mạng lab của bạn' },
-      dns: { command: 'nslookup nba281.com', result: 'Server:  192.168.1.1\nAddress: 192.168.1.1#53\n\nNon-authoritative answer:
-Name:    nba281.com\nAddress: [địa chỉ IP do DNS trả về]', comment: '# Minh họa truy vấn phân giải tên miền' },
+      dns: { command: 'nslookup nba281.com', result: 'Server:  192.168.1.1\nAddress: 192.168.1.1#53\n\nNon-authoritative answer:\nName:    nba281.com\nAddress: [địa chỉ IP do DNS trả về]', comment: '# Minh họa truy vấn phân giải tên miền' },
       linux: { command: 'df -h', result: 'Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        80G   32G   44G  43% /\ntmpfs           3.9G     0  3.9G   0% /dev/shm', comment: '# Kiểm tra dung lượng filesystem trên Linux' }
     };
     document.querySelectorAll('[data-lab]').forEach((tab) => tab.addEventListener('click', () => {
