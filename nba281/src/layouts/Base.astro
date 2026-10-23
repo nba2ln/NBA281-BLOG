@@ -13,7 +13,7 @@ const { title = "NBA281 — Tech · Network · Security", description = "Ghi ch�
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
     <script is:inline>
       try {
         const saved = localStorage.getItem('theme');
@@ -32,9 +32,17 @@ const { title = "NBA281 — Tech · Network · Security", description = "Ghi ch�
     <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
     <header class="site-header">
       <div class="header-inner">
+        <!-- Logo Pure Code ở Header -->
         <a class="brand" href="/" aria-label="NBA281 trang chủ">
-          <img class="brand-logo" src="/logo.webp" alt="NBA281" />
+          <div class="brand-badge-code">
+            <span>🛡</span>
+          </div>
+          <div class="brand-text-code">
+            <strong>NBA<span>281</span></strong>
+            <small>TECH · NETWORK · SECURITY</small>
+          </div>
         </a>
+
         <nav class="primary-nav" aria-label="Điều hướng chính">
           <a href="/" class:list={{ active: Astro.url.pathname === '/' }}>Trang chủ</a>
           <a href="/chuyen-muc/ceh/">Cybersecurity</a>
@@ -53,10 +61,17 @@ const { title = "NBA281 — Tech · Network · Security", description = "Ghi ch�
       </nav>
     </header>
     <main id="main-content"><slot /></main>
-  <footer class="site-footer">
+    <footer class="site-footer">
       <div class="footer-inner">
-        <a class="brand footer-brand" href="/">
-          <img class="brand-logo" src="/logo.webp" alt="NBA281" />
+        <!-- Logo Pure Code ở Footer -->
+        <a class="brand footer-brand" href="/" aria-label="NBA281 trang chủ">
+          <div class="brand-badge-code">
+            <span>🛡</span>
+          </div>
+          <div class="brand-text-code">
+            <strong>NBA<span>281</span></strong>
+            <small>TECH · NETWORK · SECURITY</small>
+          </div>
         </a>
         <p>Ghi chép kỹ thuật về hệ thống, mạng và bảo mật.</p>
         <div class="footer-links"><a href="/">Trang chủ</a><a href="/chuyen-muc/ceh/">Bài viết</a><a href="https://www.youtube.com/@nba2819" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>

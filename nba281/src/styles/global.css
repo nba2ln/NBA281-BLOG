@@ -37,30 +37,102 @@ img{max-width:100%}
 /* Global navigation */
 .site-header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg-primary) 88%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .header-inner{max-width:1240px;min-height:76px;margin:auto;padding:0 28px;display:flex;align-items:center;gap:30px}
-.brand{display:inline-flex;align-items:center;gap:11px;flex-shrink:0}
-.brand:hover{text-decoration:none}
+
+/* --- PURE CODE LOGO & GLOW STYLING --- */
+:root {
+  --badge-size: 40px;
+  --border-radius: 10px;
+  --glow-opacity: 0.35;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
+  gap: 12px;
+  text-decoration: none !important;
+  user-select: none;
+  transition: transform 0.2s ease;
   flex-shrink: 0;
 }
+
 .brand:hover {
-  text-decoration: none;
+  transform: translateY(-1px);
 }
 
-/* Thêm định dạng cho ảnh logo ngay bên dưới */
-.brand-logo {
-  height: 2.6rem;
-  width: auto;
-  display: block;
-  object-fit: contain;
+.brand-badge-code {
+  width: var(--badge-size);
+  height: var(--badge-size);
+  border-radius: var(--border-radius);
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(56, 216, 245, 0.15), rgba(8, 145, 178, 0.35));
+  border: 1px solid var(--accent-light);
+  box-shadow: 0 0 15px rgba(56, 216, 245, var(--glow-opacity));
+  font-size: 19px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
 }
+
+/* Hiệu ứng quét sáng lướt qua (Shimmer Effect) */
+.brand-badge-code::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+  transform: rotate(45deg);
+  animation: shimmer 4s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) rotate(45deg); }
+}
+
+.brand-text-code {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-text-code strong {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.brand-text-code strong span {
+  color: var(--accent-light);
+  text-shadow: 0 0 10px rgba(56, 216, 245, 0.4);
+}
+
+.brand-text-code small {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+/* ------------------------------------------------ */
+
 .primary-nav{display:flex;align-items:center;gap:clamp(12px,2vw,27px);margin-left:auto}
 .primary-nav a,.mobile-nav a{font-size:12px;font-weight:700;color:var(--text-muted);white-space:nowrap;transition:color .2s}
 .primary-nav a:hover,.primary-nav a.active{color:var(--accent-light)}
 .header-tools{display:flex;align-items:center;gap:8px}
 .header-search,.theme-toggle,.mobile-menu-toggle{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text-primary);font-size:20px;cursor:pointer}
-.header-search:hover,.theme-toggle:hover,.mobile-menu-toggle:hover{border-color:var(--accent);color:var(--accent-light)}
+.header-search:hover,.theme-toggle:hover,.mobile-menu-toggle:hover{border-color:var(--accent-light);color:var(--accent-light)}
 .mobile-menu-toggle,.mobile-nav{display:none}
 .site-footer{margin-top:70px;border-top:1px solid var(--line);background:var(--bg-secondary)}
 .footer-inner,.footer-bottom{max-width:1240px;margin:auto;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
@@ -203,6 +275,4 @@ p,li,article{overflow-wrap:break-word}
 .lab-tab{padding:8px 13px;border:1px solid transparent;border-radius:8px 8px 0 0;background:transparent;color:#8fa5bb;font-size:11px;cursor:pointer}
 .lab-tab:hover,.lab-tab.active{border-color:rgba(56,216,245,.22);background:rgba(56,216,245,.08);color:#67e8f9}
 .lab-output{padding:20px 22px 17px;color:#d6e4f0;font:12px/1.8 var(--font-mono,monospace)}
-.lab-output p{margin:0 0 9px}.lab-comment{color:#6e8a9f}.lab-prompt{color:#67e8f9}.lab-output pre{margin:12px 0;padding:14px;background:#081523;border:1px solid rgba(148,163,184,.12);color:#a9c8d8;font-size:11px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
-.lab-output .lab-disclaimer{margin-top:12px;color:#7f95a9;font:10px/1.6 system-ui,sans-serif}
-@media(max-width:580px){.lab-topbar{gap:8px;padding:12px;font-size:9px}.lab-output{padding:15px;font-size:10px}.lab-output pre{font-size:10px}.lab-tab{padding:8px 10px}}
+.lab-output p{margin:0 0 9px}.lab-comment{color:#6e8a9f
