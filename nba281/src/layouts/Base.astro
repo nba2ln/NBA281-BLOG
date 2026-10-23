@@ -33,8 +33,7 @@ const { title = "NBA281 — Tech · Network · Security", description = "Ghi ch�
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="/" aria-label="NBA281 trang chủ">
-          <span class="brand-mark" aria-hidden="true">⌑</span>
-          <span class="brand-copy"><strong>NBA<span>281</span></strong><small>TECH · NETWORK · SECURITY</small></span>
+          <img class="brand-logo" src="/logo.webp" alt="NBA281" />
         </a>
         <nav class="primary-nav" aria-label="Điều hướng chính">
           <a href="/" class:list={{ active: Astro.url.pathname === '/' }}>Trang chủ</a>
@@ -54,9 +53,11 @@ const { title = "NBA281 — Tech · Network · Security", description = "Ghi ch�
       </nav>
     </header>
     <main id="main-content"><slot /></main>
-    <footer class="site-footer">
+  <footer class="site-footer">
       <div class="footer-inner">
-        <a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">⌑</span><span class="brand-copy"><strong>NBA<span>281</span></strong><small>LEARN · BUILD · SECURE</small></span></a>
+        <a class="brand footer-brand" href="/">
+          <img class="brand-logo" src="/logo.webp" alt="NBA281" />
+        </a>
         <p>Ghi chép kỹ thuật về hệ thống, mạng và bảo mật.</p>
         <div class="footer-links"><a href="/">Trang chủ</a><a href="/chuyen-muc/ceh/">Bài viết</a><a href="https://www.youtube.com/@nba2819" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>
       </div>

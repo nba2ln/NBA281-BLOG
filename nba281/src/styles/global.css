@@ -39,11 +39,22 @@ img{max-width:100%}
 .header-inner{max-width:1240px;min-height:76px;margin:auto;padding:0 28px;display:flex;align-items:center;gap:30px}
 .brand{display:inline-flex;align-items:center;gap:11px;flex-shrink:0}
 .brand:hover{text-decoration:none}
-.brand-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#42e2f5,#087eaa);color:#05111e;font-size:27px;font-weight:800;box-shadow:0 7px 24px rgba(8,145,178,.25)}
-.brand-copy{display:flex;flex-direction:column;line-height:1.1}
-.brand-copy strong{font:700 21px var(--font-display);letter-spacing:-.04em;color:var(--text-primary)}
-.brand-copy strong span{color:var(--accent-light)}
-.brand-copy small{font:600 9px var(--font-mono);letter-spacing:.1em;color:var(--text-muted);margin-top:5px}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.brand:hover {
+  text-decoration: none;
+}
+
+/* Thêm định dạng cho ảnh logo ngay bên dưới */
+.brand-logo {
+  height: 2.6rem;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
 .primary-nav{display:flex;align-items:center;gap:clamp(12px,2vw,27px);margin-left:auto}
 .primary-nav a,.mobile-nav a{font-size:12px;font-weight:700;color:var(--text-muted);white-space:nowrap;transition:color .2s}
 .primary-nav a:hover,.primary-nav a.active{color:var(--accent-light)}
