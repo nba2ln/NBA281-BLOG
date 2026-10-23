@@ -85,6 +85,7 @@ const formatDate = (date: Date) => date.toLocaleDateString('vi-VN', { day: '2-di
         <div class="all-posts-row"><a class="button-secondary" href="/chuyen-muc/ceh/">Khám phá kho bài viết <span>→</span></a></div>
       </div>
 
+      <!-- SIDEBAR MỞ RỘNG VÀ BUNG YOUTUBE -->
       <aside class="home-sidebar">
         <section class="sidebar-panel search-panel">
           <p class="panel-kicker">TÌM NHANH</p><h3>Tìm kiến thức bạn cần</h3>
@@ -95,6 +96,7 @@ const formatDate = (date: Date) => date.toLocaleDateString('vi-VN', { day: '2-di
           </form>
           <p id="search-status" class="search-status" aria-live="polite">Tìm trong các bài viết mới nhất.</p>
         </section>
+
         <section class="sidebar-panel">
           <div class="panel-heading"><div><p class="panel-kicker">ĐỌC TIẾP</p><h3>Bài mới trong thư viện</h3></div></div>
           <ul class="recent-list">
@@ -103,12 +105,39 @@ const formatDate = (date: Date) => date.toLocaleDateString('vi-VN', { day: '2-di
             ))}
           </ul>
         </section>
-        <section class="youtube-panel">
-          <div class="youtube-icon">▶</div><div><p class="panel-kicker">VIDEO & LAB</p><h3>Kênh YouTube NBA281</h3><p>Video hướng dẫn, thực hành và chia sẻ kiến thức công nghệ.</p><a href="https://www.youtube.com/@nba2819" target="_blank" rel="noopener noreferrer">Xem kênh YouTube ↗</a></div>
+
+        <!-- KHUNG YOUTUBE BUNG RỘNG TRỰC TIẾP TRONG SIDEBAR -->
+        <section class="youtube-panel youtube-panel-expanded">
+          <div class="youtube-icon">▶</div>
+          <div>
+            <p class="panel-kicker">VIDEO & LAB THỰC TẾ</p>
+            <h3>Kênh YouTube NBA281</h3>
+            <p>Video hướng dẫn, thực hành và chia sẻ kiến thức quản trị hệ thống & mạng.</p>
+            
+            <div class="youtube-embed-wrapper">
+              <iframe 
+                src="https://www.youtube.com/embed/UI4MPyWaF0E" 
+                title="NBA281 YouTube Channel" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+              </iframe>
+            </div>
+
+            <a class="youtube-cta-btn" href="https://www.youtube.com/@nba2819" target="_blank" rel="noopener noreferrer">
+              Xem kênh YouTube ↗
+            </a>
+          </div>
         </section>
-        <section class="sidebar-panel quick-links"><p class="panel-kicker">ĐIỂM ĐẾN NHANH</p><a href="#chuyen-muc">▦ <span>Tất cả chuyên mục</span><b>→</b></a><a href="#bai-viet">▤ <span>Bài viết mới nhất</span><b>→</b></a><a href="https://github.com/" target="_blank" rel="noopener noreferrer">⌘ <span>Mã nguồn & dự án</span><b>↗</b></a></section>
+
+        <section class="sidebar-panel quick-links">
+          <p class="panel-kicker">ĐIỂM ĐẾN NHANH</p>
+          <a href="#chuyen-muc">▦ <span>Tất cả chuyên mục</span><b>→</b></a>
+          <a href="#bai-viet">▤ <span>Bài viết mới nhất</span><b>→</b></a>
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer">⌘ <span>Mã nguồn & dự án</span><b>↗</b></a>
+        </section>
       </aside>
     </section>
+
     <section class="lab-preview section-block" id="lab-thuc-hanh">
       <div class="section-heading"><div><p class="section-kicker">LEARN BY DOING</p><h2>Góc thực hành kỹ thuật</h2></div><span class="heading-note">Ví dụ minh họa trong môi trường lab</span></div>
       <div class="lab-window">
