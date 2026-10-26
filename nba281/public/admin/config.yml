@@ -1,9 +1,8 @@
 backend:
   name: github
-  repo: nba2ln/NBA281-BLOG   # đổi thành owner/ten-repo GitHub của bạn
+  repo: nba2ln/NBA281-BLOG
   branch: main
 
-# Bật soạn thảo trực tiếp trên trình duyệt (không cần cài gì thêm)
 local_backend: true
 
 media_folder: "public/images"
