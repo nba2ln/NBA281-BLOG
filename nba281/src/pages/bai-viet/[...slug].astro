@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
-import Sidebar from '../../components/Sidebar.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -29,81 +28,74 @@ const pageUrl = Astro.url.href;
 ---
 <Base title={title} description={excerpt}>
   <div id="reading-progress" class="reading-progress"></div>
-
-  <div class="wrap layout">
-    <main class="main-col">
-      {cover ? (
-        <header class="hero">
-          <img src={cover} alt="" />
-          <div class="hero-overlay">
-            <div class="wrap-inner">
-              <span class="tag tag-float">{category}</span>
-              <h1>{title}</h1>
-              <p class="meta"><time>{dateStr}</time></p>
-            </div>
-          </div>
-        </header>
-      ) : (
-        <header class="no-cover-head">
-          <p class="meta">
-            <span class="tag">{category}</span>
-            <time>{dateStr}</time>
-          </p>
+  {cover ? (
+    <header class="hero">
+      <img src={cover} alt="" />
+      <div class="hero-overlay">
+        <div class="wrap">
+          <span class="tag tag-float">{category}</span>
           <h1>{title}</h1>
-        </header>
-      )}
-
-      <article class="article">
-        {toc.length > 1 && (
-          <nav class="toc" aria-label="Mục lục">
-            <p class="toc-title">Mục lục</p>
-            <ul>
-              {toc.map((h) => (
-                <li class:list={[`toc-depth-${h.depth}`]}>
-                  <a href={`#${h.slug}`}>{h.text}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
-
-        <div class="prose">
-          <Content />
+          <p class="meta"><time>{dateStr}</time></p>
         </div>
+      </div>
+    </header>
+  ) : (
+    <header class="wrap no-cover-head">
+      <p class="meta">
+        <span class="tag">{category}</span>
+        <time>{dateStr}</time>
+      </p>
+      <h1>{title}</h1>
+    </header>
+  )}
 
-        {attachment && (
-          <div class="attachment-box">
-            <span class="attachment-icon" aria-hidden="true">📎</span>
-            <div class="attachment-body">
-              <p class="attachment-title">{attachmentLabel || 'Tải tệp đính kèm'}</p>
-              <p class="attachment-sub">{attachment.split('/').pop()}</p>
-            </div>
-            <a class="attachment-btn" href={attachment} download target="_blank" rel="noopener">Tải xuống ↓</a>
-          </div>
-        )}
+  <article class="wrap article">
+    {toc.length > 1 && (
+      <nav class="toc" aria-label="Mục lục">
+        <p class="toc-title">Mục lục</p>
+        <ul>
+          {toc.map((h) => (
+            <li class:list={[`toc-depth-${h.depth}`]}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
 
-        <div class="share">
-          <span class="share-label">Chia sẻ bài viết</span>
-          <a class="share-btn" target="_blank" rel="noopener" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`}>Facebook</a>
-          <a class="share-btn" target="_blank" rel="noopener" href={`https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(title)}`}>Telegram</a>
-          <button class="share-btn" type="button" id="copy-link-btn" data-url={pageUrl}>Sao chép link</button>
+    <div class="prose">
+      <Content />
+    </div>
+
+    {attachment && (
+      <div class="attachment-box">
+        <span class="attachment-icon" aria-hidden="true">📎</span>
+        <div class="attachment-body">
+          <p class="attachment-title">{attachmentLabel || 'Tải tệp đính kèm'}</p>
+          <p class="attachment-sub">{attachment.split('/').pop()}</p>
         </div>
+        <a class="attachment-btn" href={attachment} download target="_blank" rel="noopener">Tải xuống ↓</a>
+      </div>
+    )}
 
-        <p class="back"><a href="/">← Về trang chủ</a></p>
-      </article>
+    <div class="share">
+      <span class="share-label">Chia sẻ bài viết</span>
+      <a class="share-btn" target="_blank" rel="noopener" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`}>Facebook</a>
+      <a class="share-btn" target="_blank" rel="noopener" href={`https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(title)}`}>Telegram</a>
+      <button class="share-btn" type="button" id="copy-link-btn" data-url={pageUrl}>Sao chép link</button>
+    </div>
 
-      {related.length > 0 && (
-        <section class="related">
-          <h2>Bài liên quan</h2>
-          <div class="grid">
-            {related.map((p) => <PostCard post={p} />)}
-          </div>
-        </section>
-      )}
-    </main>
+    <p class="back"><a href="/">← Về trang chủ</a></p>
+  </article>
 
-    <Sidebar />
-  </div>
+  {related.length > 0 && (
+    <section class="wrap related">
+      <h2>Bài liên quan</h2>
+      <div class="grid">
+        {related.map((p) => <PostCard post={p} />)}
+      </div>
+    </section>
+  )}
 </Base>
 
 <script>
@@ -143,18 +135,6 @@ const pageUrl = Astro.url.href;
 </script>
 
 <style>
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 2.5rem;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-  }
-
-  .main-col {
-    min-width: 0;
-  }
-
   .reading-progress {
     position: fixed;
     top: env(safe-area-inset-top, 0px);
@@ -167,7 +147,8 @@ const pageUrl = Astro.url.href;
   }
 
   .toc {
-    margin: 0 0 2rem;
+    max-width: var(--max-content);
+    margin: 0 auto 2rem;
     background: var(--surface-raised);
     border: 1px solid var(--line);
     border-radius: 10px;
@@ -256,7 +237,7 @@ const pageUrl = Astro.url.href;
   }
   .share-btn:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
 
-  .hero { position: relative; margin-bottom: 2rem; }
+  .hero { position: relative; }
   .hero img {
     width: 100%;
     max-height: 220px;
@@ -271,16 +252,18 @@ const pageUrl = Astro.url.href;
     background: linear-gradient(to top, rgba(10,16,20,0.9) 0%, rgba(10,16,20,0.4) 65%, transparent 100%);
     border-radius: 0 0 12px 12px;
   }
+  .hero-overlay .wrap { max-width: var(--max-content); }
   .hero-overlay h1 { color: #fff; font-size: 1.4rem; margin: 0.3em 0 0.15em; }
   .hero-overlay .meta { color: rgba(255,255,255,0.75); margin: 0; }
   .tag-float { background: var(--accent); color: #fff; border: none; font-family: var(--font-mono); }
 
-  .no-cover-head { padding-top: 0.5rem; margin-bottom: 2rem; }
+  .no-cover-head { max-width: var(--max-content); padding-top: 2.5rem; }
   .no-cover-head h1 { font-size: 1.9rem; margin-top: 0.4em; }
 
   .article {
-    padding-top: 0;
-    padding-bottom: 2rem;
+    max-width: var(--max-content);
+    padding-top: 2rem;
+    padding-bottom: 3rem;
   }
   .back {
     margin-top: 3rem;
@@ -290,9 +273,10 @@ const pageUrl = Astro.url.href;
   .back a { font-family: var(--font-mono); font-size: 0.85rem; }
 
   .related {
+    max-width: var(--max-page);
+    padding-bottom: 3.5rem;
     border-top: 1px solid var(--line);
     padding-top: 2rem;
-    margin-top: 2rem;
   }
   .related h2 {
     font-size: 1rem;
@@ -303,16 +287,10 @@ const pageUrl = Astro.url.href;
   }
   .related .grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
   }
-
-  @media (max-width: 860px) {
-    .layout {
-      grid-template-columns: 1fr;
-    }
-    .related .grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  @media (max-width: 760px) {
+    .related .grid { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
