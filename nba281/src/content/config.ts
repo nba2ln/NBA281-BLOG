@@ -8,6 +8,8 @@ const posts = defineCollection({
     category: z.enum(['CEH', 'LEGAL-HACKING', 'nghien-cuu', 'SDN', 'Ebooks']),
     excerpt: z.string().optional(),
     cover: z.string().optional(),
+    attachment: z.string().optional(),
+    attachmentLabel: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
