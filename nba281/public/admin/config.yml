@@ -1,18 +1,18 @@
 backend:
   name: github
-  repo: TEN-TAI-KHOAN/nba281-blog   # đổi thành owner/ten-repo GitHub của bạn
+  repo: nba2ln/NBA281-BLOG
   branch: main
 
 # Bật soạn thảo trực tiếp trên trình duyệt (không cần cài gì thêm)
 local_backend: true
 
-media_folder: "public/images"
+media_folder: "nba281/public/images"
 public_folder: "/images"
 
 collections:
   - name: "posts"
     label: "Bài viết"
-    folder: "src/content/posts"
+    folder: "nba281/src/content/posts"
     create: true
     slug: "{{slug}}"
     identifier_field: title
@@ -29,7 +29,7 @@ collections:
         name: "attachment"
         widget: "file"
         required: false
-        media_folder: "public/files"
+        media_folder: "nba281/public/files"
         public_folder: "/files"
         hint: "Tải lên file bất kỳ (PDF, PPTX, DOCX, ZIP...). Nên giữ dưới 25MB."
       - { label: "Tên hiện trên nút tải (vd: Tải slide PPTX)", name: "attachmentLabel", widget: "string", required: false, default: "Tải tệp đính kèm" }
