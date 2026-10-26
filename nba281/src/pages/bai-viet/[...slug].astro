@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content, headings } = await post.render();
-const { title, date, category, cover, excerpt } = post.data;
+const { title, date, category, cover, excerpt, attachment, attachmentLabel } = post.data;
 const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
 
 const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
@@ -31,18 +31,26 @@ const pageUrl = Astro.url.href;
   <div id="reading-progress" class="reading-progress"></div>
 
   <div class="wrap layout">
-    
     <main class="main-col">
-      <div class="post-header-block">
-        <p class="eyebrow">Chuyên mục · {category}</p>
-        <h1>{title}</h1>
-        <p class="post-meta-line"><time>{dateStr}</time></p>
-      </div>
-
-      {cover && (
-        <div class="hero-image-wrap">
-          <img src={cover} alt={title} />
-        </div>
+      {cover ? (
+        <header class="hero">
+          <img src={cover} alt="" />
+          <div class="hero-overlay">
+            <div class="wrap-inner">
+              <span class="tag tag-float">{category}</span>
+              <h1>{title}</h1>
+              <p class="meta"><time>{dateStr}</time></p>
+            </div>
+          </div>
+        </header>
+      ) : (
+        <header class="no-cover-head">
+          <p class="meta">
+            <span class="tag">{category}</span>
+            <time>{dateStr}</time>
+          </p>
+          <h1>{title}</h1>
+        </header>
       )}
 
       <article class="article">
@@ -63,6 +71,17 @@ const pageUrl = Astro.url.href;
           <Content />
         </div>
 
+        {attachment && (
+          <div class="attachment-box">
+            <span class="attachment-icon" aria-hidden="true">📎</span>
+            <div class="attachment-body">
+              <p class="attachment-title">{attachmentLabel || 'Tải tệp đính kèm'}</p>
+              <p class="attachment-sub">{attachment.split('/').pop()}</p>
+            </div>
+            <a class="attachment-btn" href={attachment} download target="_blank" rel="noopener">Tải xuống ↓</a>
+          </div>
+        )}
+
         <div class="share">
           <span class="share-label">Chia sẻ bài viết</span>
           <a class="share-btn" target="_blank" rel="noopener" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`}>Facebook</a>
@@ -75,7 +94,7 @@ const pageUrl = Astro.url.href;
 
       {related.length > 0 && (
         <section class="related">
-          <h2>Bài viết liên quan</h2>
+          <h2>Bài liên quan</h2>
           <div class="grid">
             {related.map((p) => <PostCard post={p} />)}
           </div>
@@ -84,7 +103,6 @@ const pageUrl = Astro.url.href;
     </main>
 
     <Sidebar />
-
   </div>
 </Base>
 
@@ -113,7 +131,9 @@ const pageUrl = Astro.url.href;
         const original = btn.textContent;
         btn.textContent = 'Đã sao chép!';
         setTimeout(() => { btn.textContent = original; }, 1800);
-      } catch {}
+      } catch {
+        // im lặng bỏ qua nếu trình duyệt chặn clipboard
+      }
     });
   }
 
@@ -127,46 +147,12 @@ const pageUrl = Astro.url.href;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 300px;
     gap: 2.5rem;
-    padding-top: 2.5rem;
+    padding-top: 2rem;
     padding-bottom: 3rem;
   }
 
   .main-col {
     min-width: 0;
-  }
-
-  .post-header-block {
-    margin-bottom: 1.5rem;
-  }
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    margin: 0 0 0.2em;
-    text-transform: uppercase;
-  }
-  .post-header-block h1 {
-    font-size: 2.1rem;
-    margin-top: 0.2em;
-    margin-bottom: 0.5em;
-    line-height: 1.25;
-  }
-  .post-meta-line {
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    margin: 0;
-  }
-
-  .hero-image-wrap {
-    margin-bottom: 2rem;
-  }
-  .hero-image-wrap img {
-    width: 100%;
-    max-height: 380px;
-    object-fit: cover;
-    border-radius: 12px;
-    display: block;
   }
 
   .reading-progress {
@@ -184,8 +170,8 @@ const pageUrl = Astro.url.href;
     margin: 0 0 2rem;
     background: var(--surface-raised);
     border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 1.2rem 1.4rem;
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
   }
   .toc-title {
     font-family: var(--font-mono);
@@ -209,6 +195,39 @@ const pageUrl = Astro.url.href;
     margin: 0.04em 0.08em 0 0;
     color: var(--accent);
   }
+
+  .attachment-box {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 2.2rem;
+    padding: 1rem 1.2rem;
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .attachment-icon { font-size: 1.6rem; flex-shrink: 0; }
+  .attachment-body { flex: 1; min-width: 0; }
+  .attachment-title { margin: 0; font-weight: 600; font-size: 0.92rem; }
+  .attachment-sub {
+    margin: 0.1rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .attachment-btn {
+    flex-shrink: 0;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.5em 1em;
+    border-radius: 8px;
+  }
+  .attachment-btn:hover { background: var(--accent-dim); text-decoration: none; }
 
   .share {
     display: flex;
@@ -237,6 +256,32 @@ const pageUrl = Astro.url.href;
   }
   .share-btn:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
 
+  .hero { position: relative; margin-bottom: 2rem; }
+  .hero img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    display: block;
+    border-radius: 0 0 12px 12px;
+  }
+  .hero-overlay {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 1.6rem 0 1rem;
+    background: linear-gradient(to top, rgba(10,16,20,0.9) 0%, rgba(10,16,20,0.4) 65%, transparent 100%);
+    border-radius: 0 0 12px 12px;
+  }
+  .hero-overlay h1 { color: #fff; font-size: 1.4rem; margin: 0.3em 0 0.15em; }
+  .hero-overlay .meta { color: rgba(255,255,255,0.75); margin: 0; }
+  .tag-float { background: var(--accent); color: #fff; border: none; font-family: var(--font-mono); }
+
+  .no-cover-head { padding-top: 0.5rem; margin-bottom: 2rem; }
+  .no-cover-head h1 { font-size: 1.9rem; margin-top: 0.4em; }
+
+  .article {
+    padding-top: 0;
+    padding-bottom: 2rem;
+  }
   .back {
     margin-top: 3rem;
     padding-top: 1.2rem;
@@ -244,12 +289,10 @@ const pageUrl = Astro.url.href;
   }
   .back a { font-family: var(--font-mono); font-size: 0.85rem; }
 
-  /* Đồng bộ giao diện card bài viết liên quan giống trang chủ */
   .related {
-    padding-bottom: 3.5rem;
     border-top: 1px solid var(--line);
     padding-top: 2rem;
-    margin-top: 3rem;
+    margin-top: 2rem;
   }
   .related h2 {
     font-size: 1rem;
@@ -260,7 +303,7 @@ const pageUrl = Astro.url.href;
   }
   .related .grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
   }
 
