@@ -16,6 +16,8 @@ const { post } = Astro.props;
 const { Content, headings } = await post.render();
 const { title, date, category, cover, excerpt, attachment, attachmentLabel } = post.data;
 const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
+// Thêm dòng kiểm tra định dạng file PDF này:
+const isPdf = attachment && attachment.toLowerCase().endsWith('.pdf');
 
 const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 
@@ -64,13 +66,27 @@ const pageUrl = Astro.url.href;
         </div>
 
         {attachment && (
-          <div class="attachment-box">
-            <span class="attachment-icon" aria-hidden="true">📎</span>
-            <div class="attachment-body">
-              <p class="attachment-title">{attachmentLabel || 'Tải tệp đính kèm'}</p>
-              <p class="attachment-sub">{attachment.split('/').pop()}</p>
-            </div>
-            <a class="attachment-btn" href={attachment} download target="_blank" rel="noopener">Tải xuống ↓</a>
+          <div class="attachment-box-wrapper" style="margin-top: 2.2rem;">
+            {isPdf ? (
+              <!-- Nếu là file PDF: Hiển thị khung xem trước + Nút tải xuống bên dưới -->
+              <div style="background: var(--surface-raised); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                  <p style="margin: 0; font-weight: 600; font-size: 0.95rem;">📖 Xem trước tài liệu: {attachmentLabel || attachment.split('/').pop()}</p>
+                  <a class="attachment-btn" href={attachment} download target="_blank" rel="noopener">Tải xuống ↓</a>
+                </div>
+                <embed src={attachment} type="application/pdf" width="100%" height="600px" style="border-radius: 8px; border: 1px solid var(--line);" />
+              </div>
+            ) : (
+              <!-- Nếu là các định dạng khác (PPTX, ZIP, DOCX...): Giữ nguyên giao diện nút tải gọn gàng -->
+              <div class="attachment-box">
+                <span class="attachment-icon" aria-hidden="true">📎</span>
+                <div class="attachment-body">
+                  <p class="attachment-title">{attachmentLabel || 'Tải tệp đính kèm'}</p>
+                  <p class="attachment-sub">{attachment.split('/').pop()}</p>
+                </div>
+                <a class="attachment-btn" href={attachment} download target="_blank" rel="noopener">Tải xuống ↓</a>
+              </div>
+            )}
           </div>
         )}
 
