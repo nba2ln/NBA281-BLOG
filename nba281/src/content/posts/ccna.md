@@ -1,7 +1,7 @@
 ---
 title: "CCNA"
 date: 2021-04-02
-category: "CEH"
+category: "he-thong"
 excerpt: "ccna-lab-seriesTải về"
 cover: "/images/ccna-hinh-lab-on-thi.png"
 draft: false

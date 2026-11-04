@@ -2,7 +2,7 @@
 title: Bảo Mật - Cài đặt và Cấu hình mạng riêng ảo VPN trên Windows Server 2012 R2
 slug: bao-mat-cai-dat-cau-hinh-vpn-windows-server-2012-r2
 date: 2024-06-06
-category: nghien-cuu
+category: "he-thong"
 excerpt: "Hướng dẫn chi tiết cài đặt và cấu hình VPN Client-to-Site (PPTP) trên Windows Server 2012 R2 qua 5 giai đoạn: cài hệ điều hành, thiết lập mạng, dựng Domain Controller, Join Domain và kiểm tra trên máy Client."
 cover: /images/июнь-19-_04.png
 draft: false

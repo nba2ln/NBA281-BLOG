@@ -179,14 +179,17 @@ img{max-width:100%}
 .section-kicker,.panel-kicker{margin:0 0 7px}
 .section-heading h2{font-size:clamp(22px,2.4vw,29px);letter-spacing:-.04em;margin:0}
 .heading-note{font-size:13.5px;color:var(--text-muted);padding-bottom:4px}
-.category-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
-.category-card{display:flex;flex-direction:column;align-items:flex-start;min-height:165px;padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);transition:transform .2s,border-color .2s,background .2s}
-.category-card:hover{transform:translateY(-4px);border-color:var(--category-color);background:color-mix(in srgb,var(--surface) 92%,var(--category-color));text-decoration:none}
-.category-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--category-color) 15%,transparent);border:1px solid color-mix(in srgb,var(--category-color) 30%,transparent);color:var(--category-color);font-size:23px;margin-bottom:15px}
-.category-title{font-size:14.5px;font-weight:800;color:var(--text-primary)}
-.category-sub{font-size:12.5px;color:var(--text-muted);margin-top:4px;line-height:1.5}
-.category-count{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:auto;padding-top:14px;font:12.5px var(--font-mono);color:var(--category-color)}
-.category-count b{font-size:16.5px}
+.category-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.category-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:176px;padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--category-color) 9%,var(--surface)),var(--surface) 62%);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.category-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--category-color);opacity:.85}
+.category-card:hover{transform:translateY(-4px);border-color:var(--category-color);box-shadow:0 14px 30px -12px color-mix(in srgb,var(--category-color) 45%,transparent);text-decoration:none}
+.category-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--category-color) 16%,transparent);border:1px solid color-mix(in srgb,var(--category-color) 32%,transparent);color:var(--category-color);font-size:22px;line-height:1;margin-bottom:16px}
+.category-title{font-size:15.5px;font-weight:800;color:var(--text-primary);letter-spacing:-.01em}
+.category-sub{font-size:13px;color:var(--text-muted);margin-top:5px;line-height:1.5}
+.category-count{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:auto;padding-top:16px;font:600 12.5px var(--font-mono);color:var(--category-color)}
+.category-count b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:14px;background:color-mix(in srgb,var(--category-color) 14%,transparent);transition:background .2s,color .2s}
+.category-card:hover .category-count b{background:var(--category-color);color:#fff}
+html:not(.dark) .category-icon,html:not(.dark) .category-count{color:color-mix(in srgb,var(--category-color) 62%,#000)}
 .content-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
 .article-main{min-width:0}
 .post-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -295,3 +298,8 @@ p,li,article{overflow-wrap:break-word}
 .yt-facade:focus-visible{outline:3px solid var(--accent-light);outline-offset:-3px}
 .youtube-panel .youtube-cta-btn{display:flex;align-items:center;justify-content:center;width:100%;padding:12px 14px;border-radius:10px;background:#e11d48;border:1px solid #e11d48;color:#fff;font-weight:800;font-size:14px;text-align:center;transition:background .2s,transform .2s}
 .youtube-panel .youtube-cta-btn:hover{background:#be123c;border-color:#be123c;color:#fff;text-decoration:none;transform:translateY(-1px)}
+
+/* Menu 7 mục: thu gọn trên màn hình vừa để không bị tràn */
+@media(max-width:1200px){.header-inner{gap:16px;padding:0 20px}.primary-nav{gap:14px}.primary-nav a{font-size:13.5px}}
+@media(max-width:1080px){.header-inner{min-height:68px}.primary-nav{display:none}.header-tools{margin-left:auto}.mobile-menu-toggle{display:grid}.mobile-nav{display:none;padding:8px 20px 18px;border-top:1px solid var(--line);grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.menu-open .mobile-nav{display:grid}}
+@media(max-width:480px){.brand-text-code small{display:none}.header-inner{gap:10px;padding:0 14px}.header-tools{gap:6px}}

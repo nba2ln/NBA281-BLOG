@@ -1,7 +1,7 @@
 ---
 title: "Group policy"
 date: 2020-06-18
-category: "CEH"
+category: "he-thong"
 excerpt: "Group policy có thể được coi là một thứ system policy (phiên bản cũ). Các chính sách này được MS phát minh ra từ Windows 2000, áp dụng được với các hệ điều h..."
 cover: "/images/group-policy-image-146.png"
 draft: false

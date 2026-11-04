@@ -2,7 +2,7 @@
 title: "Hướng dẫn sử dụng Tcping để Ping Port trên Windows"
 slug: huong-dan-su-dung-tcping-de-ping-port-tren-windows
 date: 2023-04-26
-category: "nghien-cuu"
+category: "he-thong"
 excerpt: "Nhằm mục đích tăng cường bảo mật cho máy chủ, thông thường Firewall sẽ chặn giao thức ping truyền thống (ICMP Protocol)."
 cover: "/images/huong-dan-su-dung-tcping-de-ping-port-tren-windowns-2023-04-26_104134.jpg"
 draft: false

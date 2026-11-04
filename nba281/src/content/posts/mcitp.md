@@ -1,7 +1,7 @@
 ---
 title: "MCITP"
 date: 2020-12-31
-category: "CEH"
+category: "he-thong"
 excerpt: "6419AWindows Server 2008 Servers"
 cover: "/images/mcitp-2020-12-31_200928.jpg"
 draft: false

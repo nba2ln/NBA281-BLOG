@@ -1,7 +1,7 @@
 ---
 title: "Xu hướng công nghệ AI năm 2024"
 date: 2024-06-12
-category: "CEH"
+category: "nghien-cuu"
 excerpt: "Trí tuệ nhân tạo (AI) sẵn sàng trải qua những bước phát triển mang tính biến đổi trong những năm tới. Với những tiến bộ gần đây kể từ khi ChatGPT ra đời bởi..."
 cover: "/images/xu-huong-cong-nghe-ai-nam-2024-image-15.png"
 draft: false

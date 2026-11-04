@@ -1,7 +1,7 @@
 ---
 title: "Tự học chứng chỉ MCSA Server 2019"
 date: 2020-12-31
-category: "CEH"
+category: "he-thong"
 excerpt: "https://www.youtube.com/watch?v=m6v\\gEdo224&list=PLCGCn\\dOfajKfjNMoL7HanTwim1JmGjWX"
 cover: "/images/tu-hoc-chung-chi-mcsa-server-2019-2020-12-31_201223.jpg"
 draft: false

@@ -1,7 +1,7 @@
 ---
 title: Backups SW, R Cisco
 date: 2022-03-29
-category: CEH
+category: "he-thong"
 excerpt: Để sao lưu cấu hình Switch, Router đã thiết lập, việc đầu cần là cài
   đặt TFTP...
 cover: /images/backups-sw-r-cisco-lich-su-hinh-thanh-va-phat-trien-cua-putty.jpg

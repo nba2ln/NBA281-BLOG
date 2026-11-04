@@ -1,7 +1,7 @@
 ---
 title: "MCSA 2012 Lab (from Cong BK-Aptech) QUẢN TRỊ HỆ THỐNG MẠNG WINDOWS SERVER 2012"
 date: 2021-03-16
-category: "CEH"
+category: "he-thong"
 excerpt: "Bài 1: TRIỂN KHAI CÀI ĐẶT HỆ ĐIỀU HÀNH WINDOWS SERVER 2012 ……………………………. 3"
 cover: "/images/mcsa-2012-lab-from-cong-bk-aptech-quan-tri-he-thong-mang-windows-server-2012-anh.png"
 draft: false
