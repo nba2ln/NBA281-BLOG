@@ -1,25 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
+import { CATEGORIES, categoryByKey } from '../data/site';
 
 const allPosts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 const recent = allPosts.slice(0, 10);
 
-const categoryCounts = allPosts.reduce((acc, p) => {
-  acc[p.data.category] = (acc[p.data.category] || 0) + 1;
-  return acc;
-}, {});
-
-const CATEGORY_STYLE = {
-  'CEH': { color: '#00d2ff', icon: '🛡' },
-  'LEGAL-HACKING': { color: '#f43f5e', icon: '⚑' },
-  'SDN': { color: '#8b5cf6', icon: '◈' },
-  'nghien-cuu': { color: '#10b981', icon: '🔎' },
-  'Ebooks': { color: '#f59e0b', icon: '▤' },
-};
-
-const categorySlug = (c) => c.toLowerCase();
+const categoryCounts = CATEGORIES
+  .map((c) => ({ ...c, count: allPosts.filter((p) => p.data.category === c.key).length }))
+  .filter((c) => c.count > 0);
 
 // Danh sách công cụ/tài nguyên tham khảo bên ngoài — thêm/bớt trực tiếp ở đây.
 const TOOLS = [
@@ -40,10 +30,11 @@ const TOOLS = [
 <aside class="sidebar">
   <section class="search-card">
     <h3>Tìm kiếm bài viết</h3>
-    <div class="search-box-side">
-      <input type="text" placeholder="Nhập từ khóa..." aria-label="Tìm kiếm bài viết" />
-      <button type="button" aria-label="Tìm kiếm">⌕</button>
-    </div>
+    <form class="search-box-side" role="search" data-site-search>
+      <input type="search" placeholder="Nhập từ khóa..." aria-label="Tìm kiếm bài viết" autocomplete="off" />
+      <button type="submit" aria-label="Tìm kiếm">⌕</button>
+    </form>
+    <ul class="search-results" data-search-results hidden></ul>
   </section>
 
   <section class="yt-card">
@@ -68,18 +59,15 @@ const TOOLS = [
   <section>
     <h3>Chuyên mục</h3>
     <ul class="plain">
-      {Object.entries(categoryCounts).map(([cat, count]) => {
-        const st = CATEGORY_STYLE[cat] || { color: 'var(--accent)', icon: '●' };
-        return (
-          <li>
-            <a href={`/chuyen-muc/${categorySlug(cat)}/`}>
-              <span class="cat-icon" style={`background:${st.color}`} aria-hidden="true">{st.icon}</span>
-              <span class="cat-label">{cat}</span>
-            </a>
-            <span class="count">{count}</span>
-          </li>
-        );
-      })}
+      {categoryCounts.map((c) => (
+        <li>
+          <a href={`/chuyen-muc/${c.slug}/`}>
+            <span class="cat-icon" style={`background:${c.color}`} aria-hidden="true">{c.icon}</span>
+            <span class="cat-label">{c.label}</span>
+          </a>
+          <span class="count">{c.count}</span>
+        </li>
+      ))}
     </ul>
   </section>
 
@@ -113,7 +101,7 @@ const TOOLS = [
                 <img src={p.data.cover} alt="" loading="lazy" />
               ) : (
                 <span class="recent-thumb-fallback" aria-hidden="true">
-                  {(CATEGORY_STYLE[p.data.category] || {}).icon || '●'}
+                  {categoryByKey(p.data.category)?.icon || '●'}
                 </span>
               )}
             </a>
@@ -127,6 +115,51 @@ const TOOLS = [
     </ul>
   </section>
 </aside>
+
+<script is:inline>
+  (function () {
+    var form = document.querySelector('[data-site-search]');
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = '1';
+    var input = form.querySelector('input');
+    var list = document.querySelector('[data-search-results]');
+    var index = null, loading = null;
+    var fold = function (t) {
+      return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+    };
+    var load = function () {
+      if (index) return Promise.resolve(index);
+      if (!loading) loading = fetch('/search.json').then(function (r) { return r.json(); }).then(function (d) { index = d; return d; }).catch(function () { loading = null; return []; });
+      return loading;
+    };
+    var render = function (items, q) {
+      list.innerHTML = '';
+      if (!q) { list.hidden = true; return; }
+      if (!items.length) {
+        var li = document.createElement('li'); li.className = 'search-empty'; li.textContent = 'Không tìm thấy bài phù hợp.'; list.appendChild(li);
+      }
+      items.forEach(function (it) {
+        var li = document.createElement('li'); var a = document.createElement('a');
+        a.href = '/bai-viet/' + it.slug + '/'; a.textContent = it.title; li.appendChild(a); list.appendChild(li);
+      });
+      list.hidden = false;
+    };
+    var run = function () {
+      var q = fold(input.value.trim());
+      if (!q) { render([], ''); return; }
+      var words = q.split(/\s+/);
+      load().then(function (data) {
+        var out = data.filter(function (p) {
+          var hay = fold(p.title + ' ' + p.label + ' ' + p.excerpt);
+          return words.every(function (w) { return hay.indexOf(w) !== -1; });
+        }).slice(0, 8);
+        render(out, q);
+      });
+    };
+    input.addEventListener('input', run);
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  })();
+</script>
 
 <style>
   .sidebar { display: flex; flex-direction: column; gap: 2rem; }
@@ -298,4 +331,11 @@ const TOOLS = [
   .tool-desc { color: var(--text-muted); font-size: 0.72rem; }
   .tool-ext { margin-left: auto; color: var(--text-muted); font-size: 0.8rem; flex-shrink: 0; }
   .tool-list a:hover .tool-ext { color: var(--accent); }
+
+  .search-results { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; }
+  .search-results[hidden] { display: none; }
+  .search-results li + li { border-top: 1px solid var(--line); }
+  .search-results a { display: block; padding: 0.6rem 0.75rem; color: var(--text); font-size: 0.86rem; line-height: 1.35; }
+  .search-results a:hover { background: var(--surface-raised); color: var(--accent); text-decoration: none; }
+  .search-empty { padding: 0.6rem 0.75rem; color: var(--text-muted); font-size: 0.84rem; }
 </style>

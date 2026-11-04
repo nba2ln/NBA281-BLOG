@@ -1,5 +1,5 @@
 ---
-title: "SQL INJECTON"
+title: "SQL Injection"
 date: 2020-06-19
 category: "CEH"
 excerpt: "2. Client script: javascript"

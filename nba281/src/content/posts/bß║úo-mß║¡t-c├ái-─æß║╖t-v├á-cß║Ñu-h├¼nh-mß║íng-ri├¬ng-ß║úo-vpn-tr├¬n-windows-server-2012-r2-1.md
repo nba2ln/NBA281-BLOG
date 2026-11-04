@@ -1,8 +1,9 @@
 ---
 title: Bảo Mật - Cài đặt và Cấu hình mạng riêng ảo VPN trên Windows Server 2012 R2
+slug: bao-mat-cai-dat-cau-hinh-vpn-windows-server-2012-r2
 date: 2024-06-06
 category: nghien-cuu
-excerpt: "Trong Lab sẽ hướng dẫn chi tiết cấu hình từng giai đoạn:"
+excerpt: "Hướng dẫn chi tiết cài đặt và cấu hình VPN Client-to-Site (PPTP) trên Windows Server 2012 R2 qua 5 giai đoạn: cài hệ điều hành, thiết lập mạng, dựng Domain Controller, Join Domain và kiểm tra trên máy Client."
 cover: /images/июнь-19-_04.png
 draft: false
 ---
@@ -34,7 +35,7 @@ https://youtu.be/iVpr8J6\_Ceo
 
 Key Windows Server 2012 Datacenter**: BH9T4-4N7CW-67J3M-64J36-WW98Y**
 
-**Nội dung bài lab:** Cài đặt hệ điều hành Windows servere 2012 Datacenter (Full Installation)
+**Nội dung bài lab:** Cài đặt hệ điều hành Windows server 2012 Datacenter (Full Installation)
 
 \- Tên máy: _PDC_
 
@@ -64,7 +65,7 @@ Tại cửa sổ **New Virtual Machine Wizard**, chọn vào **Typical (recommen
 
 ![](/images/bao-mat-cai-dat-va-cau-hinh-mang-rieng-ao-vpn-tren-windows-server-2012-r2-image-1.png)
 
-Tại cửa sổ **Guest Operating System Installation** chọn vào **_I will install the openrating system later_**
+Tại cửa sổ **Guest Operating System Installation** chọn vào **_I will install the operating system later_**
 
 **_Next_** để tiếp tục.
 

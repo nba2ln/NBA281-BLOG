@@ -1,9 +1,11 @@
 ---
 // big=true dùng cho bài đầu tiên mỗi khối trên trang chủ, chiếm 2 ô để tạo điểm nhấn.
 // variant="book" dùng cho khối Ebooks, hiển thị dạng bìa sách dọc thay vì thẻ bài viết ngang.
+import { categoryByKey, categoryLabel } from '../data/site';
 const { post, big = false, variant = 'post' } = Astro.props;
 const { title, date, category, cover } = post.data;
-const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'short' });
+const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'short', year: 'numeric' });
+const catLabel = categoryLabel(category);
  
 // Thời gian đọc tính thật từ số từ trong bài (~200 từ/phút)
 const wordCount = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
@@ -16,7 +18,8 @@ const CATEGORY_STYLE: Record<string, { color: string; icon: string }> = {
   'nghien-cuu': { color: '#2fb08b', icon: '🔎' },
   'Ebooks': { color: '#f0a22f', icon: '▤' },
 };
-const style = CATEGORY_STYLE[category] || { color: '#2f8bf0', icon: '●' };
+const shared = categoryByKey(category);
+const style = shared ? { color: shared.color, icon: shared.icon } : (CATEGORY_STYLE[category] || { color: '#2f8bf0', icon: '●' });
  
 const monogram = (title.trim()[0] || '?').toUpperCase();
 let hash = 0;
@@ -40,7 +43,7 @@ const patternAngle = hash;
     ) : (
       <>
         <p class="meta">
-          <span class="tag">{category}</span>
+          <span class="tag">{catLabel}</span>
           <time>{dateStr}</time>
           <span class="read-time">⏱ {readMins} phút đọc</span>
         </p>

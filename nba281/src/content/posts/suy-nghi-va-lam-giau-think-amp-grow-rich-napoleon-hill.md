@@ -1,5 +1,5 @@
 ---
-title: "Suy nghĩ và làm giàu Think &amp; Grow Rich Napoleon Hill"
+title: "Suy nghĩ và làm giàu Think & Grow Rich Napoleon Hill"
 date: 2020-07-17
 category: "Ebooks"
 excerpt: "Mỗi chương cuốn sách này của tôi đều kể về cách kiếm tiền thành"

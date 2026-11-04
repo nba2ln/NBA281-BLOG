@@ -1,6 +1,18 @@
 ---
 import '../styles/global.css';
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/be-vietnam-pro/700.css';
+import '@fontsource/be-vietnam-pro/800.css';
+import '@fontsource-variable/jetbrains-mono';
+import { CATEGORIES, SITE_NAME, YOUTUBE_URL } from '../data/site';
+
 const { title = "NBA281 — Tech · Network · Security", description = "Ghi chép kỹ thuật thực tế về quản trị hệ thống, mạng máy tính và an ninh mạng." } = Astro.props;
+// Thêm tên blog vào tiêu đề tab (trừ khi tiêu đề đã có sẵn).
+const fullTitle = /NBA281/i.test(title) ? title : `${title} | ${SITE_NAME}`;
+const path = Astro.url.pathname;
+const isActive = (slug: string) => path.startsWith(`/chuyen-muc/${slug}`);
 ---
 <!doctype html>
 <html lang="vi" class="dark">
@@ -10,11 +22,8 @@ const { title = "NBA281 — Tech · Network · Security", description = "Ghi ch�
     <meta name="theme-color" content="#07111f" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark light" />
-    <title>{title}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <script is:inline>
+    <title>{fullTitle}</title>
+<script is:inline>
       try {
         const saved = localStorage.getItem('theme');
         if (saved === 'light') document.documentElement.classList.remove('dark');
@@ -44,11 +53,10 @@ const { title = "NBA281 — Tech · Network · Security", description = "Ghi ch�
         </a>
 
         <nav class="primary-nav" aria-label="Điều hướng chính">
-          <a href="/" class:list={{ active: Astro.url.pathname === '/' }}>Trang chủ</a>
-          <a href="/chuyen-muc/ceh/">Cybersecurity</a>
-          <a href="/chuyen-muc/sdn/">Network & SDN</a>
-          <a href="/chuyen-muc/legal-hacking/">Legal Hacking</a>
-          <a href="/chuyen-muc/ebooks/">Ebooks</a>
+          <a href="/" class:list={{ active: path === '/' }}>Trang chủ</a>
+          {CATEGORIES.map((c) => (
+            <a href={`/chuyen-muc/${c.slug}/`} class:list={{ active: isActive(c.slug) }}>{c.navLabel}</a>
+          ))}
         </nav>
         <div class="header-tools">
           <a class="header-search" href="/#site-search" aria-label="Tìm kiếm bài viết">⌕</a>
@@ -57,7 +65,9 @@ const { title = "NBA281 — Tech · Network · Security", description = "Ghi ch�
         </div>
       </div>
       <nav class="mobile-nav" aria-label="Điều hướng trên điện thoại">
-        <a href="/">Trang chủ</a><a href="/chuyen-muc/ceh/">Cybersecurity / CEH</a><a href="/chuyen-muc/sdn/">Network & SDN</a><a href="/chuyen-muc/legal-hacking/">Legal Hacking</a><a href="/chuyen-muc/nghien-cuu/">Nghiên cứu</a><a href="/chuyen-muc/ebooks/">Ebooks & tài liệu</a>
+        <a href="/">Trang chủ</a>
+        {CATEGORIES.map((c) => (<a href={`/chuyen-muc/${c.slug}/`}>{c.label}</a>))}
+        <a href="/bai-viet/">Tất cả bài viết</a>
       </nav>
     </header>
     <main id="main-content"><slot /></main>
@@ -74,7 +84,7 @@ const { title = "NBA281 — Tech · Network · Security", description = "Ghi ch�
           </div>
         </a>
         <p>Ghi chép kỹ thuật về hệ thống, mạng và bảo mật.</p>
-        <div class="footer-links"><a href="/">Trang chủ</a><a href="/chuyen-muc/ceh/">Bài viết</a><a href="https://www.youtube.com/@nba2819" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>
+        <div class="footer-links"><a href="/">Trang chủ</a><a href="/bai-viet/">Bài viết</a><a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>
       </div>
       <div class="footer-bottom"><span>© {new Date().getFullYear()} NBA281 Blog</span><span>Không ngừng học hỏi · Không ngừng tiến bộ</span></div>
     </footer>

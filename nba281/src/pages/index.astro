@@ -1,16 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import { CATEGORIES, GITHUB_URL, YOUTUBE_URL } from '../data/site';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const categories = [
-  { key: 'CEH', label: 'Cybersecurity', sub: 'Ethical hacking · Pentest', icon: '⌘', color: '#38bdf8' },
-  { key: 'SDN', label: 'Network & SDN', sub: 'Mạng máy tính · SDN', icon: '◈', color: '#a78bfa' },
-  { key: 'LEGAL-HACKING', label: 'Legal Hacking', sub: 'Lab · Thực hành', icon: '⚑', color: '#fb7185' },
-  { key: 'nghien-cuu', label: 'Nghiên cứu', sub: 'Bảo mật · Công nghệ', icon: '⌕', color: '#34d399' },
-  { key: 'Ebooks', label: 'Ebooks & tài liệu', sub: 'Sách · Tài liệu học tập', icon: '▤', color: '#fbbf24' },
-];
+const categories = CATEGORIES;
 const categoryCounts = categories.map(c => ({ ...c, count: posts.filter(p => p.data.category === c.key).length }));
 const featured = posts.slice(0, 6);
 const recent = posts.slice(0, 5);
@@ -50,7 +45,7 @@ const formatDate = (date: Date) => date.toLocaleDateString('vi-VN', { day: '2-di
       <div class="section-heading"><div><p class="section-kicker">BẮT ĐẦU TỪ ĐÂU?</p><h2>Khám phá theo chuyên mục</h2></div><span class="heading-note">Kiến thức được sắp xếp dễ tìm</span></div>
       <div class="category-grid">
         {categoryCounts.filter(c => c.count > 0).map(c => (
-          <a class="category-card" href={`/chuyen-muc/${c.key.toLowerCase()}/`} style={`--category-color:${c.color}`}>
+          <a class="category-card" href={`/chuyen-muc/${c.slug}/`} style={`--category-color:${c.color}`}>
             <span class="category-icon">{c.icon}</span><span class="category-title">{c.label}</span>
             <span class="category-sub">{c.sub}</span><span class="category-count">{c.count} bài viết <b>↗</b></span>
           </a>
@@ -82,13 +77,13 @@ const formatDate = (date: Date) => date.toLocaleDateString('vi-VN', { day: '2-di
             );
           })}
         </div>
-        <div class="all-posts-row"><a class="button-secondary" href="/chuyen-muc/ceh/">Khám phá kho bài viết <span>→</span></a></div>
+        <div class="all-posts-row"><a class="button-secondary" href="/bai-viet/">Khám phá kho bài viết <span>→</span></a></div>
       </div>
 
       <!-- SIDEBAR MỞ RỘNG VÀ BUNG YOUTUBE -->
       <aside class="home-sidebar">
         <section class="sidebar-panel search-panel">
-          <p class="panel-kicker">TÌM NHANH</p><h3>Tìm kiến thức bạn cần</h3>
+          <p class="panel-kicker">TÌM NHANH</p>
           <form id="site-search" class="search-form" role="search">
             <label class="sr-only" for="search-query">Từ khóa tìm kiếm</label>
             <input id="search-query" type="search" placeholder="VD: DNS, FortiGate, CEH..." />
@@ -106,34 +101,32 @@ const formatDate = (date: Date) => date.toLocaleDateString('vi-VN', { day: '2-di
           </ul>
         </section>
 
-        <!-- KHUNG YOUTUBE BUNG RỘNG TRỰC TIẾP TRONG SIDEBAR -->
+        <!-- KHUNG YOUTUBE: bấm vào ảnh bìa mới tải video (nhanh hơn, không bị đè chữ của YouTube) -->
         <section class="youtube-panel youtube-panel-expanded">
-          <div class="youtube-icon">▶</div>
-          <div>
-            <p class="panel-kicker">VIDEO & LAB THỰC TẾ</p>
-            <h3>Kênh YouTube NBA281</h3>
-            <p>Video hướng dẫn, thực hành và chia sẻ kiến thức quản trị hệ thống & mạng.</p>
-            
-            <div class="youtube-embed-wrapper">
-              <iframe 
-                src="https://www.youtube.com/embed/UI4MPyWaF0E" 
-                title="NBA281 YouTube Channel" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowfullscreen>
-              </iframe>
+          <div class="yt-head">
+            <div class="youtube-icon" aria-hidden="true">▶</div>
+            <div>
+              <p class="panel-kicker">VIDEO & LAB THỰC TẾ</p>
+              <h3>Kênh YouTube NBA281</h3>
             </div>
-
-            <a class="youtube-cta-btn" href="https://www.youtube.com/@nba2819" target="_blank" rel="noopener noreferrer">
-              Xem kênh YouTube ↗
-            </a>
           </div>
+          <p class="yt-desc">Video hướng dẫn, thực hành và chia sẻ kiến thức quản trị hệ thống & mạng.</p>
+
+          <div class="youtube-embed-wrapper" data-yt-id="UI4MPyWaF0E">
+            <button type="button" class="yt-facade" aria-label="Phát video giới thiệu kênh NBA281">
+              <img src="https://i.ytimg.com/vi/UI4MPyWaF0E/hqdefault.jpg" alt="" loading="lazy" />
+              <span class="yt-play" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <a class="youtube-cta-btn" href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">Xem kênh YouTube ↗</a>
         </section>
 
         <section class="sidebar-panel quick-links">
           <p class="panel-kicker">ĐIỂM ĐẾN NHANH</p>
           <a href="#chuyen-muc">▦ <span>Tất cả chuyên mục</span><b>→</b></a>
           <a href="#bai-viet">▤ <span>Bài viết mới nhất</span><b>→</b></a>
-          <a href="https://github.com/" target="_blank" rel="noopener noreferrer">⌘ <span>Mã nguồn & dự án</span><b>↗</b></a>
+          {GITHUB_URL && <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">⌘ <span>Mã nguồn & dự án</span><b>↗</b></a>}
         </section>
       </aside>
     </section>
@@ -174,6 +167,18 @@ const formatDate = (date: Date) => date.toLocaleDateString('vi-VN', { day: '2-di
       if (result) result.textContent = sample.result;
       if (comment) comment.textContent = sample.comment;
     }));
+
+    document.querySelectorAll('[data-yt-id]').forEach((box) => {
+      const btn = box.querySelector('.yt-facade');
+      btn?.addEventListener('click', () => {
+        const iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube.com/embed/' + box.dataset.ytId + '?autoplay=1&rel=0';
+        iframe.title = 'NBA281 YouTube';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        box.replaceChildren(iframe);
+      });
+    });
 
     const searchForm = document.getElementById('site-search');
     const searchInput = document.getElementById('search-query');

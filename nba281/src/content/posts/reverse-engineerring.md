@@ -1,5 +1,5 @@
 ---
-title: "REVERSE ENGINEERRING"
+title: "Reverse Engineering"
 date: 2020-06-18
 category: "CEH"
 excerpt: "- Base: EAX, EBX, ECX, EDX, ESI, EDI, EBP, ESP"

@@ -1,5 +1,6 @@
 ---
 title: Các Phòng để tập Hack trên Tryhackme
+slug: cac-phong-de-tap-hack-tren-tryhackme
 date: 2026-10-23T14:26:00.000+07:00
 category: CEH
 excerpt: Bạn muốn tham gia các phòng thử thách trên TryHackMe, nhưng không muốn

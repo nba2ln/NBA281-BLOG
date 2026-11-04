@@ -3,10 +3,11 @@ import Base from '../../../layouts/Base.astro';
 import PostCard from '../../../components/PostCard.astro';
 import Sidebar from '../../../components/Sidebar.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { CATEGORIES, categoryLabel } from '../../../data/site';
 import type { GetStaticPaths, Page } from 'astro';
 
 export const getStaticPaths = (async ({ paginate }) => {
-  const categories = ['CEH', 'LEGAL-HACKING', 'nghien-cuu', 'SDN', 'Ebooks'];
+  const categories = CATEGORIES.map((c) => c.key);
   const allPosts = await getCollection('posts', ({ data }) => !data.draft);
 
   return categories.flatMap((cat) => {
@@ -26,11 +27,11 @@ const { page, categoryName } = Astro.props as {
   categoryName: string;
 };
 ---
-<Base title={categoryName}>
+<Base title={categoryLabel(categoryName)}>
   <div class="wrap layout">
     <div class="main-col reveal">
       <p class="eyebrow">Chuyên mục · trang {page.currentPage}/{page.lastPage}</p>
-      <h1>{categoryName}</h1>
+      <h1>{categoryLabel(categoryName)}</h1>
       <div class="grid">
         {page.data.map((p, i) => <PostCard post={p} big={i === 0 && page.currentPage === 1} />)}
       </div>
@@ -38,11 +39,9 @@ const { page, categoryName } = Astro.props as {
 
       {page.lastPage > 1 && (
         <nav class="pager" aria-label="Phân trang">
-          <a
-            class:list={['pager-btn', { disabled: !page.url.prev }]}
-            href={page.url.prev || '#'}
-            aria-disabled={!page.url.prev}
-          >← Trước</a>
+          {page.url.prev
+            ? <a class="pager-btn" href={page.url.prev} rel="prev">← Trước</a>
+            : <span class="pager-btn disabled" aria-disabled="true">← Trước</span>}
 
           <span class="pager-pages">
             {Array.from({ length: page.lastPage }, (_, i) => i + 1).map((n) => (
@@ -54,11 +53,9 @@ const { page, categoryName } = Astro.props as {
             ))}
           </span>
 
-          <a
-            class:list={['pager-btn', { disabled: !page.url.next }]}
-            href={page.url.next || '#'}
-            aria-disabled={!page.url.next}
-          >Sau →</a>
+          {page.url.next
+            ? <a class="pager-btn" href={page.url.next} rel="next">Sau →</a>
+            : <span class="pager-btn disabled" aria-disabled="true">Sau →</span>}
         </nav>
       )}
     </div>

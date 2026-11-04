@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import { getCollection } from 'astro:content';
+import { CATEGORIES } from '../../data/site';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+// Gom bài theo năm (mới nhất trước)
+const byYear = new Map<number, typeof posts>();
+for (const p of posts) {
+  const y = p.data.date.getFullYear();
+  if (!byYear.has(y)) byYear.set(y, []);
+  byYear.get(y)!.push(p);
+}
+const years = [...byYear.entries()];
+---
+<Base title="Tất cả bài viết" description="Toàn bộ bài viết trong thư viện NBA281 Blog về hệ thống, mạng và bảo mật.">
+  <div class="wrap layout">
+    <div class="main-col">
+      <p class="eyebrow">Thư viện · {posts.length} bài viết</p>
+      <h1>Tất cả bài viết</h1>
+
+      <p class="cat-chips">
+        {CATEGORIES.map((c) => <a href={`/chuyen-muc/${c.slug}/`}>{c.label}</a>)}
+      </p>
+
+      {years.map(([year, items]) => (
+        <section class="year-block">
+          <h2 class="year-title">{year} <span>{items.length} bài</span></h2>
+          <div class="grid">
+            {items.map((p) => <PostCard post={p} />)}
+          </div>
+        </section>
+      ))}
+    </div>
+    <Sidebar />
+  </div>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 2.5rem;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+  }
+  .main-col { min-width: 0; }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+  h1 { margin-top: 0.2em; margin-bottom: 0.6em; }
+  .cat-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 2rem; }
+  .cat-chips a {
+    font-size: 0.82rem;
+    padding: 0.35em 0.9em;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--text);
+    background: var(--surface);
+  }
+  .cat-chips a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+  .year-block { margin-bottom: 2.5rem; }
+  .year-title {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin: 0 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .year-title span { font-size: 0.78rem; margin-left: 0.5rem; opacity: 0.8; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+</style>

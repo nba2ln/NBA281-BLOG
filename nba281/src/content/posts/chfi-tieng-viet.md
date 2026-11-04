@@ -1,5 +1,5 @@
 ---
-title: "CHFI_Tieng_Viet"
+title: "CHFI Tiếng Việt"
 date: 2021-03-16
 category: "CEH"
 excerpt: "NGHIỆP VỤ ĐIỀU TRA MÁY TÍNH VÀ"
