@@ -2,11 +2,11 @@
 title: Các Phòng để tập Hack trên Tryhackme
 slug: cac-phong-de-tap-hack-tren-tryhackme
 date: 2026-10-23T14:26:00.000+07:00
-category: "nghien-cuu"
+category: nghien-cuu
 excerpt: Bạn muốn tham gia các phòng thử thách trên TryHackMe, nhưng không muốn
   trả tiền để đăng ký bản pro. Điều này có nghĩa là bạn sẽ không có quyền truy
   cập vào lộ trình, giúp bạn từ một cậu trẻ không biết gì thành một chuyên gia
-  an ninh mạng.
+  an ninh mạng...
 cover: /images/picture1.jpg
 draft: false
 ---
