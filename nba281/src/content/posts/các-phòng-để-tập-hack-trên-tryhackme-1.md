@@ -12,9 +12,7 @@ draft: false
 ---
 Mục lục bài viết
 
-1.     [Giới thiệu các thử tháchcó trong bài](https://anonyviet.com/cac-phong-de-tap-hack-tren-tryhackme/#ftoc-gioi-thieu-cac-thu-thach-co-trong-bai)
-
-
+1.     Giới thiệu các thử tháchcó trong bài
 
 
 
