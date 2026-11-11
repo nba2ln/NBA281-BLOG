@@ -3,20 +3,20 @@ import Base from '../../../layouts/Base.astro';
 import PostCard from '../../../components/PostCard.astro';
 import Sidebar from '../../../components/Sidebar.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { CATEGORIES, categoryLabel } from '../../../data/site';
+import { CATEGORIES, categoryByKey, categoryLabel } from '../../../data/site';
 import type { GetStaticPaths, Page } from 'astro';
 
 export const getStaticPaths = (async ({ paginate }) => {
-  const categories = CATEGORIES.map((c) => c.key);
   const allPosts = await getCollection('posts', ({ data }) => !data.draft);
 
-  return categories.flatMap((cat) => {
+  // Dùng đúng `slug` khai báo trong data/site.ts để URL luôn khớp với menu và trang chủ.
+  return CATEGORIES.flatMap((cat) => {
     const posts = allPosts
-      .filter((p) => p.data.category === cat)
+      .filter((p) => p.data.category === cat.key)
       .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
     return paginate(posts, {
-      params: { category: cat.toLowerCase() },
-      props: { categoryName: cat },
+      params: { category: cat.slug },
+      props: { categoryName: cat.key },
       pageSize: 9,
     });
   });
@@ -26,8 +26,13 @@ const { page, categoryName } = Astro.props as {
   page: Page<CollectionEntry<'posts'>>;
   categoryName: string;
 };
+const info = categoryByKey(categoryName);
+const slug = info?.slug ?? categoryName.toLowerCase();
+// Mỗi trang phân trang có tiêu đề và mô tả riêng để không bị trùng nhau trên Google.
+const pageTitle = categoryLabel(categoryName) + (page.currentPage > 1 ? ` — Trang ${page.currentPage}` : '');
+const description = `${categoryLabel(categoryName)}${info ? ' — ' + info.sub : ''}. ${page.total} bài viết${page.currentPage > 1 ? `, trang ${page.currentPage}/${page.lastPage}` : ''}.`;
 ---
-<Base title={categoryLabel(categoryName)}>
+<Base title={pageTitle} description={description}>
   <div class="wrap layout">
     <div class="main-col reveal">
       <p class="eyebrow">Chuyên mục · trang {page.currentPage}/{page.lastPage}</p>
@@ -46,9 +51,9 @@ const { page, categoryName } = Astro.props as {
           <span class="pager-pages">
             {Array.from({ length: page.lastPage }, (_, i) => i + 1).map((n) => (
               n === page.currentPage ? (
-                <span class="pager-num current">{n}</span>
+                <span class="pager-num current" aria-current="page">{n}</span>
               ) : (
-                <a class="pager-num" href={n === 1 ? `/chuyen-muc/${categoryName.toLowerCase()}/` : `/chuyen-muc/${categoryName.toLowerCase()}/${n}/`}>{n}</a>
+                <a class="pager-num" href={n === 1 ? `/chuyen-muc/${slug}/` : `/chuyen-muc/${slug}/${n}/`}>{n}</a>
               )
             ))}
           </span>

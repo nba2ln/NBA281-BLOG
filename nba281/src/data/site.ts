@@ -25,7 +25,7 @@ export const CATEGORIES: CategoryInfo[] = [
   { key: 'SDN', slug: 'sdn', label: 'Network & SDN', navLabel: 'Network & SDN', sub: 'Mạng máy tính · SDN', icon: '◈', color: '#a78bfa' },
   { key: 'he-thong', slug: 'he-thong', label: 'Quản trị hệ thống', navLabel: 'Hệ thống', sub: 'Windows · Cisco · MCSA', icon: '⚙', color: '#f97316' },
   { key: 'LEGAL-HACKING', slug: 'legal-hacking', label: 'Legal Hacking', navLabel: 'Legal Hacking', sub: 'Lab · Thực hành', icon: '⚑', color: '#fb7185' },
-  { key: 'nghien-cuu', slug: 'nghien-cuu', label: 'Nghiên cứu', navLabel: 'Nghiên cứu', sub: 'Bảo mật · Công nghệ', icon: '⌕', color: '#34d399' },
+  { key: 'nghien-cuu', slug: 'nghien-cuu', label: 'Nghiên cứu', navLabel: 'Nghiên cứu', sub: 'Bảo mật · Công nghệ', icon: '◎', color: '#34d399' },
   { key: 'Ebooks', slug: 'ebooks', label: 'Ebooks & tài liệu', navLabel: 'Ebooks', sub: 'Sách · Tài liệu học tập', icon: '▤', color: '#fbbf24' },
 ];
 

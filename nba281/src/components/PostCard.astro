@@ -2,7 +2,8 @@
 // big=true dùng cho bài đầu tiên mỗi khối trên trang chủ, chiếm 2 ô để tạo điểm nhấn.
 // variant="book" dùng cho khối Ebooks, hiển thị dạng bìa sách dọc thay vì thẻ bài viết ngang.
 import { categoryByKey, categoryLabel } from '../data/site';
-const { post, big = false, variant = 'post' } = Astro.props;
+// as: thẻ tiêu đề (mặc định h2; ở khối "Bài viết liên quan" nên truyền "h3" để đúng thứ bậc).
+const { post, big = false, variant = 'post', as: Heading = 'h2' } = Astro.props;
 const { title, date, category, cover } = post.data;
 const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'short', year: 'numeric' });
 const catLabel = categoryLabel(category);
@@ -11,15 +12,8 @@ const catLabel = categoryLabel(category);
 const wordCount = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
 const readMins = Math.max(1, Math.round(wordCount / 200));
  
-const CATEGORY_STYLE: Record<string, { color: string; icon: string }> = {
-  'CEH': { color: '#2f8bf0', icon: '🛡' },
-  'LEGAL-HACKING': { color: '#e0574f', icon: '⚑' },
-  'SDN': { color: '#8a5cf5', icon: '◈' },
-  'nghien-cuu': { color: '#2fb08b', icon: '🔎' },
-  'Ebooks': { color: '#f0a22f', icon: '▤' },
-};
 const shared = categoryByKey(category);
-const style = shared ? { color: shared.color, icon: shared.icon } : (CATEGORY_STYLE[category] || { color: '#2f8bf0', icon: '●' });
+const style = shared ? { color: shared.color, icon: shared.icon } : { color: '#2f8bf0', icon: '●' };
  
 const monogram = (title.trim()[0] || '?').toUpperCase();
 let hash = 0;
@@ -27,7 +21,7 @@ for (const ch of post.slug) hash = (hash * 31 + ch.charCodeAt(0)) % 360;
 const patternAngle = hash;
 ---
 <article class="card" class:list={[{ big, book: variant === 'book' }]} style={`--cat-color:${style.color}`}>
-  <a href={`/bai-viet/${post.slug}/`} class="cover">
+  <a href={`/bai-viet/${post.slug}/`} class="cover" aria-hidden="true" tabindex="-1">
     {cover ? (
       <img src={cover} alt="" loading="lazy" />
     ) : (
@@ -39,15 +33,15 @@ const patternAngle = hash;
   </a>
   <div class="body">
     {variant === 'book' ? (
-      <h2><a href={`/bai-viet/${post.slug}/`}>{title}</a></h2>
+      <Heading class="card-title"><a href={`/bai-viet/${post.slug}/`}>{title}</a></Heading>
     ) : (
       <>
         <p class="meta">
           <span class="tag">{catLabel}</span>
-          <time>{dateStr}</time>
+          <time datetime={date.toISOString()}>{dateStr}</time>
           <span class="read-time">⏱ {readMins} phút đọc</span>
         </p>
-        <h2><a href={`/bai-viet/${post.slug}/`}>{title}</a></h2>
+        <Heading class="card-title"><a href={`/bai-viet/${post.slug}/`}>{title}</a></Heading>
       </>
     )}
   </div>
@@ -74,7 +68,7 @@ const patternAngle = hash;
   .card.big { grid-column: span 2; grid-row: span 2; }
   .card.big .cover img,
   .card.big .no-cover { aspect-ratio: 16/10; }
-  .card.big h2 { font-size: 1.25rem; -webkit-line-clamp: 3; }
+  .card.big .card-title { font-size: 1.25rem; -webkit-line-clamp: 3; }
   
   .cover { display: block; overflow: hidden; }
   .cover img {
@@ -148,7 +142,7 @@ const patternAngle = hash;
     font-family: var(--font-mono);
   }
   
-  h2 {
+  .card-title {
     font-size: 0.95rem;
     margin: 0;
     line-height: 1.4;
@@ -157,13 +151,13 @@ const patternAngle = hash;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  h2 a { color: var(--text); }
-  h2 a:hover { color: var(--accent); text-decoration: none; }
+  .card-title a { color: var(--text); }
+  .card-title a:hover { color: var(--accent); text-decoration: none; }
   
   @media (max-width: 480px) {
     .card.big { grid-column: span 2; grid-row: span 1; }
     .card.big .cover img, .card.big .no-cover { aspect-ratio: 4/3; }
-    .card.big h2 { font-size: 1rem; -webkit-line-clamp: 2; }
+    .card.big .card-title { font-size: 1rem; -webkit-line-clamp: 2; }
   }
  
   .card.book { border-top: none; }
@@ -172,5 +166,11 @@ const patternAngle = hash;
   .card.book .no-cover-mono { font-size: 3.5rem; }
   .card.book .no-cover-icon { font-size: 1.4rem; }
   .card.book .body { padding: 0.7rem 0.8rem 0.9rem; }
-  .card.book h2 { font-size: 0.82rem; text-align: center; -webkit-line-clamp: 2; }
+  .card.book .card-title { font-size: 0.82rem; text-align: center; -webkit-line-clamp: 2; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card, .cover img { transition: none; }
+    .card:hover { transform: none; }
+    .card:hover .cover img { transform: none; }
+  }
 </style>

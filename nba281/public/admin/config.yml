@@ -2,8 +2,12 @@ backend:
   name: github
   repo: nba2ln/NBA281-BLOG
   branch: main
+  # Site chạy trên Cloudflare (workers.dev) nên cần OAuth proxy riêng thay cho Netlify.
+  # Bỏ comment và điền địa chỉ proxy của bạn:
+  # base_url: https://TEN-OAUTH-PROXY.workers.dev
+  # auth_endpoint: auth
 
-# Bật soạn thảo trực tiếp trên trình duyệt (không cần cài gì thêm)
+# Chỉ có tác dụng khi mở /admin ở localhost (chạy cùng `npx decap-server`)
 local_backend: true
 
 media_folder: "nba281/public/images"
@@ -22,9 +26,12 @@ collections:
       - label: "Chuyên mục"
         name: "category"
         widget: "select"
-        options: ["CEH", "LEGAL-HACKING", "nghien-cuu", "SDN", "Ebooks"]
+        options: ["CEH", "LEGAL-HACKING", "nghien-cuu", "SDN", "Ebooks", "he-thong"]
       - { label: "Đoạn trích (hiện ở danh sách)", name: "excerpt", widget: "text", required: false }
       - { label: "Ảnh bìa", name: "cover", widget: "image", required: false }
+      - { label: "Mô tả ảnh bìa (alt)", name: "coverAlt", widget: "string", required: false }
+      - { label: "Ngày cập nhật", name: "updated", widget: "datetime", required: false }
+      - { label: "Bài lưu trữ (nội dung đã cũ)", name: "archived", widget: "boolean", default: false }
       - label: "Tệp đính kèm (PDF, PPTX, ZIP...)"
         name: "attachment"
         widget: "file"

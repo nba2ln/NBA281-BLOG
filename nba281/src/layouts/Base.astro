@@ -8,11 +8,14 @@ import '@fontsource/be-vietnam-pro/800.css';
 import '@fontsource-variable/jetbrains-mono';
 import { CATEGORIES, SITE_NAME, YOUTUBE_URL } from '../data/site';
 
-const { title = "NBA281 — Tech · Network · Security", description = "Ghi chép kỹ thuật thực tế về quản trị hệ thống, mạng máy tính và an ninh mạng." } = Astro.props;
+const { title = "NBA281 — Tech · Network · Security", description = "Ghi chép kỹ thuật thực tế về quản trị hệ thống, mạng máy tính và an ninh mạng.", image, type = 'website' } = Astro.props;
 // Thêm tên blog vào tiêu đề tab (trừ khi tiêu đề đã có sẵn).
 const fullTitle = /NBA281/i.test(title) ? title : `${title} | ${SITE_NAME}`;
 const path = Astro.url.pathname;
 const isActive = (slug: string) => path.startsWith(`/chuyen-muc/${slug}`);
+// Canonical và ảnh chia sẻ cần địa chỉ tuyệt đối, nên chỉ xuất ra khi đã khai báo `site` trong astro.config.
+const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
+const ogImage = image && Astro.site ? new URL(image, Astro.site).href : undefined;
 ---
 <!doctype html>
 <html lang="vi" class="dark">
@@ -23,6 +26,15 @@ const isActive = (slug: string) => path.startsWith(`/chuyen-muc/${slug}`);
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark light" />
     <title>{fullTitle}</title>
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
 <script is:inline>
       try {
         const saved = localStorage.getItem('theme');
@@ -88,5 +100,11 @@ const isActive = (slug: string) => path.startsWith(`/chuyen-muc/${slug}`);
       </div>
       <div class="footer-bottom"><span>© {new Date().getFullYear()} NBA281 Blog</span><span>Không ngừng học hỏi · Không ngừng tiến bộ</span></div>
     </footer>
+    <script is:inline>
+      (function () {
+        var b = document.querySelector('[data-theme-toggle]');
+        if (b) b.textContent = document.documentElement.classList.contains('dark') ? '☼' : '☾';
+      })();
+    </script>
   </body>
 </html>

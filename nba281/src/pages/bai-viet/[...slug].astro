@@ -15,8 +15,12 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content, headings } = await post.render();
-const { title, date, category, cover, excerpt, attachment, attachmentLabel } = post.data;
+const { title, date, updated, archived, category, cover, coverAlt, excerpt, attachment, attachmentLabel } = post.data;
 const dateStr = date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
+const updatedStr = updated ? updated.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
+// Mô tả cho SEO/chia sẻ: ưu tiên excerpt, nếu thiếu thì lấy đoạn đầu của nội dung.
+const plainBody = (post.body || '').replace(/[#>*`_\-\[\]()!]/g, ' ').replace(/\s+/g, ' ').trim();
+const description = excerpt || (plainBody.length > 155 ? plainBody.slice(0, 155).trimEnd() + '…' : plainBody) || undefined;
 // Thêm dòng kiểm tra định dạng file PDF này:
 const isPdf = attachment && attachment.toLowerCase().endsWith('.pdf');
 
@@ -28,23 +32,25 @@ const related = (await getCollection('posts', ({ data, slug }) =>
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
 
-const pageUrl = Astro.url.href;
+// Khi đã khai báo `site` trong astro.config thì dùng địa chỉ thật; nếu chưa, script bên dưới sẽ lấy địa chỉ trình duyệt khi người dùng bấm.
+const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.href;
 ---
-<Base title={title} description={excerpt}>
+<Base title={title} description={description} image={cover} type="article">
   <div id="reading-progress" class="reading-progress"></div>
 
   <div class="wrap layout">
     
-    <main class="main-col">
+    <div class="main-col">
       <div class="post-header-block">
         <p class="eyebrow">Chuyên mục · {categoryLabel(category)}</p>
         <h1>{title}</h1>
-        <p class="post-meta-line"><time>{dateStr}</time></p>
+        <p class="post-meta-line"><time datetime={date.toISOString()}>{dateStr}</time>{updatedStr && <span> · Cập nhật {updatedStr}</span>}</p>
+        {archived && <p class="archive-note" role="note">Bài viết này đã lâu, nội dung hoặc phiên bản phần mềm có thể không còn phù hợp. Hãy đối chiếu với tài liệu mới nhất trước khi áp dụng.</p>}
       </div>
 
       {cover && (
         <div class="hero-image-wrap">
-          <img src={cover} alt={title} />
+          <img src={cover} alt={coverAlt || title} />
         </div>
       )}
 
@@ -93,8 +99,8 @@ const pageUrl = Astro.url.href;
 
         <div class="share">
           <span class="share-label">Chia sẻ bài viết</span>
-          <a class="share-btn" target="_blank" rel="noopener" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`}>Facebook</a>
-          <a class="share-btn" target="_blank" rel="noopener" href={`https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(title)}`}>Telegram</a>
+          <a class="share-btn" data-share="facebook" target="_blank" rel="noopener" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`}>Facebook</a>
+          <a class="share-btn" data-share="telegram" target="_blank" rel="noopener" href={`https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(title)}`}>Telegram</a>
           <button class="share-btn" type="button" id="copy-link-btn" data-url={pageUrl}>Sao chép link</button>
         </div>
 
@@ -105,11 +111,11 @@ const pageUrl = Astro.url.href;
         <section class="related">
           <h2>Bài viết liên quan</h2>
           <div class="grid">
-            {related.map((p) => <PostCard post={p} />)}
+            {related.map((p) => <PostCard post={p} as="h3" />)}
           </div>
         </section>
       )}
-    </main>
+    </div>
 
     <Sidebar />
 
@@ -137,17 +143,31 @@ const pageUrl = Astro.url.href;
     btn.dataset.inited = '1';
     btn.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(btn.dataset.url || location.href);
+        await navigator.clipboard.writeText(location.href);
         const original = btn.textContent;
         btn.textContent = 'Đã sao chép!';
         setTimeout(() => { btn.textContent = original; }, 1800);
-      } catch {}
+      } catch {
+        btn.textContent = 'Không sao chép được';
+        setTimeout(() => { btn.textContent = 'Sao chép link'; }, 1800);
+      }
+    });
+  }
+
+  // Lấy địa chỉ thật từ trình duyệt để link chia sẻ không bao giờ trỏ về localhost.
+  function initShareLinks() {
+    const url = encodeURIComponent(location.href);
+    const heading = document.querySelector('h1')?.textContent?.trim() || document.title;
+    document.querySelectorAll<HTMLAnchorElement>('[data-share]').forEach((a) => {
+      if (a.dataset.share === 'facebook') a.href = 'https://www.facebook.com/sharer/sharer.php?u=' + url;
+      if (a.dataset.share === 'telegram') a.href = 'https://t.me/share/url?url=' + url + '&text=' + encodeURIComponent(heading);
     });
   }
 
   initReadingProgress();
   initCopyLink();
-  document.addEventListener('astro:page-load', () => { initReadingProgress(); initCopyLink(); });
+  initShareLinks();
+  document.addEventListener('astro:page-load', () => { initReadingProgress(); initCopyLink(); initShareLinks(); });
 </script>
 
 <style>
@@ -184,6 +204,17 @@ const pageUrl = Astro.url.href;
     font-size: 0.82rem;
     color: var(--text-muted);
     margin: 0;
+  }
+
+  .archive-note {
+    margin: 1rem 0 0;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--line);
+    border-left: 3px solid #f97316;
+    border-radius: 8px;
+    background: var(--surface-raised);
+    font-size: 0.88rem;
+    color: var(--text-muted);
   }
 
   .hero-image-wrap {

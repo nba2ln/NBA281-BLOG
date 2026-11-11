@@ -8,13 +8,26 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft))
 const categories = CATEGORIES;
 const categoryCounts = categories.map(c => ({ ...c, count: posts.filter(p => p.data.category === c.key).length }));
 const featured = posts.slice(0, 6);
-const recent = posts.slice(0, 5);
+const more = posts.slice(featured.length, featured.length + 5);
 const categoryLabel = (key: string) => categories.find(c => c.key === key)?.label || key;
-const excerptFor = (post: typeof posts[number]) => post.data.excerpt || post.body.replace(/[#>*`_\-\[\]()!]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 145);
+const excerptFor = (post: typeof posts[number]) => {
+  if (post.data.excerpt) return post.data.excerpt;
+  const plain = post.body.replace(/[#>*`_\-\[\]()!]/g, ' ').replace(/\s+/g, ' ').trim();
+  return plain.length > 145 ? plain.slice(0, 145).trimEnd() + '…' : plain;
+};
 const formatDate = (date: Date) => date.toLocaleDateString('vi-VN', { day: '2-digit', month: 'short', year: 'numeric' });
+const searchIndex = posts.map(post => ({
+  t: post.data.title,
+  u: `/bai-viet/${post.slug}/`,
+  c: categoryLabel(post.data.category),
+  i: categories.find(c => c.key === post.data.category)?.icon || '⌘',
+  d: formatDate(post.data.date),
+  x: `${post.data.title} ${categoryLabel(post.data.category)} ${post.data.category} ${excerptFor(post)}`,
+}));
+const searchJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
 ---
 <Base title="NBA281 Blog — Tech · Network · Security">
-  <main class="home-shell">
+  <div class="home-shell">
     <section class="hero-panel">
       <div class="hero-grid">
         <div class="hero-copy">
@@ -62,13 +75,13 @@ const formatDate = (date: Date) => date.toLocaleDateString('vi-VN', { day: '2-di
             const words = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
             const readMins = Math.max(1, Math.round(words / 200));
             return (
-              <article class:list={['post-card', { 'post-card-featured': index === 0 || index === featured.length - 1 }]} data-search={`${post.data.title} ${post.data.category} ${post.data.excerpt || ''}`.toLowerCase()} style={`--category-color:${category?.color || '#38bdf8'}`}>
+              <article class:list={['post-card', { 'post-card-featured': index === 0 || index === featured.length - 1 }]} style={`--category-color:${category?.color || '#38bdf8'}`}>
                 <a class="post-cover" href={`/bai-viet/${post.slug}/`} aria-label={`Đọc bài ${post.data.title}`}>
-                  {post.data.cover ? <img src={post.data.cover} alt="" loading={index < 2 ? 'eager' : 'lazy'} /> : <span class="cover-fallback"><b>{category?.icon || '⌘'}</b><i>{post.data.category.toUpperCase()}</i></span>}
+                  {post.data.cover ? <img src={post.data.cover} alt={post.data.coverAlt ?? ''} loading={index < 2 ? 'eager' : 'lazy'} /> : <span class="cover-fallback"><b>{category?.icon || '⌘'}</b><i>{post.data.category.toUpperCase()}</i></span>}
                   <span class="cover-arrow">↗</span>
                 </a>
                 <div class="post-body">
-                  <div class="post-meta"><span class="post-tag">{categoryLabel(post.data.category)}</span><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time></div>
+                  <div class="post-meta"><span class="post-tag">{categoryLabel(post.data.category)}</span>{post.data.archived && <span class="post-tag">Lưu trữ</span>}<time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time></div>
                   <h3><a href={`/bai-viet/${post.slug}/`}>{post.data.title}</a></h3>
                   <p class="post-excerpt">{excerptFor(post)}</p>
                   <div class="post-footer"><span>◷ {readMins} phút đọc</span><a href={`/bai-viet/${post.slug}/`}>Đọc bài <b>→</b></a></div>
@@ -89,13 +102,15 @@ const formatDate = (date: Date) => date.toLocaleDateString('vi-VN', { day: '2-di
             <input id="search-query" type="search" placeholder="VD: DNS, FortiGate, CEH..." />
             <button aria-label="Tìm kiếm" type="submit">⌕</button>
           </form>
-          <p id="search-status" class="search-status" aria-live="polite">Tìm trong các bài viết mới nhất.</p>
+          <p id="search-status" class="search-status" aria-live="polite">Tìm trong toàn bộ {posts.length} bài viết.</p>
+          <ul id="search-results" class="recent-list"></ul>
+          <script is:inline type="application/json" id="search-index" set:html={searchJson}></script>
         </section>
 
         <section class="sidebar-panel">
-          <div class="panel-heading"><div><p class="panel-kicker">ĐỌC TIẾP</p><h3>Bài mới trong thư viện</h3></div></div>
+          <div class="panel-heading"><div><p class="panel-kicker">ĐỌC TIẾP</p><h3>Bài viết trước đó</h3></div></div>
           <ul class="recent-list">
-            {recent.map(post => (
+            {more.map(post => (
               <li><a class="recent-icon" href={`/bai-viet/${post.slug}/`}>{(categories.find(c => c.key === post.data.category)?.icon) || '⌘'}</a><div><a class="recent-title" href={`/bai-viet/${post.slug}/`}>{post.data.title}</a><time>{formatDate(post.data.date)}</time></div></li>
             ))}
           </ul>
@@ -149,7 +164,7 @@ const formatDate = (date: Date) => date.toLocaleDateString('vi-VN', { day: '2-di
     </section>
 
     <section class="closing-banner"><div><p class="section-kicker">NBA281 · KNOWLEDGE BASE</p><h2>Học liên tục. Thực hành có trách nhiệm.</h2><p>Mỗi ghi chép là một bước tiến trong hành trình làm chủ công nghệ.</p></div><a class="button-primary" href="#bai-viet">Bắt đầu đọc <span>↑</span></a></section>
-  </main>
+  </div>
   <script is:inline>
     const labExamples = {
       network: { command: 'ping -c 4 192.168.1.1', result: 'PING 192.168.1.1 (192.168.1.1): 56 data bytes\n64 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=1.2 ms\n64 bytes from 192.168.1.1: icmp_seq=2 ttl=64 time=1.0 ms\n--- ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss', comment: '# Kiểm tra kết nối trong mạng lab của bạn' },
@@ -183,23 +198,38 @@ const formatDate = (date: Date) => date.toLocaleDateString('vi-VN', { day: '2-di
     const searchForm = document.getElementById('site-search');
     const searchInput = document.getElementById('search-query');
     const searchStatus = document.getElementById('search-status');
-    searchForm?.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const query = (searchInput?.value || '').trim().toLocaleLowerCase('vi');
-      const cards = Array.from(document.querySelectorAll('#post-grid .post-card'));
-      let visible = 0;
-      cards.forEach((card) => {
-        const match = !query || (card.getAttribute('data-search') || '').toLocaleLowerCase('vi').includes(query);
-        card.hidden = !match;
-        if (match) visible++;
+    const searchResults = document.getElementById('search-results');
+    let searchIndex = [];
+    try { searchIndex = JSON.parse(document.getElementById('search-index')?.textContent || '[]'); } catch (e) { searchIndex = []; }
+    const normalize = (text) => text.toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+    const idleMessage = 'Tìm trong toàn bộ ' + searchIndex.length + ' bài viết.';
+    const runSearch = () => {
+      const query = normalize((searchInput?.value || '').trim());
+      searchResults?.replaceChildren();
+      if (!query) { if (searchStatus) searchStatus.textContent = idleMessage; return; }
+      const terms = query.split(/\s+/);
+      const hits = searchIndex.filter((p) => { const hay = normalize(p.x); return terms.every((t) => hay.includes(t)); });
+      hits.slice(0, 8).forEach((p) => {
+        const li = document.createElement('li');
+        const icon = document.createElement('a');
+        icon.className = 'recent-icon'; icon.href = p.u; icon.textContent = p.i; icon.tabIndex = -1; icon.setAttribute('aria-hidden', 'true');
+        const box = document.createElement('div');
+        const title = document.createElement('a');
+        title.className = 'recent-title'; title.href = p.u; title.textContent = p.t;
+        const meta = document.createElement('time');
+        meta.textContent = p.c + ' · ' + p.d;
+        box.append(title, meta);
+        li.append(icon, box);
+        searchResults?.append(li);
       });
-      if (searchStatus) searchStatus.textContent = query ? `Tìm thấy ${visible} bài phù hợp trong 6 bài viết mới nhất đang hiển thị.` : 'Đang hiển thị các bài viết mới nhất.';
-    });
-    searchInput?.addEventListener('input', () => {
-      if (!searchInput.value.trim()) {
-        document.querySelectorAll('#post-grid .post-card').forEach((card) => card.hidden = false);
-        if (searchStatus) searchStatus.textContent = 'Tìm trong các bài viết mới nhất.';
+      if (searchStatus) {
+        searchStatus.textContent = hits.length === 0
+          ? 'Không tìm thấy bài phù hợp.'
+          : 'Tìm thấy ' + hits.length + ' bài phù hợp' + (hits.length > 8 ? ' (hiển thị 8 bài đầu).' : '.');
       }
-    });
+    };
+    searchForm?.addEventListener('submit', (event) => { event.preventDefault(); runSearch(); });
+    searchInput?.addEventListener('input', runSearch);
+    if (location.hash === '#site-search') searchInput?.focus();
   </script>
 </Base>
