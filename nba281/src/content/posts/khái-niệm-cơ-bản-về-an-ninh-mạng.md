@@ -12,7 +12,7 @@ excerpt: >-
 cover: /images/untitled.png
 updated: 2026-11-23T08:59:00.000+07:00
 archived: false
-attachment: /files/an-toan-thong-tin.pptx
+attachment: ""
 attachmentLabel: Tải tệp đính kèm
 draft: false
 ---
