@@ -34,7 +34,12 @@ collections:
         widget: "select"
         options: ["CEH", "LEGAL-HACKING", "nghien-cuu", "SDN", "Ebooks", "he-thong"]
       - { label: "Đoạn trích (hiện ở danh sách)", name: "excerpt", widget: "text", required: false }
-      - { label: "Ảnh bìa", name: "cover", widget: "image", required: false }
+      - label: "Ảnh bìa"
+        name: "cover"
+        widget: "image"
+        required: false
+        media_folder: "../../../public/images"
+        public_folder: "/images"
       - { label: "Mô tả ảnh bìa (alt)", name: "coverAlt", widget: "string", required: false }
       - { label: "Ngày cập nhật", name: "updated", widget: "datetime", required: false }
       - { label: "Bài lưu trữ (nội dung đã cũ)", name: "archived", widget: "boolean", default: false }
