@@ -7,7 +7,7 @@ excerpt: Bạn muốn tham gia các phòng thử thách trên TryHackMe, nhưng 
   trả tiền để đăng ký bản pro. Điều này có nghĩa là bạn sẽ không có quyền truy
   cập vào lộ trình, giúp bạn từ một cậu trẻ không biết gì thành một chuyên gia
   an ninh mạng...
-cover: /images/picture1.jpg
+cover: /images/try-hack-my.png
 draft: false
 ---
 Mục lục bài viết
