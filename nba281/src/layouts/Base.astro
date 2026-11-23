@@ -1,11 +1,14 @@
 ---
 import '../styles/global.css';
 import '@fontsource/be-vietnam-pro/400.css';
-import '@fontsource/be-vietnam-pro/500.css';
 import '@fontsource/be-vietnam-pro/600.css';
 import '@fontsource/be-vietnam-pro/700.css';
-import '@fontsource/be-vietnam-pro/800.css';
 import '@fontsource-variable/jetbrains-mono';
+// Đường dẫn file font cần tải sớm (chữ ở khối hero: độ đậm 400 và 700, gồm bộ ký tự tiếng Việt + Latin).
+import latin400 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff2?url';
+import viet400 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2?url';
+import latin700 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-700-normal.woff2?url';
+import viet700 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-700-normal.woff2?url';
 import { CATEGORIES, SITE_NAME, YOUTUBE_URL } from '../data/site';
 
 const { title = "NBA281 — Tech · Network · Security", description = "Ghi chép kỹ thuật thực tế về quản trị hệ thống, mạng máy tính và an ninh mạng.", image, type = 'website' } = Astro.props;
@@ -26,6 +29,10 @@ const ogImage = image && Astro.site ? new URL(image, Astro.site).href : undefine
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark light" />
     <title>{fullTitle}</title>
+    <link rel="preload" as="font" type="font/woff2" href={viet700} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={latin700} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={viet400} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={latin400} crossorigin />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content="vi_VN" />

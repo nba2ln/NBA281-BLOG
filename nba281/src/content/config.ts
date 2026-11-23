@@ -13,6 +13,11 @@ const posts = defineCollection({
     archived: z.boolean().default(false),
     attachment: z.string().optional(),
     attachmentLabel: z.string().optional(),
+    // Nhiều tệp đính kèm (vd: một file PPTX và một file PDF cho cùng một bài).
+    attachments: z.array(z.object({
+      file: z.string(),
+      label: z.string().optional(),
+    })).optional(),
     draft: z.boolean().default(false),
   }),
 });

@@ -10,6 +10,12 @@ backend:
 # Chỉ có tác dụng khi mở /admin ở localhost (chạy cùng `npx decap-server`)
 local_backend: true
 
+# Tên file bài viết luôn là chữ không dấu (vd: "Khái niệm" -> khai-niem), tránh lỗi 404 khi đường dẫn có chữ có dấu.
+slug:
+  encoding: "ascii"
+  clean_accents: true
+  sanitize_replacement: "-"
+
 media_folder: "nba281/public/images"
 public_folder: "/images"
 
@@ -40,5 +46,18 @@ collections:
         public_folder: "/files"
         hint: "Tải lên file bất kỳ (PDF, PPTX, DOCX, ZIP...). Nên giữ dưới 25MB."
       - { label: "Tên hiện trên nút tải (vd: Tải slide PPTX)", name: "attachmentLabel", widget: "string", required: false, default: "Tải tệp đính kèm" }
+      - label: "Nhiều tệp đính kèm (vd: PPTX + PDF)"
+        name: "attachments"
+        widget: "list"
+        required: false
+        summary: "{{fields.label}}"
+        hint: "Bấm Add để thêm từng tệp. Tệp PDF sẽ hiện khung xem trước, các tệp khác hiện nút tải."
+        fields:
+          - label: "Tệp"
+            name: "file"
+            widget: "file"
+            media_folder: "nba281/public/files"
+            public_folder: "/files"
+          - { label: "Tên hiện trên nút (vd: Tải slide PPTX)", name: "label", widget: "string", required: false }
       - { label: "Nháp (chưa xuất bản)", name: "draft", widget: "boolean", default: false }
       - { label: "Nội dung", name: "body", widget: "markdown" }
