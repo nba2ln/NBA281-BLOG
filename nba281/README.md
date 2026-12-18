@@ -82,7 +82,3 @@ Mở `http://localhost:4321`. Để thử trang quản trị ở local, mở th�
 3. Trên Netlify: Add new site, Import an existing project, chọn repo. Build command: `npm run build`, publish directory: `dist`.
 4. Bật đăng nhập `/admin`: tạo GitHub OAuth App (callback URL: `https://api.netlify.com/auth/done`), rồi dán Client ID và Client Secret vào Netlify (Site settings, Access control, OAuth).
 5. Vào `https://ten-site.netlify.app/admin` và chọn Login with GitHub.
-
-## Giấy phép
-
-Nội dung bài viết thuộc quyền của tác giả. [Điền: giấy phép cho mã nguồn nếu muốn chia sẻ]
